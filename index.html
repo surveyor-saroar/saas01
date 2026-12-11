@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Combined Motion Graphics Explainer (Scene 1, Scene 7, Scene 27 & Graph + Blur Reveal)</title>
+  <title>Exported Motion Graphics Explainer (Scenes 1, 7, 27 & Graph + Blur Reveal)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;600;700&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
@@ -37,7 +37,6 @@
       overflow: hidden;
     }
 
-    /* Main Viewport (1:1 Square Frame Centered inside Viewport) */
     #viewport {
       position: relative;
       width: min(100vw, 100vh);
@@ -69,7 +68,6 @@
       box-shadow: inset 0 0 90px rgba(15, 23, 42, 0.08), 0 28px 90px rgba(0, 0, 0, 0.75);
     }
 
-    /* End Flash Transition around ~6.5s in Scene 4 */
     #end-flash-overlay {
       position: absolute;
       inset: 0;
@@ -83,7 +81,6 @@
       opacity: 1;
     }
 
-    /* TOP SEPARATE SMALL TIME CARDS ONLY */
     #top-time-bar {
       position: fixed;
       top: 14px;
@@ -123,7 +120,6 @@
       color: #fde047;
     }
 
-    /* 2D / 2.5D Camera Rig */
     #camera-rig {
       position: absolute;
       inset: 0;
@@ -134,7 +130,6 @@
       perspective: 1400px;
     }
 
-    /* Architectural Grid & Guidelines */
     .canvas-grid, .guide-crosshair-v, .guide-crosshair-h, .guide-frame-box {
       opacity: 0;
       pointer-events: none;
@@ -245,7 +240,7 @@
     }
     .gws-create-btn.pressed { transform: scale(0.92); background: #1557b0; }
 
-    /* ================= SCENE 4 (NEW): GRAPH ANIMATION + BLUR TYPE-ON REVEAL ================= */
+    /* GRAPH ANIMATION + BLUR TYPE-ON REVEAL */
     #graph-blur-scene {
       position: absolute;
       inset: 0;
@@ -408,7 +403,6 @@
       opacity: 1;
     }
 
-    /* Per-Character Blur & Fade Reveal ("Motion.") */
     .blur-type-on-wrap {
       margin-top: 18px;
       text-align: center;
@@ -439,7 +433,6 @@
       transform: translateY(0) scale(1);
     }
 
-    /* ================= BOTTOM EXPORT & PLAYBACK HUD ================= */
     #hud-controls {
       position: fixed; bottom: 18px; right: 22px;
       display: flex; align-items: center; gap: 8px;
@@ -460,10 +453,9 @@
 </head>
 <body>
 
-  <!-- TOP SEPARATE SMALL TIME CARDS (ONLY TWO CARDS: SCENE TIME + TOTAL TIME) -->
   <div id="top-time-bar">
     <div class="small-time-card" id="scene-time-card">
-      <span id="scene-label-bn">প্রথম সিন</span> - <span class="val-time" id="scene-time-val">00/00</span>
+      <span id="scene-label-bn">প্রথম সিন</span> - <span class="val-time" id="scene-time-val">00/02</span>
     </div>
     <div class="small-time-card total-card" id="total-time-card">
       টুটাল টাইম = <span class="val-time" id="total-time-val">00.00</span>
@@ -472,19 +464,18 @@
 
   <div id="viewport" class="show-guides">
     <div id="camera-rig">
-      <!-- Guidelines -->
       <div class="canvas-grid"></div>
       <div class="guide-crosshair-v"></div>
       <div class="guide-crosshair-h"></div>
       <div class="guide-frame-box"></div>
 
-      <!-- SCENE 01: Play Circle & Cursor -->
+      <!-- SCENE 01 -->
       <div id="scene1-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
       <svg id="pointer-cursor" viewBox="0 0 28 28">
         <path d="M5 3L23 14.5L14.5 16.5L10.5 24.5L5 3Z" fill="#0f172a" stroke="#ffffff" stroke-width="2.2" stroke-linejoin="round"/>
       </svg>
 
-      <!-- SCENE 07: Neon-Yellow Line Chart -->
+      <!-- SCENE 07 -->
       <div id="chart-scene">
         <div class="vertical-grid-6"><div class="v-line"></div><div class="v-line"></div><div class="v-line"></div><div class="v-line"></div><div class="v-line"></div><div class="v-line"></div></div>
         <svg id="neon-chart-svg" viewBox="0 0 1200 680" preserveAspectRatio="none">
@@ -498,7 +489,7 @@
         </svg>
       </div>
 
-      <!-- SCENE 27: Gemini Agent Prompt Card -->
+      <!-- SCENE 27 -->
       <div class="gws-scene" id="gws-s27">
         <div class="gws-prompt-card">
           <div class="gws-prompt-label">
@@ -512,7 +503,7 @@
         </div>
       </div>
 
-      <!-- SCENE 04 (NEW): GRAPH ANIMATION + PER-CHARACTER BLUR REVEAL -->
+      <!-- GRAPH ANIMATION + BLUR REVEAL -->
       <div id="graph-blur-scene">
         <div class="graph-stage-zoom" id="graph-stage-zoom">
           <div class="top-header-block">
@@ -558,7 +549,6 @@
     </div>
   </div>
 
-  <!-- BOTTOM PLAYBACK & EXPORT HUD -->
   <div id="hud-controls">
     <button class="hud-btn" id="btn-prev">◀ Prev</button>
     <button class="hud-btn" id="btn-playpause">⏸ Pause</button>
@@ -578,10 +568,7 @@
     ];
 
     const TOTAL_DURATION = SCENES.reduce((acc, s) => acc + s.duration, 0);
-
-    const EARNING_STEPS = [
-      1318, 1551, 2071, 2988, 3927, 4506, 4814, 4960, 5000
-    ];
+    const EARNING_STEPS = [1318, 1551, 2071, 2988, 3927, 4506, 4814, 4960, 5000];
 
     const viewport = document.getElementById('viewport');
     const cameraRig = document.getElementById('camera-rig');
@@ -773,11 +760,12 @@
     });
 
     document.getElementById('btn-export-html').addEventListener('click', () => {
-      const blob = new Blob([document.documentElement.outerHTML], { type: 'text/html;charset=utf-8' });
+      const cleanClone = document.documentElement.cloneNode(true);
+      const blob = new Blob(['<!DOCTYPE html>\n' + cleanClone.outerHTML], { type: 'text/html;charset=utf-8' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'combined_1_7_27_graph_blur_explainer.html';
+      a.download = 'exported_scenes_1_7_27_graph_blur.html';
       a.click();
       URL.revokeObjectURL(url);
     });
@@ -800,7 +788,7 @@
           const url = URL.createObjectURL(blob);
           const a = document.createElement('a');
           a.href = url;
-          a.download = 'combined_1_7_27_graph_blur_explainer.webm';
+          a.download = 'exported_scenes_1_7_27_graph_blur.webm';
           a.click();
           URL.revokeObjectURL(url);
           stream.getTracks().forEach(t => t.stop());
