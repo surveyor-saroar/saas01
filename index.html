@@ -1202,9 +1202,11 @@
       runTimeline();
     }
 
-    window.addEventListener('load', () => {
-      runTimeline();
-    });
+    if (document.readyState === 'complete' || document.readyState === 'interactive') {
+      setTimeout(runTimeline, 50);
+    } else {
+      window.addEventListener('DOMContentLoaded', () => setTimeout(runTimeline, 50));
+    }
   </script>
 </body>
 </html>
