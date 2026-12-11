@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>38-Scene Light Blue Motion Suite — Camera, Transition & Sound FX</title>
+  <title>38-Scene Motion Suite — No Background, No Border + Update & Export</title>
   <style>
     * {
       box-sizing: border-box;
@@ -12,8 +12,8 @@
     }
 
     body {
-      background: #0d1626;
-      color: #f8fafc;
+      background: #0b0e14;
+      color: #f3f4f6;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
@@ -24,71 +24,83 @@
       padding: 14px;
     }
 
-    .control-panel {
-      width: min(1080px, 96vw);
+    .toolbar {
+      width: min(1120px, 96vw);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      background: #152238;
+      gap: 8px;
+      background: #141923;
       padding: 10px 14px;
-      border-radius: 14px;
-      border: 1px solid rgba(147, 197, 253, 0.22);
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
     }
 
-    .nav-group,
-    .export-group {
+    .group {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
     }
 
     select,
+    input,
     button {
       font-family: inherit;
       font-size: 12px;
       font-weight: 600;
       border-radius: 8px;
-      cursor: pointer;
-      transition: all 0.16s ease;
+    }
+
+    select,
+    input {
+      background: #1e2534;
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 6px 10px;
     }
 
     select {
-      background: #1e2f4d;
-      color: #f8fafc;
-      border: 1px solid rgba(147, 197, 253, 0.28);
-      padding: 7px 10px;
-      max-width: 300px;
+      max-width: 280px;
+      cursor: pointer;
+    }
+
+    button {
+      cursor: pointer;
+      transition: all 0.15s ease;
     }
 
     .btn {
-      background: #1e2f4d;
-      color: #e0f2fe;
-      border: 1px solid rgba(147, 197, 253, 0.2);
+      background: #20283a;
+      color: #e5e7eb;
+      border: 1px solid rgba(255, 255, 255, 0.12);
       padding: 7px 12px;
     }
 
     .btn:hover {
-      background: #283e63;
+      background: #2d374e;
       color: #ffffff;
     }
 
-    .btn.primary {
-      background: #0284c7;
+    .btn.blue {
+      background: #2563eb;
       color: #ffffff;
-      border-color: #38bdf8;
+      border-color: #3b82f6;
     }
 
-    .btn.primary:hover {
-      background: #0369a1;
+    .btn.blue:hover {
+      background: #1d4ed8;
     }
 
-    .btn.sound-on {
+    .btn.teal {
       background: #0d9488;
       color: #ffffff;
-      border-color: #2dd4bf;
+      border-color: #14b8a6;
+    }
+
+    .btn.teal:hover {
+      background: #0f766e;
     }
 
     .btn.yellow {
@@ -108,76 +120,122 @@
       border-color: #ef4444;
     }
 
-    .viewport-box {
+    .update-drawer {
+      width: min(1120px, 96vw);
+      display: none;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      background: #181f2e;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(250, 204, 21, 0.35);
+    }
+
+    .update-drawer.open {
+      display: flex;
+    }
+
+    .update-drawer label {
+      font-size: 12px;
+      color: #fde047;
+      font-weight: 700;
+    }
+
+    /* Borderless, backgroundless canvas stage */
+    .stage-container {
       position: relative;
-      width: min(1080px, 96vw);
-      height: min(590px, 68vh);
-      background: #d7ecff;
-      border-radius: 16px;
+      width: min(1120px, 96vw);
+      height: min(580px, 66vh);
+      background: transparent;
+      border-radius: 0;
+      border: none;
       overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
-      border: 2px solid #93c5fd;
-      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65);
+    }
+
+    .stage-container:fullscreen,
+    .stage-container:-webkit-full-screen {
+      width: 100vw;
+      height: 100vh;
+      background: transparent;
+      border: none;
+      border-radius: 0;
     }
 
     canvas {
       max-width: 100%;
       max-height: 100%;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
       display: block;
+      background: transparent;
+      border: none;
     }
 
-    .meta-bar {
-      width: min(1080px, 96vw);
+    .footer-info {
+      width: min(1120px, 96vw);
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
       font-size: 12.5px;
-      color: #bae6fd;
+      color: #9ca3af;
       padding: 0 4px;
     }
 
-    .meta-title {
+    .footer-title {
       color: #ffffff;
       font-weight: 700;
     }
   </style>
 </head>
 <body>
-  <div class="control-panel">
-    <div class="nav-group">
+  <div class="toolbar">
+    <div class="group">
       <button class="btn" id="prevBtn">◀ Prev</button>
       <select id="sceneSelect" aria-label="Select Scene 1 to 38"></select>
       <button class="btn" id="nextBtn">Next ▶</button>
-      <button class="btn primary" id="playPauseBtn">Pause</button>
+      <button class="btn blue" id="playPauseBtn">Pause</button>
       <button class="btn" id="autoBtn">Auto-Next: ON</button>
-      <button class="btn sound-on" id="soundBtn">Sound FX: ON</button>
+      <button class="btn teal" id="fullscreenBtn">Full Screen</button>
+      <button class="btn" id="toggleUpdateBtn">Update Scene</button>
     </div>
 
-    <div class="export-group">
+    <div class="group">
       <button class="btn rec" id="exportWebmBtn">Export WebM</button>
       <button class="btn" id="exportJsonBtn">Export JSON</button>
       <button class="btn yellow" id="exportHtmlBtn">Export HTML</button>
     </div>
   </div>
 
-  <div class="viewport-box">
-    <canvas id="suiteCanvas" width="1280" height="720"></canvas>
+  <div class="update-drawer" id="updateDrawer">
+    <label>Live Scene Update:</label>
+    <input type="text" id="editTitleInput" placeholder="Scene Title / Text" style="min-width: 220px;" />
+    <input type="text" id="editSubInput" placeholder="Sub-label / Note" style="min-width: 200px;" />
+    <input type="number" id="editDurInput" step="0.2" min="0.5" max="120" style="width: 84px;" title="Duration (sec)" />
+    <button class="btn yellow" id="applyUpdateBtn">Apply Update</button>
   </div>
 
-  <div class="meta-bar">
+  <div class="stage-container" id="stageContainer">
+    <canvas id="masterCanvas" width="1280" height="720"></canvas>
+  </div>
+
+  <div class="footer-info">
     <div>
-      <span class="meta-title" id="metaTitle">Scene 1/38</span> —
-      <span id="metaDesc">Light Blue Unified Stage • Camera & Transition Active</span>
+      <span class="footer-title" id="footerTitle">Scene 1/38</span> —
+      <span id="footerDesc">No Background & No Border • Original Animation Preserved</span>
     </div>
-    <div id="metaClock">0.0s / 3.2s • 1280×720</div>
+    <div id="footerClock">0.0s / 6.0s • 1280×720</div>
   </div>
 
   <script>
-    const canvas = document.getElementById("suiteCanvas");
+    const stageContainer = document.getElementById("stageContainer");
+    const canvas = document.getElementById("masterCanvas");
     const ctx = canvas.getContext("2d");
 
     const prevBtn = document.getElementById("prevBtn");
@@ -185,147 +243,149 @@
     const sceneSelect = document.getElementById("sceneSelect");
     const playPauseBtn = document.getElementById("playPauseBtn");
     const autoBtn = document.getElementById("autoBtn");
-    const soundBtn = document.getElementById("soundBtn");
+    const fullscreenBtn = document.getElementById("fullscreenBtn");
+    const toggleUpdateBtn = document.getElementById("toggleUpdateBtn");
+    const updateDrawer = document.getElementById("updateDrawer");
+    const editTitleInput = document.getElementById("editTitleInput");
+    const editSubInput = document.getElementById("editSubInput");
+    const editDurInput = document.getElementById("editDurInput");
+    const applyUpdateBtn = document.getElementById("applyUpdateBtn");
+
     const exportWebmBtn = document.getElementById("exportWebmBtn");
     const exportJsonBtn = document.getElementById("exportJsonBtn");
     const exportHtmlBtn = document.getElementById("exportHtmlBtn");
 
-    const metaTitle = document.getElementById("metaTitle");
-    const metaDesc = document.getElementById("metaDesc");
-    const metaClock = document.getElementById("metaClock");
+    const footerTitle = document.getElementById("footerTitle");
+    const footerDesc = document.getElementById("footerDesc");
+    const footerClock = document.getElementById("footerClock");
 
-    // Web Audio Synthesizer for Transition Whoosh, UI Pop & Chime Sound FX
-    let audioCtx = null;
-    let soundEnabled = true;
-
-    function ensureAudio() {
-      if (!audioCtx) {
-        const AudioContext = window.AudioContext || window.webkitAudioContext;
-        if (AudioContext) audioCtx = new AudioContext();
-      }
-      if (audioCtx && audioCtx.state === "suspended") {
-        audioCtx.resume();
-      }
-    }
-
-    function playTransitionSound(type = "whoosh") {
-      if (!soundEnabled) return;
-      ensureAudio();
-      if (!audioCtx) return;
-
-      const now = audioCtx.currentTime;
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-
-      if (type === "whoosh") {
-        osc.type = "sine";
-        osc.frequency.setValueAtTime(190, now);
-        osc.frequency.exponentialRampToValueAtTime(520, now + 0.16);
-        osc.frequency.exponentialRampToValueAtTime(260, now + 0.34);
-
-        gain.gain.setValueAtTime(0.001, now);
-        gain.gain.linearRampToValueAtTime(0.11, now + 0.08);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
-
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start(now);
-        osc.stop(now + 0.38);
-      } else if (type === "pop") {
-        osc.type = "triangle";
-        osc.frequency.setValueAtTime(440, now);
-        osc.frequency.exponentialRampToValueAtTime(760, now + 0.12);
-
-        gain.gain.setValueAtTime(0.001, now);
-        gain.gain.linearRampToValueAtTime(0.09, now + 0.03);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
-
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start(now);
-        osc.stop(now + 0.15);
-      }
-    }
-
-    // Camera Presets & Transitions applied across all 38 scenes
-    const CAMERA_ANGLES = [
-      { label: "WIDE PUSH-IN", zoomStart: 0.94, zoomEnd: 1.05, panX: 0, panY: 0, tilt: 0 },
-      { label: "LOW-ANGLE TILT", zoomStart: 0.96, zoomEnd: 1.06, panX: -18, panY: 16, tilt: -0.015 },
-      { label: "OBLIQUE PAN LEFT", zoomStart: 1.04, zoomEnd: 0.97, panX: 28, panY: -10, tilt: 0.014 },
-      { label: "CLOSE-UP FOCUS", zoomStart: 1.0, zoomEnd: 1.1, panX: 0, panY: -12, tilt: 0 },
-      { label: "HIGH-ANGLE DRIFT", zoomStart: 1.05, zoomEnd: 0.96, panX: -24, panY: -14, tilt: -0.012 }
-    ];
-
-    const TRANSITIONS = ["SLIDE-ZOOM", "WIPE-PULSE", "IRIS-REVEAL", "SOFT-DISSOLVE"];
-
-    // 8 Core Scenes + 30 Extended Scenes = 38 Total Scenes (All Unified on Light Blue)
+    // 8 Core Scenes — Original animation types & timings preserved, backgrounds and borders removed
     const CORE_SCENES = [
-      { id: 1, name: "2D Chart & Player Overlay", desc: "লাইট ব্লু স্টেজে A, B, C বার ও ডোনাট চার্ট + প্লেয়ার ওভারলে + Send / Watch again", w: 1280, h: 720, duration: 3.2 },
-      { id: 2, name: "Cases vs Days (Edit Like Vox)", desc: "লাইট ব্লু গ্রিডে US/India/Brazil কার্ভ ও EPISODE 3 / EDIT LIKE VOX", w: 1280, h: 720, duration: 3.4 },
-      { id: 3, name: "AI in Industries: Marketing (9:16)", desc: "লাইট ব্লু গ্রিড কোলাজে মার্কেটার কার্ড, হলুদ হাইলাইট ও @aleait_solutions", w: 720, h: 1280, duration: 3.4 },
-      { id: 4, name: "Tokyo 3D Geo-Spatial", desc: "লাইট ব্লু ব্যাকগ্রাউন্ডে নিহোনবাশি রোড অরিজিন, নীল অ্যারো, টোকিও টাওয়ার ও স্কাইট্রি", w: 720, h: 1280, duration: 3.4 },
-      { id: 5, name: "Finance Rolling Counter", desc: "লাইট ব্লু ব্যাকগ্রাউন্ডে ডলার প্রাইস, সবুজ (+)/লাল (-) শতাংশ রোলিং ও কার্সর", w: 1280, h: 720, duration: 3.2 },
-      { id: 6, name: "melo — Ser Creative", desc: "লাইট ব্লু ব্যাকগ্রাউন্ডে melo লোগো, পর্তুগিজ কাইনেটিক টাইপোগ্রাফি ও টুইট কার্ড", w: 1280, h: 720, duration: 3.6 },
-      { id: 7, name: "400% Dashboard & vibe-cat.ru", desc: "লাইট ব্লু ব্যাকগ্রাউন্ডে 400% কনভার্সন কার্ড, বিড়াল ও vibe-cat.ru সার্চ", w: 800, h: 1000, duration: 3.4 },
-      { id: 8, name: "Brands & Emotion Loop (1:1)", desc: "লাইট ব্লু ব্যাকগ্রাউন্ডে brands, they, emotion, motion, feeling. লুপ", w: 800, h: 800, duration: 3.2 }
+      {
+        id: 1,
+        name: "2D Chart & Player Overlay",
+        desc: "No bg & no border • A/B/C bars & donut ring, player bar, hand cursor & Send/Watch again",
+        w: 1280,
+        h: 720,
+        duration: 6.0,
+        kind: "core1"
+      },
+      {
+        id: 2,
+        name: "Cases vs Days (Edit Like Vox)",
+        desc: "No bg & no border • Axes, scale shift, US/India/Brazil curves & EPISODE 3 / EDIT LIKE VOX",
+        w: 1280,
+        h: 720,
+        duration: 12.0,
+        kind: "core2"
+      },
+      {
+        id: 3,
+        name: "AI in Industries: Marketing (9:16)",
+        desc: "No bg & no border • 9:16 items, highlight & @aleait_solutions outro",
+        w: 720,
+        h: 1280,
+        duration: 14.0,
+        kind: "core3"
+      },
+      {
+        id: 4,
+        name: "Tokyo 3D Geo-Spatial (9:16)",
+        desc: "No bg & no border • 9:16 Nihonbashi road origin, blue arrows, lime ring, Tokyo Tower & Skytree",
+        w: 720,
+        h: 1280,
+        duration: 15.0,
+        kind: "core4"
+      },
+      {
+        id: 5,
+        name: "Finance Rolling Counter",
+        desc: "No bg & no border • Dollar counter, green (+)/red (-) vertical roll & cursor",
+        w: 1280,
+        h: 720,
+        duration: 19.2,
+        kind: "core5"
+      },
+      {
+        id: 6,
+        name: "melo — Ser Creative",
+        desc: "No bg & no border • melo mark, Portuguese kinetic type + orange dot & tweet quote",
+        w: 1280,
+        h: 720,
+        duration: 43.0,
+        kind: "core6"
+      },
+      {
+        id: 7,
+        name: "400% Dashboard & vibe-cat.ru",
+        desc: "No bg & no border • 400% conversion readout, cat mascot (> < & wink), <вайбкода> / vibe-cat.ru & Send/Watch again",
+        w: 800,
+        h: 1000,
+        duration: 18.0,
+        kind: "core7"
+      },
+      {
+        id: 8,
+        name: "Brands & Emotion Loop (1:1)",
+        desc: "No bg & no border • 1:1 loop: brands (|), they, emotion, motion, feeling.",
+        w: 800,
+        h: 800,
+        duration: 10.0,
+        kind: "core8"
+      }
     ];
 
+    // 30 Extended Scenes — Original motion behavior preserved, no background or border
     const EXTENDED_SPECS = [
-      { title: "Portfolio Surge +4.82%", sub: "USD / Index Rolling Ticker", accent: "#16a34a", ratio: "16:9", w: 1280, h: 720 },
-      { title: "Market Pullback -1.94%", sub: "Red Percentage Roll Transition", accent: "#dc2626", ratio: "16:9", w: 1280, h: 720 },
-      { title: "Nihonbashi Origin Point", sub: "0 km Road Marker & Blue Chevrons", accent: "#1d4ed8", ratio: "9:16", w: 720, h: 1280 },
-      { title: "Tokyo Tower Lattice Focus", sub: "Lime Highlight & Oblique Camera", accent: "#15803d", ratio: "9:16", w: 720, h: 1280 },
-      { title: "Tokyo Skytree Altitude Rise", sub: "High-Angle Vertical Camera Tilt", accent: "#0369a1", ratio: "9:16", w: 720, h: 1280 },
-      { title: "together.ai CHAT Prompt", sub: "Ask anything • Search: auto", accent: "#2563eb", ratio: "16:9", w: 1280, h: 720 },
-      { title: "DeepSeek R1 & Flux Schnell", sub: "AI Model Selector Stack", accent: "#1d4ed8", ratio: "16:9", w: 1280, h: 720 },
-      { title: "Llama 3.3 70B & Qwen 2.5", sub: "Private Model Routing View", accent: "#0284c7", ratio: "16:9", w: 1280, h: 720 },
-      { title: "Qwen Coder 32B Workspace", sub: "Code & Agent Execution Card", accent: "#1e40af", ratio: "16:9", w: 1280, h: 720 },
-      { title: "Hosted in North America", sub: "U.S. & Canada Data Center Shield", accent: "#2563eb", ratio: "16:9", w: 1280, h: 720 },
-      { title: "melo — É verbo", sub: "Light Blue Plane + Bright Orange Dot", accent: "#ea580c", ratio: "16:9", w: 1280, h: 720 },
-      { title: "melo — É movimento.", sub: "Kinetic Slide & Bounce Motion", accent: "#ea580c", ratio: "16:9", w: 1280, h: 720 },
-      { title: "melo — É o que muda tudo.", sub: "Portuguese Typography Frame", accent: "#ea580c", ratio: "16:9", w: 1280, h: 720 },
-      { title: "... em algo memorável.", sub: "Orange Accent Card on Light Blue", accent: "#ea580c", ratio: "16:9", w: 1280, h: 720 },
-      { title: "@datamachina Tweet Card", sub: "Verified Social Post + Quote", accent: "#0284c7", ratio: "16:9", w: 1280, h: 720 },
-      { title: "Conversion Rate 400%", sub: "Data updated 2h ago • Monthly", accent: "#1d4ed8", ratio: "4:5", w: 800, h: 1000 },
-      { title: "<вайбкода> Cat Mascot", sub: "Stylized Cat Silhouette + > < Face", accent: "#0f172a", ratio: "4:5", w: 800, h: 1000 },
-      { title: "Search: vibe-cat.ru", sub: "Typing Animation & Submit Arrow", accent: "#2563eb", ratio: "4:5", w: 800, h: 1000 },
-      { title: "Send & Watch Again Screen", sub: "Unified Light Blue End Card + Cursor", accent: "#0369a1", ratio: "4:5", w: 800, h: 1000 },
-      { title: "Loop Word: brands", sub: "Vertical Divider | & Wavy Accent", accent: "#1d4ed8", ratio: "1:1", w: 800, h: 800 },
-      { title: "Loop Word: they", sub: "High-Contrast Kinetic Slide", accent: "#ca8a04", ratio: "1:1", w: 800, h: 800 },
-      { title: "Loop Word: emotion", sub: "Motion Blur Transition Beat", accent: "#0f172a", ratio: "1:1", w: 800, h: 800 },
-      { title: "Loop Word: motion", sub: "Smooth Camera Drift & Scale", accent: "#ca8a04", ratio: "1:1", w: 800, h: 800 },
-      { title: "Loop Word: feeling.", sub: "Final Loop Beat on Light Blue", accent: "#1d4ed8", ratio: "1:1", w: 800, h: 800 },
-      { title: "Habit • Morning • Sleep", sub: "English VO + Rolling Counter Beat", accent: "#16a34a", ratio: "16:9", w: 1280, h: 720 },
-      { title: "Vox Curve: US vs India", sub: "Log Growth Trajectory on Light Blue", accent: "#0284c7", ratio: "16:9", w: 1280, h: 720 },
-      { title: "Vox Curve: Brazil Trajectory", sub: "Clean Data Callout & Grid", accent: "#1d4ed8", ratio: "16:9", w: 1280, h: 720 },
-      { title: "AI Marketing: Campaigns", sub: "9:16 Cutout Collage + Yellow Badge", accent: "#ca8a04", ratio: "9:16", w: 720, h: 1280 },
-      { title: "AI Marketing: Lead & Funnel", sub: "Workflow Automation Visual", accent: "#0284c7", ratio: "9:16", w: 720, h: 1280 },
-      { title: "Master Outro: @aleait_solutions", sub: "Final Unified Light Blue Card", accent: "#1d4ed8", ratio: "9:16", w: 720, h: 1280 }
+      { title: "$12,480.50 (+2.45%)", sub: "No bg & no border • Green (+) vertical roll", fg: "#f8fafc", accent: "#22c55e", w: 1280, h: 720 },
+      { title: "$12,610.80 (-2.58%)", sub: "No bg & no border • Red (-) vertical roll & blur", fg: "#f8fafc", accent: "#ef4444", w: 1280, h: 720 },
+      { title: "0:05 & 0:17 Cursor Cue", sub: "No bg & no border • Pointer/hand cursor overlay", fg: "#f8fafc", accent: "#22c55e", w: 1280, h: 720 },
+      { title: "Habit • Morning • Sleep", sub: "No bg & no border • English VO cadence counter", fg: "#f8fafc", accent: "#22c55e", w: 1280, h: 720 },
+      { title: "CASES: 100 → 7,500", sub: "No bg & no border • Axis start progression", fg: "#ffffff", accent: "#d4ff33", w: 1280, h: 720 },
+      { title: "CASES: 100 → 100M", sub: "No bg & no border • Scale shift & US/India/Brazil", fg: "#ffffff", accent: "#d4ff33", w: 1280, h: 720 },
+      { title: "DAYS: 0 Days → 1000", sub: "No bg & no border • Horizontal progression", fg: "#ffffff", accent: "#d4ff33", w: 1280, h: 720 },
+      { title: "EPISODE 3 / EDIT LIKE VOX", sub: "No bg & no border • Centered episode title", fg: "#ffffff", accent: "#d4ff33", w: 1280, h: 720 },
+      { title: "80% Time Manually", sub: "No bg & no border • 9:16 highlight motion", fg: "#f8fafc", accent: "#facc15", w: 720, h: 1280 },
+      { title: "Meta & Google Ads Cutouts", sub: "No bg & no border • 9:16 collage elements", fg: "#f8fafc", accent: "#facc15", w: 720, h: 1280 },
+      { title: "AI Robot & Halo Bubble", sub: "No bg & no border • 9:16 campaign optimization", fg: "#f8fafc", accent: "#facc15", w: 720, h: 1280 },
+      { title: "@aleait_solutions", sub: "No bg & no border • 9:16 outro & cursor", fg: "#ffffff", accent: "#facc15", w: 720, h: 1280 },
+      { title: "Nihonbashi Road Origin", sub: "No bg & no border • 9:16 low-angle 3D advance", fg: "#f8fafc", accent: "#38bdf8", w: 720, h: 1280 },
+      { title: "Tokyo Tower Lattice", sub: "No bg & no border • 9:16 oblique pan & lime accent", fg: "#f8fafc", accent: "#a3e635", w: 720, h: 1280 },
+      { title: "Tokyo Skytree Spire", sub: "No bg & no border • 9:16 high-angle vertical tilt", fg: "#f8fafc", accent: "#38bdf8", w: 720, h: 1280 },
+      { title: "melo (0:00–0:01)", sub: "No bg & no border • Brand mark reveal", fg: "#ffffff", accent: "#ff5a00", w: 1280, h: 720 },
+      { title: "Ser Creative • É verbo", sub: "No bg & no border • Orange dot & slide motion", fg: "#f8fafc", accent: "#ff5a00", w: 1280, h: 720 },
+      { title: "É movimento. • É o que muda tudo.", sub: "No bg & no border • Kinetic Portuguese typography", fg: "#f8fafc", accent: "#ff5a00", w: 1280, h: 720 },
+      { title: "... em algo memorável.", sub: "No bg & no border • Orange accent kinetic text", fg: "#ffffff", accent: "#ff5a00", w: 1280, h: 720 },
+      { title: "Data Machina (@datamachina)", sub: "No bg & no border • Verified tweet quote", fg: "#ffffff", accent: "#38bdf8", w: 1280, h: 720 },
+      { title: "Data updated 2h ago • 400%", sub: "No bg & no border • Monthly conversion curve", fg: "#ffffff", accent: "#38bdf8", w: 800, h: 1000 },
+      { title: "<вайбкода> • vibe-cat.ru", sub: "No bg & no border • Cat face & search typing", fg: "#f8fafc", accent: "#38bdf8", w: 800, h: 1000 },
+      { title: "Send / Watch again (Reel)", sub: "No bg & no border • Share & replay controls", fg: "#ffffff", accent: "#38bdf8", w: 800, h: 1000 },
+      { title: "together.ai CHAT", sub: "No bg & no border • What's on your mind? / Ask anything", fg: "#f8fafc", accent: "#38bdf8", w: 1280, h: 720 },
+      { title: "DeepSeek R1 • Flux Schnell", sub: "No bg & no border • Model selector stack", fg: "#f8fafc", accent: "#38bdf8", w: 1280, h: 720 },
+      { title: "Llama 3.3 70B • Qwen 2.5 72B", sub: "No bg & no border • Qwen Coder 32B & Private", fg: "#f8fafc", accent: "#38bdf8", w: 1280, h: 720 },
+      { title: "Hosted in North America", sub: "No bg & no border • U.S. & Canada shield & servers", fg: "#f8fafc", accent: "#38bdf8", w: 1280, h: 720 },
+      { title: "| brands • they", sub: "No bg & no border • 1:1 loop motion", fg: "#38bdf8", accent: "#facc15", w: 800, h: 800 },
+      { title: "emotion • motion", sub: "No bg & no border • 1:1 loop contrast", fg: "#facc15", accent: "#facc15", w: 800, h: 800 },
+      { title: "feeling.", sub: "No bg & no border • 1:1 final word beat", fg: "#facc15", accent: "#38bdf8", w: 800, h: 800 }
     ];
 
     const ALL_SCENES = [
-      ...CORE_SCENES.map((c, idx) => ({
-        ...c,
-        camera: CAMERA_ANGLES[idx % CAMERA_ANGLES.length],
-        transition: TRANSITIONS[idx % TRANSITIONS.length]
-      })),
+      ...CORE_SCENES,
       ...EXTENDED_SPECS.map((sp, idx) => ({
         id: idx + 9,
         name: sp.title,
-        desc: `${sp.sub} (${sp.ratio})`,
+        desc: sp.sub,
         w: sp.w,
         h: sp.h,
-        duration: 2.6,
-        theme: "extended",
-        spec: sp,
-        camera: CAMERA_ANGLES[(idx + 8) % CAMERA_ANGLES.length],
-        transition: TRANSITIONS[(idx + 8) % TRANSITIONS.length]
+        duration: 3.0,
+        kind: "extended",
+        spec: sp
       }))
     ];
 
-    ALL_SCENES.forEach((sc, index) => {
+    ALL_SCENES.forEach((sc, idx) => {
       const opt = document.createElement("option");
-      opt.value = String(index);
+      opt.value = String(idx);
       opt.textContent = `${sc.id}/38 — ${sc.name}`;
       sceneSelect.appendChild(opt);
     });
@@ -345,328 +405,376 @@
       return 1 - Math.pow(1 - c, 3);
     }
 
-    function easeInOutCubic(t) {
-      const c = clamp(t, 0, 1);
-      return c < 0.5 ? 4 * c * c * c : 1 - Math.pow(-2 * c + 2, 3) / 2;
+    function syncInputsToCurrent() {
+      const sc = ALL_SCENES[currentIdx];
+      sceneSelect.value = String(currentIdx);
+      footerTitle.textContent = `Scene ${sc.id}/38: ${sc.name}`;
+      footerDesc.textContent = sc.desc;
+      editTitleInput.value = sc.name;
+      editSubInput.value = sc.desc;
+      editDurInput.value = String(sc.duration);
     }
 
-    // Unified Light Blue Background across ALL 38 Scenes
-    function drawUnifiedLightBlueBackground(t) {
-      const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
-      grad.addColorStop(0, "#d6ecff");
-      grad.addColorStop(0.5, "#e6f3ff");
-      grad.addColorStop(1, "#cfe8ff");
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-      // Subtle atmospheric light-blue orbs & clean grid
-      ctx.save();
-      ctx.fillStyle = "rgba(255, 255, 255, 0.42)";
-      ctx.beginPath();
-      ctx.arc(canvas.width * 0.22 + Math.sin(t) * 20, canvas.height * 0.24, Math.min(canvas.width, canvas.height) * 0.25, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.strokeStyle = "rgba(37, 99, 235, 0.08)";
-      ctx.lineWidth = 1;
-      const step = 48;
-      for (let x = 0; x <= canvas.width; x += step) {
-        ctx.beginPath();
-        ctx.moveTo(x, 0);
-        ctx.lineTo(x, canvas.height);
-        ctx.stroke();
-      }
-      for (let y = 0; y <= canvas.height; y += step) {
-        ctx.beginPath();
-        ctx.moveTo(0, y);
-        ctx.lineTo(canvas.width, y);
-        ctx.stroke();
-      }
-      ctx.restore();
-    }
-
-    // Camera Rig Transform (Zoom, Pan, Tilt)
-    function applyCameraTransform(sc, p) {
-      const cam = sc.camera;
-      const e = easeInOutCubic(p);
-      const zoom = cam.zoomStart + (cam.zoomEnd - cam.zoomStart) * e;
-      const px = cam.panX * e;
-      const py = cam.panY * e;
-      const rot = cam.tilt * Math.sin(p * Math.PI);
-
-      ctx.translate(canvas.width / 2 + px, canvas.height / 2 + py);
-      ctx.rotate(rot);
-      ctx.scale(zoom, zoom);
-      ctx.translate(-canvas.width / 2, -canvas.height / 2);
-    }
-
-    // Scene Transition Overlay (Entry & Exit)
-    function drawSceneTransition(sc, p) {
-      if (p < 0.16) {
-        const tp = 1 - p / 0.16;
-        ctx.save();
-        ctx.fillStyle = `rgba(186, 230, 253, ${tp * 0.85})`;
-        if (sc.transition === "WIPE-PULSE") {
-          ctx.fillRect(0, 0, canvas.width * tp, canvas.height);
-        } else if (sc.transition === "IRIS-REVEAL") {
-          ctx.beginPath();
-          ctx.arc(canvas.width / 2, canvas.height / 2, Math.hypot(canvas.width, canvas.height) * tp * 0.6, 0, Math.PI * 2);
-          ctx.fill();
-        } else {
-          ctx.fillRect(0, 0, canvas.width, canvas.height);
-        }
-        ctx.restore();
+    function applyCanvasSize(sc) {
+      if (canvas.width !== sc.w || canvas.height !== sc.h) {
+        canvas.width = sc.w;
+        canvas.height = sc.h;
       }
     }
 
-    // Top-left Camera & Transition HUD pill on Light Blue
-    function drawCameraHud(sc) {
-      ctx.save();
-      ctx.fillStyle = "rgba(255, 255, 255, 0.85)";
-      ctx.strokeStyle = "rgba(37, 99, 235, 0.28)";
-      ctx.lineWidth = 1.5;
-      ctx.beginPath();
-      ctx.roundRect(18, 16, 330, 30, 999);
-      ctx.fill();
-      ctx.stroke();
-
-      ctx.fillStyle = "#1e3a8a";
-      ctx.font = "700 11.5px sans-serif";
-      ctx.textAlign = "left";
-      ctx.textBaseline = "middle";
-      ctx.fillText(`CAM: ${sc.camera.label} • ${sc.transition}`, 32, 31);
-      ctx.restore();
-    }
-
-    // --- CORE SCENES (1..8) ON LIGHT BLUE ---
+    // --- BORDERLESS & BACKGROUNDLESS CORE SCENES ---
     function drawCore1(t, dur) {
-      const p = clamp(t / dur, 0, 1);
-      if (p > 0.8) {
-        ctx.fillStyle = "rgba(255, 255, 255, 0.9)";
-        ctx.beginPath();
-        ctx.roundRect(canvas.width / 2 - 260, canvas.height / 2 - 60, 520, 120, 20);
-        ctx.fill();
-        ctx.fillStyle = "#0f172a";
-        ctx.font = "800 32px sans-serif";
+      if (t >= dur - 1.1) {
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "700 34px sans-serif";
         ctx.textAlign = "center";
-        ctx.fillText("Send   •   Watch again", canvas.width / 2, canvas.height / 2 + 10);
+        ctx.fillText("Send          Watch again", canvas.width / 2, canvas.height / 2);
         return;
       }
 
-      const ap = easeOutCubic(clamp(p / 0.75, 0, 1));
+      const p = easeOutCubic(clamp(t / (dur - 1.4), 0, 1));
       const bars = [
-        { lbl: "A", val: 68, col: "#f43f5e", x: 240 },
-        { lbl: "B", val: 48, col: "#0284c7", x: 375 },
-        { lbl: "C", val: 85, col: "#1d4ed8", x: 510 }
+        { label: "A", val: 68, color: "#fb7185", x: 240 },
+        { label: "B", val: 46, color: "#38bdf8", x: 375 },
+        { label: "C", val: 84, color: "#60a5fa", x: 510 }
       ];
+
+      ctx.strokeStyle = "#93c5fd";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(180, 180);
+      ctx.lineTo(180, 540);
+      ctx.lineTo(620, 540);
+      ctx.stroke();
+
       bars.forEach((b) => {
-        const bh = (b.val / 100) * 340 * ap;
-        ctx.fillStyle = "rgba(255,255,255,0.85)";
-        ctx.fillRect(b.x, 180, 76, 340);
-        ctx.fillStyle = b.col;
-        ctx.fillRect(b.x, 520 - bh, 76, bh);
-        ctx.fillStyle = "#0f172a";
-        ctx.font = "800 20px sans-serif";
+        const curVal = b.val * p;
+        const bh = (curVal / 100) * 360;
+        ctx.fillStyle = b.color;
+        ctx.fillRect(b.x, 540 - bh, 76, bh);
+
+        ctx.fillStyle = b.color;
+        ctx.font = "700 18px sans-serif";
         ctx.textAlign = "center";
-        ctx.fillText(b.lbl, b.x + 38, 552);
+        ctx.fillText(`${Math.round(curVal)}%`, b.x + 38, 540 - bh - 10);
+
+        ctx.fillStyle = "#e2e8f0";
+        ctx.font = "700 22px sans-serif";
+        ctx.fillText(b.label, b.x + 38, 572);
       });
 
-      const ringPct = Math.round(76 * ap);
+      const cx = 920;
+      const cy = 360;
+      const ringPct = Math.round(76 * p);
       ctx.beginPath();
-      ctx.arc(930, 350, 115, 0, Math.PI * 2);
-      ctx.strokeStyle = "rgba(255,255,255,0.85)";
-      ctx.lineWidth = 24;
+      ctx.arc(cx, cy, 122, -Math.PI / 2, -Math.PI / 2 + (ringPct / 100) * Math.PI * 2);
+      ctx.strokeStyle = "#3b82f6";
+      ctx.lineWidth = 28;
+      ctx.lineCap = "round";
       ctx.stroke();
 
-      ctx.beginPath();
-      ctx.arc(930, 350, 115, -Math.PI / 2, -Math.PI / 2 + (ringPct / 100) * Math.PI * 2);
-      ctx.strokeStyle = "#1d4ed8";
-      ctx.lineWidth = 24;
-      ctx.stroke();
+      ctx.fillStyle = "#60a5fa";
+      ctx.font = "800 54px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(`${ringPct}%`, cx, cy);
 
-      ctx.fillStyle = "#0f172a";
-      ctx.font = "800 50px sans-serif";
-      ctx.fillText(`${ringPct}%`, 930, 365);
+      if (t < 2.4) {
+        ctx.fillStyle = "#3b82f6";
+        ctx.fillRect(20, canvas.height - 54, (canvas.width - 40) * clamp(t / dur, 0, 1), 5);
+
+        ctx.fillStyle = "#ffffff";
+        ctx.beginPath();
+        ctx.arc(280 + t * 90, canvas.height - 48, 13, 0, Math.PI * 2);
+        ctx.fill();
+      }
     }
 
     function drawCore2(t, dur) {
-      const p = clamp(t / dur, 0, 1);
-      if (p > 0.76) {
-        ctx.fillStyle = "#0f172a";
-        ctx.font = "800 24px sans-serif";
+      if (t >= dur - 2.0) {
+        ctx.fillStyle = "#d4ff33";
+        ctx.font = "700 24px sans-serif";
         ctx.textAlign = "center";
-        ctx.fillText("EPISODE 3", canvas.width / 2, canvas.height / 2 - 26);
-        ctx.fillStyle = "#1d4ed8";
+        ctx.fillText("EPISODE 3", canvas.width / 2, canvas.height / 2 - 28);
+        ctx.fillStyle = "#ffffff";
         ctx.font = "900 60px sans-serif";
-        ctx.fillText("EDIT LIKE VOX", canvas.width / 2, canvas.height / 2 + 32);
+        ctx.fillText("EDIT LIKE VOX", canvas.width / 2, canvas.height / 2 + 30);
         return;
       }
 
-      ctx.strokeStyle = "#1e3a8a";
-      ctx.lineWidth = 3.5;
+      const left = 165;
+      const right = 1140;
+      const top = 95;
+      const bottom = 595;
+
+      ctx.strokeStyle = "#d4ff33";
+      ctx.lineWidth = 3;
       ctx.beginPath();
-      ctx.moveTo(170, 120);
-      ctx.lineTo(170, 560);
-      ctx.lineTo(1110, 560);
+      ctx.moveTo(left, top);
+      ctx.lineTo(left, bottom);
+      ctx.lineTo(right, bottom);
       ctx.stroke();
 
-      const dp = easeOutCubic(clamp(p / 0.75, 0, 1));
-      ctx.strokeStyle = "#0f172a";
-      ctx.lineWidth = 4;
-      ctx.beginPath();
-      for (let i = 0; i <= 30 * dp; i++) {
-        const u = i / 30;
-        const x = 170 + u * 940;
-        const y = 560 - Math.pow(u, 1.7) * 400;
-        if (i === 0) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
-      }
-      ctx.stroke();
+      const isLarge = t >= 4.2;
+      const yLabels = isLarge ? ["100", "25M", "50M", "75M", "100M"] : ["100", "2,500", "5,000", "7,500"];
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "600 17px sans-serif";
+      ctx.textAlign = "right";
+      yLabels.forEach((lbl, i) => {
+        const y = bottom - (i / (yLabels.length - 1)) * (bottom - top);
+        ctx.fillText(lbl, left - 16, y + 6);
+      });
 
-      ctx.fillStyle = "#1e3a8a";
-      ctx.font = "800 18px sans-serif";
+      const dp = easeOutCubic(clamp((t - 1.2) / 7.5, 0, 1));
+      const series = [
+        { name: "United States", color: "#f8fafc", amp: 0.95 },
+        { name: "India", color: "#cbd5e1", amp: 0.84 },
+        { name: "Brazil", color: "#94a3b8", amp: 0.66 }
+      ];
+
+      series.forEach((s, idx) => {
+        ctx.strokeStyle = s.color;
+        ctx.lineWidth = 3.2;
+        ctx.beginPath();
+        const steps = 40;
+        const maxS = Math.floor(steps * dp);
+        let lx = left;
+        let ly = bottom;
+        for (let i = 0; i <= maxS; i++) {
+          const u = i / steps;
+          const x = left + u * (right - left);
+          const y = bottom - Math.pow(u, 1.75 - idx * 0.12) * s.amp * (bottom - top);
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+          lx = x;
+          ly = y;
+        }
+        ctx.stroke();
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "700 17px sans-serif";
+        ctx.textAlign = "left";
+        ctx.fillText(s.name, Math.min(lx + 10, right - 140), ly);
+      });
+
+      ctx.fillStyle = "#d4ff33";
+      ctx.font = "700 18px sans-serif";
       ctx.textAlign = "center";
-      ctx.fillText("CASES (100 → 100M)", 240, 100);
-      ctx.fillText("DAYS (0 Days → 1000)", 640, 602);
+      ctx.fillText("CASES", 60, (top + bottom) / 2);
+      ctx.fillText("DAYS (0 Days → 1000)", (left + right) / 2, bottom + 46);
     }
 
     function drawCore3(t, dur) {
-      const p = clamp(t / dur, 0, 1);
-      if (p > 0.75) {
-        ctx.fillStyle = "#0f172a";
-        ctx.font = "900 36px sans-serif";
+      if (t >= dur - 3.0) {
+        ctx.fillStyle = "#facc15";
+        ctx.font = "900 34px sans-serif";
         ctx.textAlign = "center";
-        ctx.fillText("@aleait_solutions", canvas.width / 2, canvas.height / 2);
+        ctx.fillText("@aleait_solutions", canvas.width / 2, canvas.height / 2 - 16);
+        ctx.fillStyle = "#e2e8f0";
+        ctx.font = "600 20px sans-serif";
+        ctx.fillText("AI in Industries • Marketing", canvas.width / 2, canvas.height / 2 + 24);
         return;
       }
 
-      ctx.fillStyle = "#0f172a";
-      ctx.beginPath();
-      ctx.roundRect(90, 110, 540, 54, 14);
-      ctx.fill();
       ctx.fillStyle = "#facc15";
       ctx.font = "800 18px sans-serif";
       ctx.textAlign = "center";
-      ctx.fillText("AI IN INDUSTRIES • EPISODE 2: MARKETING", 360, 144);
+      ctx.fillText("AI IN INDUSTRIES • EPISODE 2: MARKETING", 360, 113);
+
+      const cards = ["META & GOOGLE ADS", "ANALYTICS & SHEETS"];
+      cards.forEach((lbl, i) => {
+        const cx = i === 0 ? 75 : 380;
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "800 18px sans-serif";
+        ctx.textAlign = "left";
+        ctx.fillText(lbl, cx + 16, 654);
+
+        ctx.fillStyle = "#facc15";
+        ctx.fillRect(cx + 16, 678, 180, 14);
+      });
 
       ctx.fillStyle = "#facc15";
-      ctx.fillRect(140, 740, 440, 54);
-      ctx.fillStyle = "#0f172a";
-      ctx.font = "900 34px sans-serif";
-      ctx.fillText("AI Marketing Automation", 360, 777);
+      ctx.fillRect(160, 955, 400, 50);
+      ctx.fillStyle = "#090b0f";
+      ctx.font = "900 36px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("80% • AI optimization", 360, 992);
     }
 
     function drawCore4(t, dur) {
       const p = clamp(t / dur, 0, 1);
       const cx = canvas.width / 2;
-      const cy = 680 - p * 120;
+      const cy = 720 - p * 160;
 
-      ctx.fillStyle = "rgba(255, 255, 255, 0.72)";
-      ctx.beginPath();
-      ctx.moveTo(cx, cy - 230);
-      ctx.lineTo(cx + 280, cy);
-      ctx.lineTo(cx, cy + 230);
-      ctx.lineTo(cx - 280, cy);
-      ctx.closePath();
-      ctx.fill();
-
-      ctx.strokeStyle = "#1d4ed8";
+      ctx.strokeStyle = "#38bdf8";
       ctx.lineWidth = 5;
       ctx.beginPath();
-      ctx.moveTo(cx - 130, cy + 110);
-      ctx.lineTo(cx + 140, cy - 120);
+      ctx.moveTo(cx - 140, cy + 120);
+      ctx.lineTo(cx + 150, cy - 130);
       ctx.stroke();
 
-      ctx.strokeStyle = "#16a34a";
-      ctx.lineWidth = 6;
+      ctx.strokeStyle = "#bef264";
+      ctx.lineWidth = 7;
       ctx.beginPath();
-      ctx.ellipse(cx - 80, cy + 70, 40, 20, -0.5, 0, Math.PI * 2);
+      ctx.ellipse(cx - 95, cy + 75, 46, 22, -0.5, 0, Math.PI * 2);
       ctx.stroke();
 
-      ctx.fillStyle = "#0f172a";
+      ctx.fillStyle = "#bef264";
+      ctx.fillRect(cx - 115, cy - 95, 34, 10);
+
+      ctx.fillStyle = "#38bdf8";
+      ctx.fillRect(cx + 80, cy - 190, 36, 12);
+
+      ctx.fillStyle = "#ffffff";
       ctx.font = "800 22px sans-serif";
       ctx.textAlign = "center";
-      ctx.fillText("NIHONBASHI • TOKYO TOWER • SKYTREE", cx, 110);
+      ctx.fillText("NIHONBASHI • TOKYO TOWER • SKYTREE", cx, 100);
     }
 
     function drawCore5(t, dur) {
-      const p = clamp(t / dur, 0, 1);
-      const pos = p < 0.65;
+      const states = [
+        { price: "$12,480.50", pct: "+2.45%", pos: true },
+        { price: "$12,945.20", pct: "+3.72%", pos: true },
+        { price: "$12,610.80", pct: "-2.58%", pos: false },
+        { price: "$13,180.00", pct: "+4.51%", pos: true },
+        { price: "$12,890.35", pct: "-2.20%", pos: false },
+        { price: "$13,540.90", pct: "+5.05%", pos: true }
+      ];
+      const idx = Math.min(Math.floor((t / dur) * states.length), states.length - 1);
+      const cur = states[idx];
+
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
-      ctx.fillStyle = "#0b0d10";
-      ctx.font = "800 108px sans-serif";
-      ctx.fillText(pos ? "$12,945.20" : "$12,610.80", canvas.width / 2, canvas.height / 2 - 42);
-      ctx.fillStyle = pos ? "#15803d" : "#dc2626";
-      ctx.font = "800 68px sans-serif";
-      ctx.fillText(pos ? "+3.72%" : "-2.58%", canvas.width / 2, canvas.height / 2 + 54);
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "800 116px sans-serif";
+      ctx.fillText(cur.price, canvas.width / 2, canvas.height / 2 - 48);
+
+      ctx.fillStyle = cur.pos ? "#22c55e" : "#ef4444";
+      ctx.font = "700 74px sans-serif";
+      ctx.fillText(cur.pct, canvas.width / 2, canvas.height / 2 + 56);
+
+      if ((t >= 4.4 && t <= 6.2) || (t >= 16.0 && t <= 18.2)) {
+        ctx.fillStyle = "#ffffff";
+        ctx.beginPath();
+        ctx.arc(810, 425, 13, 0, Math.PI * 2);
+        ctx.fill();
+      }
     }
 
     function drawCore6(t, dur) {
-      const p = clamp(t / dur, 0, 1);
-      if (p < 0.2) {
-        ctx.fillStyle = "#0f172a";
-        ctx.font = "900 92px sans-serif";
+      if (t < 1.5) {
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "800 96px sans-serif";
         ctx.textAlign = "center";
-        ctx.fillText("melo", canvas.width / 2, canvas.height / 2 + 24);
-        ctx.fillStyle = "#ff5a00";
-        ctx.beginPath();
-        ctx.arc(canvas.width / 2 + 135, canvas.height / 2 + 18, 16, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.fillText("melo", canvas.width / 2, canvas.height / 2 + 28);
         return;
       }
-      ctx.fillStyle = "#ff5a00";
-      ctx.beginPath();
-      ctx.arc(980, 210, 24, 0, Math.PI * 2);
-      ctx.fill();
 
-      ctx.fillStyle = "#0f172a";
-      ctx.font = "800 60px sans-serif";
-      ctx.textAlign = "center";
-      ctx.fillText(p < 0.75 ? "Ser Creative • É movimento." : "... em algo memorável.", canvas.width / 2, canvas.height / 2);
+      if (t < 27.0) {
+        const lines = [
+          "Ser Creative",
+          "Não se encontra em qualquer lugar",
+          "É verbo",
+          "É movimento.",
+          "É o que muda tudo.",
+          "Ser Creative é dar vida ao que era só ideia."
+        ];
+        const lIdx = Math.min(Math.floor(((t - 1.5) / 25.5) * lines.length), lines.length - 1);
+
+        ctx.fillStyle = "#ff5a00";
+        ctx.beginPath();
+        ctx.arc(980, 220, 22, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "800 60px sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(lines[lIdx], canvas.width / 2, canvas.height / 2 + 16);
+        return;
+      }
+
+      if (t < 32.0) {
+        ctx.fillStyle = "#ff5a00";
+        ctx.font = "800 72px sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("... em algo memorável.", canvas.width / 2, canvas.height / 2 + 16);
+        return;
+      }
+
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "700 24px sans-serif";
+      ctx.textAlign = "left";
+      ctx.fillText("Data Machina (@datamachina)", 315, 255);
+      ctx.font = "600 28px sans-serif";
+      ctx.fillText('"Se fosse pra nos resumir em um..."', 315, 345);
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = "500 18px sans-serif";
+      ctx.fillText("12:30 PM - Maio 05, 2022 • Twitter Web App", 315, 455);
     }
 
     function drawCore7(t, dur) {
-      const p = clamp(t / dur, 0, 1);
-      if (p < 0.35) {
-        ctx.fillStyle = "rgba(255, 255, 255, 0.9)";
-        ctx.beginPath();
-        ctx.roundRect(110, 280, 580, 420, 24);
-        ctx.fill();
+      if (t < 2.2 || (t >= 10.5 && t < 14.5)) {
+        ctx.fillStyle = "#e2e8f0";
+        ctx.font = "500 18px sans-serif";
+        ctx.textAlign = "left";
+        ctx.fillText("Data updated 2h ago", 125, 276);
+        ctx.textAlign = "right";
+        ctx.fillText("Monthly ▾", 675, 276);
 
-        ctx.fillStyle = "#1d4ed8";
-        ctx.font = "900 88px sans-serif";
-        ctx.textAlign = "center";
-        ctx.fillText("400%", canvas.width / 2, canvas.height / 2 - 15);
-        ctx.fillStyle = "#0f172a";
-        ctx.font = "700 22px sans-serif";
-        ctx.fillText("Conversion rate • Data updated 2h ago", canvas.width / 2, canvas.height / 2 + 45);
+        ctx.textAlign = "left";
+        ctx.fillStyle = "#93c5fd";
+        ctx.font = "600 20px sans-serif";
+        ctx.fillText("Conversion rate", 125, 555);
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "800 84px sans-serif";
+        ctx.fillText("400%", 125, 645);
+        ctx.fillStyle = "#4ade80";
+        ctx.font = "600 20px sans-serif";
+        ctx.fillText("Increase vs last month", 125, 698);
         return;
       }
-      if (p < 0.75) {
-        ctx.fillStyle = "#0f172a";
-        ctx.font = "800 30px sans-serif";
+
+      if (t >= 8.0 && t < 10.5) {
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "700 26px sans-serif";
         ctx.textAlign = "center";
-        ctx.fillText("<вайбкода> • vibe-cat.ru", canvas.width / 2, canvas.height / 2);
+        ctx.fillText("Send          Watch again", canvas.width / 2, canvas.height / 2 + 30);
         return;
       }
-      ctx.fillStyle = "#0f172a";
-      ctx.font = "800 32px sans-serif";
+
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "700 28px sans-serif";
       ctx.textAlign = "center";
-      ctx.fillText("Send   •   Watch again", canvas.width / 2, canvas.height / 2);
+      ctx.fillText("<вайбкода>", canvas.width / 2, 150);
+
+      ctx.strokeStyle = "#ffffff";
+      ctx.lineWidth = 8;
+      ctx.beginPath();
+      ctx.moveTo(322, 413);
+      ctx.lineTo(354, 431);
+      ctx.lineTo(322, 449);
+      ctx.stroke();
+
+      const q = "vibe-cat.ru";
+      const shown = q.slice(0, Math.floor(clamp(((t % 5) / 2.2), 0, 1) * q.length));
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "600 24px sans-serif";
+      ctx.textAlign = "left";
+      ctx.fillText(shown, 160, 707);
     }
 
     function drawCore8(t, dur) {
       const words = ["brands", "they", "emotion", "motion", "feeling."];
+      const fgs = ["#60a5fa", "#facc15", "#facc15", "#facc15", "#facc15"];
       const idx = Math.min(Math.floor((t / dur) * words.length), words.length - 1);
 
-      ctx.fillStyle = idx % 2 === 0 ? "#0f172a" : "#1d4ed8";
-      ctx.font = "700 92px sans-serif";
+      ctx.fillStyle = fgs[idx];
+      ctx.font = "600 92px sans-serif";
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       ctx.fillText(words[idx], canvas.width / 2, canvas.height / 2);
 
       if (idx === 0) {
-        ctx.strokeStyle = "#1d4ed8";
+        ctx.strokeStyle = fgs[idx];
         ctx.lineWidth = 4;
         ctx.beginPath();
         ctx.moveTo(215, canvas.height / 2 - 42);
@@ -675,94 +783,58 @@
       }
     }
 
-    // Extended Scenes (9..38) on Unified Light Blue
-    function drawExtendedScene(sc, t, dur) {
+    function drawExtended(sc, t, dur) {
       const sp = sc.spec;
-      const p = clamp(t / dur, 0, 1);
-      const slide = (1 - easeOutCubic(clamp(p / 0.4, 0, 1))) * 36;
-
-      // Top progress accent bar
-      ctx.fillStyle = sp.accent;
-      ctx.fillRect(0, 0, canvas.width * p, 7);
-
+      const p = easeOutCubic(clamp(t / (dur * 0.5), 0, 1));
       ctx.save();
-      ctx.translate(canvas.width / 2 + slide, canvas.height / 2);
+      ctx.translate(canvas.width / 2 + (1 - p) * 30, canvas.height / 2);
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
 
-      // Clean white frosted card behind text on light blue stage
-      const cardW = Math.min(canvas.width * 0.84, 860);
-      const cardH = 260;
-      ctx.fillStyle = "rgba(255, 255, 255, 0.84)";
-      ctx.strokeStyle = "rgba(37, 99, 235, 0.22)";
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.roundRect(-cardW / 2, -cardH / 2, cardW, cardH, 22);
-      ctx.fill();
-      ctx.stroke();
-
       ctx.fillStyle = sp.accent;
-      ctx.font = "800 18px sans-serif";
-      ctx.fillText(`SCENE ${sc.id} / 38 • ${sp.ratio}`, 0, -68);
+      ctx.font = "700 20px sans-serif";
+      ctx.fillText(`SCENE ${sc.id} / 38`, 0, -76);
 
-      ctx.fillStyle = "#0f172a";
-      ctx.font = "800 44px sans-serif";
-      ctx.fillText(sp.title, 0, 0);
+      ctx.fillStyle = sp.fg;
+      ctx.font = "800 52px sans-serif";
+      ctx.fillText(sc.name, 0, -10);
 
-      ctx.fillStyle = "#334155";
-      ctx.font = "600 21px sans-serif";
-      ctx.fillText(sp.sub, 0, 58);
+      ctx.fillStyle = sp.fg;
+      ctx.globalAlpha = 0.8;
+      ctx.font = "500 22px sans-serif";
+      ctx.fillText(sc.desc, 0, 52);
       ctx.restore();
     }
 
-    function renderScene(idx, t) {
+    function render(idx, t) {
       const sc = ALL_SCENES[idx];
-      const p = clamp(t / sc.duration, 0, 1);
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-      // 1. Always render unified Light Blue background first
-      drawUnifiedLightBlueBackground(t);
-
-      // 2. Apply Camera Angle / Pan / Zoom
-      ctx.save();
-      applyCameraTransform(sc, p);
-
-      switch (idx) {
-        case 0: drawCore1(t, sc.duration); break;
-        case 1: drawCore2(t, sc.duration); break;
-        case 2: drawCore3(t, sc.duration); break;
-        case 3: drawCore4(t, sc.duration); break;
-        case 4: drawCore5(t, sc.duration); break;
-        case 5: drawCore6(t, sc.duration); break;
-        case 6: drawCore7(t, sc.duration); break;
-        case 7: drawCore8(t, sc.duration); break;
-        default: drawExtendedScene(sc, t, sc.duration); break;
+      switch (sc.kind) {
+        case "core1": drawCore1(t, sc.duration); break;
+        case "core2": drawCore2(t, sc.duration); break;
+        case "core3": drawCore3(t, sc.duration); break;
+        case "core4": drawCore4(t, sc.duration); break;
+        case "core5": drawCore5(t, sc.duration); break;
+        case "core6": drawCore6(t, sc.duration); break;
+        case "core7": drawCore7(t, sc.duration); break;
+        case "core8": drawCore8(t, sc.duration); break;
+        default: drawExtended(sc, t, sc.duration); break;
       }
 
-      ctx.restore();
-
-      // 3. Apply Transition & Camera HUD
-      drawSceneTransition(sc, p);
-      drawCameraHud(sc);
-
-      metaClock.textContent = `${t.toFixed(1)}s / ${sc.duration.toFixed(1)}s • ${sc.w}×${sc.h}`;
+      footerClock.textContent = `${t.toFixed(1)}s / ${sc.duration.toFixed(1)}s • ${sc.w}×${sc.h}`;
     }
 
-    function goToScene(idx, withSound = true) {
+    function selectScene(idx) {
       currentIdx = (idx + ALL_SCENES.length) % ALL_SCENES.length;
       sceneTime = 0;
       const sc = ALL_SCENES[currentIdx];
-      if (canvas.width !== sc.w || canvas.height !== sc.h) {
-        canvas.width = sc.w;
-        canvas.height = sc.h;
-      }
-      sceneSelect.value = String(currentIdx);
-      metaTitle.textContent = `Scene ${sc.id}/38: ${sc.name}`;
-      metaDesc.textContent = `${sc.desc} • Cam: ${sc.camera.label}`;
-      if (withSound) playTransitionSound(currentIdx % 2 === 0 ? "whoosh" : "pop");
-      renderScene(currentIdx, 0);
+      applyCanvasSize(sc);
+      syncInputsToCurrent();
+      render(currentIdx, 0);
     }
 
-    function tick(ts) {
+    function loop(ts) {
       if (lastTs === null) lastTs = ts;
       const dt = (ts - lastTs) / 1000;
       lastTs = ts;
@@ -772,39 +844,68 @@
         sceneTime += dt;
         if (sceneTime >= sc.duration) {
           if (autoNext) {
-            goToScene(currentIdx + 1, true);
+            selectScene(currentIdx + 1);
           } else {
             sceneTime = 0;
           }
         }
       }
 
-      renderScene(currentIdx, sceneTime);
-      requestAnimationFrame(tick);
+      render(currentIdx, sceneTime);
+      requestAnimationFrame(loop);
     }
 
-    prevBtn.addEventListener("click", () => goToScene(currentIdx - 1, true));
-    nextBtn.addEventListener("click", () => goToScene(currentIdx + 1, true));
-    sceneSelect.addEventListener("change", (e) => goToScene(Number(e.target.value), true));
+    prevBtn.addEventListener("click", () => selectScene(currentIdx - 1));
+    nextBtn.addEventListener("click", () => selectScene(currentIdx + 1));
+    sceneSelect.addEventListener("change", (e) => selectScene(Number(e.target.value)));
 
     playPauseBtn.addEventListener("click", () => {
-      ensureAudio();
       isPlaying = !isPlaying;
       playPauseBtn.textContent = isPlaying ? "Pause" : "Play";
-      playTransitionSound("pop");
     });
 
     autoBtn.addEventListener("click", () => {
       autoNext = !autoNext;
       autoBtn.textContent = `Auto-Next: ${autoNext ? "ON" : "OFF"}`;
-      playTransitionSound("pop");
     });
 
-    soundBtn.addEventListener("click", () => {
-      soundEnabled = !soundEnabled;
-      soundBtn.textContent = `Sound FX: ${soundEnabled ? "ON" : "OFF"}`;
-      soundBtn.classList.toggle("sound-on", soundEnabled);
-      if (soundEnabled) playTransitionSound("pop");
+    fullscreenBtn.addEventListener("click", async () => {
+      try {
+        if (!document.fullscreenElement) {
+          await stageContainer.requestFullscreen();
+        } else {
+          await document.exitFullscreen();
+        }
+      } catch (err) {
+        console.error(err);
+      }
+    });
+
+    document.addEventListener("fullscreenchange", () => {
+      fullscreenBtn.textContent = document.fullscreenElement ? "Exit Full Screen" : "Full Screen";
+    });
+
+    toggleUpdateBtn.addEventListener("click", () => {
+      updateDrawer.classList.toggle("open");
+      syncInputsToCurrent();
+    });
+
+    applyUpdateBtn.addEventListener("click", () => {
+      const sc = ALL_SCENES[currentIdx];
+      const newName = editTitleInput.value.trim();
+      const newSub = editSubInput.value.trim();
+      const newDur = parseFloat(editDurInput.value);
+
+      if (newName) sc.name = newName;
+      if (newSub) sc.desc = newSub;
+      if (!Number.isNaN(newDur) && newDur >= 0.5 && newDur <= 120) {
+        sc.duration = newDur;
+        sceneTime = Math.min(sceneTime, sc.duration);
+      }
+
+      sceneSelect.options[currentIdx].textContent = `${sc.id}/38 — ${sc.name}`;
+      syncInputsToCurrent();
+      render(currentIdx, sceneTime);
     });
 
     // Export 1: Standalone HTML
@@ -813,46 +914,47 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "38_scenes_light_blue_suite.html";
+      a.download = "38_scenes_no_bg_no_border.html";
       a.click();
       URL.revokeObjectURL(url);
     });
 
     // Export 2: Scene Timeline JSON
     exportJsonBtn.addEventListener("click", () => {
-      const payload = {
-        background: "Unified Light Blue (#d6ecff -> #e6f3ff)",
+      const data = {
+        backgroundRemoved: true,
+        borderRemoved: true,
         totalScenes: ALL_SCENES.length,
         exportedAt: new Date().toISOString(),
         scenes: ALL_SCENES
       };
-      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json;charset=utf-8" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "38_scenes_light_blue_timeline.json";
+      a.download = "38_scenes_no_bg_no_border.json";
       a.click();
       URL.revokeObjectURL(url);
     });
 
     // Export 3: WebM Video Capture
     let recorder = null;
-    let recordedChunks = [];
+    let chunks = [];
     exportWebmBtn.addEventListener("click", () => {
       if (!recorder || recorder.state === "inactive") {
         if (!canvas.captureStream) return;
-        recordedChunks = [];
+        chunks = [];
         const stream = canvas.captureStream(30);
         recorder = new MediaRecorder(stream, { mimeType: "video/webm" });
         recorder.ondataavailable = (ev) => {
-          if (ev.data.size > 0) recordedChunks.push(ev.data);
+          if (ev.data.size > 0) chunks.push(ev.data);
         };
         recorder.onstop = () => {
-          const blob = new Blob(recordedChunks, { type: "video/webm" });
+          const blob = new Blob(chunks, { type: "video/webm" });
           const url = URL.createObjectURL(blob);
           const a = document.createElement("a");
           a.href = url;
-          a.download = `light_blue_scene_${currentIdx + 1}.webm`;
+          a.download = `scene_${currentIdx + 1}_nobg_noborder.webm`;
           a.click();
           URL.revokeObjectURL(url);
         };
@@ -864,8 +966,8 @@
       }
     });
 
-    goToScene(0, false);
-    requestAnimationFrame(tick);
+    selectScene(0);
+    requestAnimationFrame(loop);
   </script>
 </body>
 </html>
