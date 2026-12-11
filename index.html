@@ -3,21 +3,33 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Exported Motion Graphics Explainer (Scenes 1, 7, 27 & Graph + Blur Reveal)</title>
+  <title>30-Scene Combined Motion Graphics Explainer (Sprint + AE + Alex AI + Google Workspace Gemini)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;600;700&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Hind+Siliguri:wght@500;600;700&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg-canvas: #f8f9fb;
       --grid-line: rgba(148, 163, 184, 0.22);
       --guide-accent: rgba(99, 102, 241, 0.28);
+      --text-dark: #0f172a;
+      --text-muted: #64748b;
+      --purple-tag-bg: #f3e8ff;
+      --purple-tag-text: #7e22ce;
+      --col-todo: #1e293b;
+      --col-progress: #2563eb;
+      --col-done: #10b981;
+      --badge-pink: #ec4899;
+      --cyan-accent: #22d3ee;
+      --cyan-soft: rgba(34, 211, 238, 0.16);
       --neon-yellow: #facc15;
+      --ae-bg: #161618;
+      --ae-panel: #1f1f23;
+      --ae-border: #2e2e34;
+      --ae-pink: #f43f5e;
+      --g-blue: #1a73e8;
+      --g-blue-bright: #2563eb;
       --g-lavender-band: #eef1fa;
-      --lime-glow: #39ff14;
-      --lime-green: #22c55e;
-      --forest-dark: #032908;
-      --forest-black: #001202;
     }
 
     * {
@@ -37,50 +49,45 @@
       overflow: hidden;
     }
 
+    /* Main Viewport */
     #viewport {
       position: relative;
-      width: min(100vw, 100vh);
-      height: min(100vw, 100vh);
+      width: 100vw;
+      height: 100vh;
       background: var(--bg-canvas);
       overflow: hidden;
-      box-shadow: 0 28px 90px rgba(0, 0, 0, 0.75);
       transition: background 0.85s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
+    #viewport.teal-mode {
+      background: radial-gradient(circle at 70% 50%, #0d3b49 0%, #051c24 70%, #031217 100%);
+    }
+    #viewport.dark-studio-mode {
+      background: radial-gradient(circle at 50% 35%, #0f1b33 0%, #080b12 65%, #040508 100%);
+    }
     #viewport.charcoal-chart-mode {
       background: #101216;
     }
-
+    #viewport.ae-mode {
+      background: var(--ae-bg);
+    }
+    #viewport.outro-mode {
+      background: radial-gradient(circle at 50% 50%, #0f2942 0%, #06101d 65%, #03070f 100%);
+    }
+    #viewport.alex-light-mode {
+      background: radial-gradient(circle at 20% 25%, #e0f2fe 0%, #f8faff 48%, #ede9fe 100%);
+    }
+    #viewport.alex-sky-mode {
+      background: radial-gradient(circle at 75% 30%, #dbeafe 0%, #f5f3ff 52%, #e0f2fe 100%);
+    }
+    #viewport.alex-dark-mode {
+      background: radial-gradient(circle at 50% 45%, #0f2557 0%, #060d21 62%, #02050e 100%);
+    }
     #viewport.gws-mode {
-      background: linear-gradient(
-        180deg,
-        var(--g-lavender-band) 0px,
-        var(--g-lavender-band) 44px,
-        #f8fafc 44px,
-        #ffffff calc(100% - 44px),
-        var(--g-lavender-band) calc(100% - 44px),
-        var(--g-lavender-band) 100%
-      );
+      background: linear-gradient(180deg, var(--g-lavender-band) 0px, var(--g-lavender-band) 44px, #f8fafc 44px, #ffffff calc(100% - 44px), var(--g-lavender-band) calc(100% - 44px), var(--g-lavender-band) 100%);
     }
 
-    #viewport.graph-blur-mode {
-      background: #ffffff;
-      box-shadow: inset 0 0 90px rgba(15, 23, 42, 0.08), 0 28px 90px rgba(0, 0, 0, 0.75);
-    }
-
-    #end-flash-overlay {
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(circle at 50% 50%, rgba(254, 240, 138, 0.55) 0%, rgba(244, 114, 182, 0.35) 55%, rgba(255, 255, 255, 0) 100%);
-      opacity: 0;
-      pointer-events: none;
-      z-index: 120;
-      transition: opacity 0.35s ease;
-    }
-    #end-flash-overlay.flash-active {
-      opacity: 1;
-    }
-
+    /* TOP SEPARATE SMALL TIME CARDS */
     #top-time-bar {
       position: fixed;
       top: 14px;
@@ -120,6 +127,7 @@
       color: #fde047;
     }
 
+    /* 2D / 2.5D Camera Rig */
     #camera-rig {
       position: absolute;
       inset: 0;
@@ -130,6 +138,7 @@
       perspective: 1400px;
     }
 
+    /* Architectural Grid & Guidelines */
     .canvas-grid, .guide-crosshair-v, .guide-crosshair-h, .guide-frame-box {
       opacity: 0;
       pointer-events: none;
@@ -141,18 +150,16 @@
     #viewport.show-guides .guide-frame-box {
       opacity: 1;
     }
-    #viewport.charcoal-chart-mode .canvas-grid,
-    #viewport.charcoal-chart-mode .guide-crosshair-v,
-    #viewport.charcoal-chart-mode .guide-crosshair-h,
-    #viewport.charcoal-chart-mode .guide-frame-box,
+    #viewport.teal-mode .canvas-grid,
+    #viewport.teal-mode .guide-crosshair-v,
+    #viewport.teal-mode .guide-crosshair-h,
+    #viewport.teal-mode .guide-frame-box {
+      opacity: 0.16;
+    }
     #viewport.gws-mode .canvas-grid,
     #viewport.gws-mode .guide-crosshair-v,
     #viewport.gws-mode .guide-crosshair-h,
-    #viewport.gws-mode .guide-frame-box,
-    #viewport.graph-blur-mode .canvas-grid,
-    #viewport.graph-blur-mode .guide-crosshair-v,
-    #viewport.graph-blur-mode .guide-crosshair-h,
-    #viewport.graph-blur-mode .guide-frame-box {
+    #viewport.gws-mode .guide-frame-box {
       opacity: 0;
     }
 
@@ -175,7 +182,7 @@
       position: absolute; inset: 44px; border: 1px solid rgba(148, 163, 184, 0.35);
     }
 
-    /* SCENE 01: Play Circle & Cursor */
+    /* ================= PART A: SCENES 1 - 12 ================= */
     #scene1-play {
       position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(1);
       width: 92px; height: 92px; border-radius: 50%; background: #e2e8f0; border: 2px solid #cbd5e1;
@@ -197,7 +204,104 @@
     #pointer-cursor.active { opacity: 1; }
     #pointer-cursor.click-press { transform: scale(0.78); }
 
-    /* SCENE 07: Neon Line Chart */
+    /* Scene 2: Sprint Card */
+    #sprint-card {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(0.75);
+      width: 550px; background: linear-gradient(180deg, #ffffff 0%, #f7f6fc 100%);
+      border: 1px solid #e2e8f0; border-radius: 22px; padding: 26px 30px;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.09);
+      opacity: 0; pointer-events: none; transition: all 0.65s cubic-bezier(0.22, 1, 0.36, 1); z-index: 15;
+    }
+    #sprint-card.visible { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+    #sprint-card.expanded { width: 660px; box-shadow: 0 30px 75px rgba(15, 23, 42, 0.14); }
+    #sprint-card.exit-left { opacity: 0; transform: translate(-135%, -50%) scale(0.92); }
+
+    .sprint-header { display: flex; justify-content: space-between; align-items: flex-start; }
+    .sprint-badge { display: inline-block; background: var(--purple-tag-bg); color: var(--purple-tag-text); font-size: 12px; font-weight: 700; padding: 4px 12px; border-radius: 999px; margin-bottom: 10px; }
+    .sprint-title { font-size: 26px; font-weight: 800; color: var(--text-dark); margin-bottom: 10px; }
+    .view-project-link { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: #6b21a8; background: rgba(126, 34, 206, 0.08); padding: 5px 11px; border-radius: 8px; }
+    .top-assignee { display: flex; align-items: center; gap: 8px; background: #f1f5f9; padding: 6px 12px 6px 8px; border-radius: 999px; font-size: 13px; font-weight: 600; color: #334155; }
+    .avatar-dot { width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; color: #fff; }
+    .kanban-board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; max-height: 0; opacity: 0; overflow: hidden; margin-top: 0; transition: all 0.65s cubic-bezier(0.22, 1, 0.36, 1); }
+    #sprint-card.expanded .kanban-board { max-height: 240px; opacity: 1; margin-top: 20px; }
+    .kanban-col { border-radius: 14px; padding: 12px; color: #fff; display: flex; flex-direction: column; gap: 8px; }
+    .col-todo { background: var(--col-todo); }
+    .col-progress { background: var(--col-progress); }
+    .col-done { background: var(--col-done); }
+    .col-label { font-size: 11px; font-weight: 800; letter-spacing: 0.08em; display: flex; justify-content: space-between; }
+    .mini-task { background: rgba(255, 255, 255, 0.14); border-radius: 8px; padding: 8px 10px; font-size: 12px; }
+    .mini-bar { height: 4px; border-radius: 4px; background: rgba(255, 255, 255, 0.35); margin-top: 5px; width: 75%; }
+    .sprint-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 18px; padding-top: 14px; border-top: 1px solid #e2e8f0; }
+    .team-row { display: flex; align-items: center; gap: 10px; }
+    .team-pill { display: inline-flex; align-items: center; gap: 7px; background: #ffffff; border: 1px solid #e2e8f0; padding: 4px 12px 4px 6px; border-radius: 999px; font-size: 13px; font-weight: 600; color: #1e293b; }
+    .team-label { font-size: 12px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; }
+    .pink-count-badge { width: 28px; height: 28px; border-radius: 50%; background: var(--badge-pink); color: #ffffff; font-size: 13px; font-weight: 800; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 16px rgba(236, 72, 153, 0.4); }
+
+    /* Scene 3: Forever Pill */
+    #forever-pill {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(0.5);
+      background: #ffffff; color: #1e293b; font-size: 21px; font-weight: 700;
+      padding: 16px 34px; border-radius: 999px; border: 1px solid #e2e8f0;
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.12); opacity: 0; z-index: 30; white-space: nowrap;
+      transition: all 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    #forever-pill.center-show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+    #forever-pill.bottom-left { top: auto; bottom: 60px; left: 60px; transform: translate(0, 0) scale(0.84); background: #f8fafc; }
+    #forever-pill.fade-out { opacity: 0; transform: translate(-30px, 20px) scale(0.75); }
+
+    /* Scene 4: Approval Cards */
+    #approval-stage { position: absolute; top: 47%; left: 50%; transform: translate(-50%, -50%); display: flex; align-items: center; justify-content: center; gap: 24px; z-index: 20; pointer-events: none; }
+    .approval-card { width: 250px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 20px; padding: 22px; box-shadow: 0 20px 50px rgba(15, 23, 42, 0.08); opacity: 0; transform: translateX(-60px) scale(0.9); transition: all 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
+    .approval-card.show { opacity: 1; transform: translateX(0) scale(1); }
+    #approval-stage.exit-left .approval-card { opacity: 0; transform: translateX(-180px) scale(0.9); }
+    .star-badge { width: 36px; height: 36px; border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 10px; font-size: 17px; }
+    .card-1 .star-badge { background: #fce7f3; color: #ec4899; }
+    .card-2 .star-badge { background: #e0f2fe; color: #0284c7; }
+    .card-3 .star-badge { background: #fef3c7; color: #d97706; }
+    .approval-title { font-size: 18px; font-weight: 800; color: var(--text-dark); margin-bottom: 14px; }
+    .skeleton-line { height: 8px; background: #e2e8f0; border-radius: 6px; margin-bottom: 9px; }
+    .skeleton-line.short { width: 62%; margin-bottom: 18px; }
+    .progress-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 7px; font-size: 12px; font-weight: 700; color: var(--text-muted); }
+    .status-dots { display: flex; gap: 6px; }
+    .status-dots span { width: 8px; height: 8px; border-radius: 50%; }
+    .progress-track { width: 100%; height: 9px; background: #f1f5f9; border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; width: 0%; border-radius: 999px; transition: width 0.85s cubic-bezier(0.22, 1, 0.36, 1); }
+    .card-1 .progress-fill { background: linear-gradient(90deg, #ec4899, #a855f7); }
+    .card-2 .progress-fill { background: linear-gradient(90deg, #38bdf8, #818cf8); }
+    .card-3 .progress-fill { background: linear-gradient(90deg, #f59e0b, #ec4899); }
+
+    /* Scene 5: SARAH Teal Card */
+    #sarah-wrapper { position: absolute; top: 50%; right: -760px; transform: translateY(-50%) scale(0.95); width: 640px; z-index: 35; transition: right 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.5s ease; }
+    #sarah-wrapper.slide-in { right: calc(50% - 320px); transform: translateY(-50%) scale(1.03); opacity: 1; }
+    #sarah-wrapper.exit-out { opacity: 0; transform: translate(-120px, -50%) scale(0.92); }
+    .sarah-shadow-card { position: absolute; inset: 16px -16px -20px 22px; background: rgba(8, 47, 58, 0.55); border: 1px solid rgba(34, 211, 238, 0.25); border-radius: 26px; z-index: -1; }
+    .sarah-main-card { background: linear-gradient(145deg, #0a3642 0%, #062129 60%, #092c36 100%); border: 1.5px solid rgba(34, 211, 238, 0.45); border-radius: 26px; padding: 34px 38px; color: #ffffff; box-shadow: 0 35px 90px rgba(0, 0, 0, 0.55); }
+    .sarah-top-row { display: flex; align-items: center; gap: 16px; margin-bottom: 22px; }
+    .sarah-avatar { width: 58px; height: 58px; border-radius: 50%; background: linear-gradient(135deg, #22d3ee, #0284c7); border: 2px solid #67e8f9; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 800; color: #041d24; position: relative; }
+    .online-dot { position: absolute; bottom: 2px; right: 2px; width: 13px; height: 13px; border-radius: 50%; background: #10b981; border: 2px solid #062129; }
+    .online-badge { display: inline-flex; align-items: center; gap: 8px; background: var(--cyan-soft); border: 1px solid rgba(34, 211, 238, 0.4); color: #67e8f9; font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; padding: 6px 14px; border-radius: 999px; }
+    .online-pulse { width: 8px; height: 8px; border-radius: 50%; background: #22d3ee; box-shadow: 0 0 10px #22d3ee; }
+    .sarah-name { font-size: 48px; font-weight: 800; letter-spacing: 0.04em; line-height: 1; margin-bottom: 8px; }
+    .sarah-role { font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 700; letter-spacing: 0.16em; color: #38bdf8; margin-bottom: 24px; }
+    .ticket-quote-box { background: rgba(4, 22, 28, 0.72); border: 1px solid rgba(34, 211, 238, 0.35); border-left: 4px solid #22d3ee; border-radius: 14px; padding: 18px 22px; font-size: 20px; font-weight: 600; color: #e0f2fe; margin-bottom: 24px; display: flex; align-items: center; justify-content: space-between; }
+    .ticket-tag { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #22d3ee; background: rgba(34, 211, 238, 0.12); padding: 4px 10px; border-radius: 6px; }
+    .assigning-footer { display: flex; align-items: center; justify-content: space-between; padding-top: 16px; border-top: 1px solid rgba(34, 211, 238, 0.2); }
+    .assigning-label { font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; letter-spacing: 0.18em; color: #67e8f9; }
+    .assigning-bar { width: 140px; height: 6px; background: rgba(255,255,255,0.12); border-radius: 999px; overflow: hidden; }
+    .assigning-bar-fill { width: 0%; height: 100%; background: #22d3ee; transition: width 1.1s ease 0.25s; }
+    #sarah-wrapper.slide-in .assigning-bar-fill { width: 100%; }
+
+    /* Scene 6 & 8: Live-Action Presenter Close-Up */
+    #presenter-scene { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; opacity: 0; pointer-events: none; transform: scale(1.06); transition: opacity 0.5s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); z-index: 40; }
+    #presenter-scene.active { opacity: 1; transform: scale(1); }
+    .studio-rim-glow { position: absolute; width: 580px; height: 580px; border-radius: 50%; background: radial-gradient(circle, rgba(37, 99, 235, 0.38) 0%, rgba(14, 165, 233, 0.12) 45%, transparent 72%); top: 14%; filter: blur(22px); z-index: 1; }
+    .presenter-svg { position: relative; width: 540px; max-width: 92vw; height: auto; z-index: 2; filter: drop-shadow(0 20px 50px rgba(0, 0, 0, 0.85)); }
+    .mouth-talk { transform-origin: 250px 232px; animation: mouthSpeak 0.3s infinite alternate ease-in-out; }
+    @keyframes mouthSpeak { 0% { transform: scaleY(0.45); } 100% { transform: scaleY(1.25); } }
+    .presenter-caption { position: absolute; bottom: 54px; z-index: 5; background: rgba(5, 8, 15, 0.86); border: 1px solid rgba(56, 189, 248, 0.35); padding: 10px 26px; border-radius: 12px; font-size: 24px; font-weight: 900; letter-spacing: 0.06em; color: #ffffff; text-transform: uppercase; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6); }
+    .presenter-caption span { color: #38bdf8; }
+
+    /* Scene 7: Neon Line Chart */
     #chart-scene { position: absolute; inset: 0; opacity: 0; pointer-events: none; transition: opacity 0.5s ease; z-index: 38; }
     #chart-scene.active { opacity: 1; }
     .vertical-grid-6 { position: absolute; inset: 0 12%; display: flex; justify-content: space-between; pointer-events: none; }
@@ -210,7 +314,115 @@
     .chart-val-label { fill: #fef08a; font-family: 'JetBrains Mono', monospace; font-size: 18px; font-weight: 700; text-anchor: middle; opacity: 0; transition: opacity 0.35s ease; }
     .chart-val-label.pop { opacity: 1; }
 
-    /* SCENE 27: Google Workspace + Gemini Prompt Card */
+    /* Scene 9: Adobe After Effects UI */
+    #ae-interface { position: absolute; inset: 0; display: grid; grid-template-rows: 38px 1fr 220px; grid-template-columns: 250px 1fr 270px; background: var(--ae-bg); color: #d4d4d8; opacity: 0; pointer-events: none; transform: scale(0.97); transition: all 0.6s cubic-bezier(0.22, 1, 0.36, 1); z-index: 45; }
+    #ae-interface.active { opacity: 1; transform: scale(1); }
+    .ae-topbar { grid-column: 1 / 4; background: #121214; border-bottom: 1px solid var(--ae-border); display: flex; align-items: center; justify-content: space-between; padding: 0 16px; font-size: 12px; }
+    .ae-app-badge { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; color: #e4e4e7; }
+    .ae-logo-box { background: #00005b; color: #9999ff; border: 1px solid #9999ff; font-weight: 800; font-size: 11px; padding: 2px 6px; border-radius: 4px; }
+    .ae-project-tab { background: #232329; border-top: 2px solid var(--ae-pink); padding: 6px 14px; font-size: 12px; font-weight: 600; color: #ffffff; }
+    .ae-timecode { font-family: 'JetBrains Mono', monospace; color: #38bdf8; font-weight: 700; font-size: 13px; }
+    .ae-left-panel, .ae-right-panel { background: var(--ae-panel); border-right: 1px solid var(--ae-border); padding: 12px; font-size: 12px; }
+    .ae-right-panel { border-right: none; border-left: 1px solid var(--ae-border); }
+    .ae-panel-title { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #a1a1aa; padding-bottom: 8px; border-bottom: 1px solid var(--ae-border); margin-bottom: 10px; }
+    .ae-tree-item { padding: 6px 8px; border-radius: 5px; display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
+    .ae-tree-item.selected { background: rgba(244, 63, 94, 0.22); border: 1px solid rgba(244, 63, 94, 0.5); color: #ffffff; }
+    .ae-comp-view { position: relative; background: #0d0d0f; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .ae-comp-canvas { position: relative; width: 86%; height: 82%; background: radial-gradient(circle at 50% 45%, #1d1f26 0%, #101115 100%); border: 1px solid #32323a; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding-bottom: 34px; }
+    .comp-mini-graph { width: 72%; height: 110px; margin-bottom: 18px; }
+    .started-banner { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+    .started-text { font-size: 40px; font-weight: 900; letter-spacing: 0.14em; color: #f4f4f5; }
+    .year-series-row { display: flex; align-items: center; gap: 24px; font-family: 'JetBrains Mono', monospace; font-size: 15px; font-weight: 700; }
+    .year-series-row span.active-yr { color: #ffffff; background: rgba(244, 63, 94, 0.28); border: 1px solid var(--ae-pink); padding: 2px 8px; border-radius: 5px; }
+    .preset-chip { background: #27272d; padding: 7px 10px; border-radius: 6px; margin-bottom: 6px; display: flex; justify-content: space-between; }
+    .ae-timeline-panel { grid-column: 1 / 4; background: #18181b; border-top: 1px solid var(--ae-border); display: grid; grid-template-columns: 320px 1fr; position: relative; }
+    .ae-layer-list { border-right: 1px solid var(--ae-border); padding: 8px 12px; display: flex; flex-direction: column; gap: 6px; }
+    .ae-layer-row { height: 28px; background: #222227; border-radius: 4px; padding: 0 10px; display: flex; align-items: center; justify-content: space-between; font-size: 12px; font-weight: 600; }
+    .ae-layer-row.highlight { background: rgba(244, 63, 94, 0.25); border-left: 3px solid var(--ae-pink); color: #ffffff; }
+    .ae-tracks-area { position: relative; padding: 8px 16px; display: flex; flex-direction: column; gap: 6px; background-image: linear-gradient(to right, rgba(255,255,255,0.05) 1px, transparent 1px); background-size: 48px 100%; }
+    .ae-track-bar { height: 28px; border-radius: 4px; background: #6366f1; opacity: 0.85; display: flex; align-items: center; padding: 0 10px; font-size: 11px; font-weight: 700; color: #fff; }
+    .ae-track-bar.pink { background: var(--ae-pink); width: 78%; }
+    .ae-playhead { position: absolute; top: 0; bottom: 0; left: 22%; width: 2px; background: var(--ae-pink); box-shadow: 0 0 10px var(--ae-pink); transition: left 2s linear; }
+    #ae-interface.active .ae-playhead { left: 68%; }
+
+    /* Scenes 10-12: KPI, Collab Hub & Sprint Outro */
+    .centered-stage { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transform: scale(0.94); transition: all 0.65s cubic-bezier(0.22, 1, 0.36, 1); z-index: 46; }
+    .centered-stage.active { opacity: 1; transform: scale(1); }
+    .kpi-grid { display: grid; grid-template-columns: repeat(3, 240px); gap: 22px; margin-top: 22px; }
+    .kpi-box { background: rgba(15, 23, 42, 0.78); border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 22px; padding: 26px 24px; color: #ffffff; backdrop-filter: blur(12px); }
+    .kpi-num { font-size: 42px; font-weight: 900; color: #38bdf8; margin-bottom: 8px; }
+    .collab-hub-card { width: 660px; max-width: 92vw; background: linear-gradient(145deg, #0b2538 0%, #061523 100%); border: 1.5px solid rgba(34, 211, 238, 0.4); border-radius: 26px; padding: 32px 36px; color: #ffffff; }
+    .collab-row { display: flex; align-items: center; justify-content: space-between; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.1); padding: 14px 18px; border-radius: 14px; margin-top: 14px; }
+    .status-pill-green { background: rgba(16, 185, 129, 0.2); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.45); padding: 4px 12px; border-radius: 999px; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; }
+
+    /* ================= PART B: SCENES 13 - 22 (ALEX / MYALEX AI EXPLAINER) ================= */
+    .alex-scene {
+      position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      opacity: 0; pointer-events: none; transform: scale(0.94) translateY(16px);
+      transition: opacity 0.6s ease, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1); z-index: 60;
+    }
+    .alex-scene.active { opacity: 1; transform: scale(1) translateY(0); }
+
+    .hero-headline { font-size: clamp(38px, 5.2vw, 68px); font-weight: 900; color: var(--text-dark); letter-spacing: -0.03em; line-height: 1.1; text-align: center; }
+    .gradient-blue-text { background: linear-gradient(135deg, #0284c7 0%, #3b82f6 50%, #7c3aed 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .white-hero-text { color: #ffffff; text-shadow: 0 10px 35px rgba(56, 189, 248, 0.35); }
+    .losing-sub { font-size: 15px; font-weight: 700; color: #ef4444; background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.25); padding: 6px 16px; border-radius: 999px; margin-bottom: 16px; }
+    .thousands-zoom { display: inline-block; font-size: clamp(54px, 7vw, 94px); font-weight: 900; }
+
+    .notif-card { width: 460px; max-width: 90vw; background: rgba(255, 255, 255, 0.95); border: 1px solid #e2e8f0; border-radius: 24px; padding: 24px; box-shadow: 0 28px 65px rgba(15, 23, 42, 0.1); position: relative; }
+    .notif-header { display: flex; align-items: center; justify-content: space-between; padding-bottom: 16px; border-bottom: 1px solid #f1f5f9; margin-bottom: 16px; }
+    .badge-8 { background: #2563eb; color: #fff; font-size: 12px; font-weight: 800; width: 24px; height: 24px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; margin-left: 8px; }
+    .clear-btn { background: linear-gradient(135deg, #e0e7ff, #dbeafe); color: #4338ca; font-size: 13px; font-weight: 700; padding: 6px 14px; border-radius: 999px; border: 1px solid #c7d2fe; transition: all 0.2s ease; }
+    .clear-btn.clicked { background: #4f46e5; color: #fff; transform: scale(0.9); }
+    .notif-item { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 12px 16px; margin-bottom: 10px; display: flex; align-items: center; gap: 12px; transition: all 0.4s ease; }
+    .notif-item.cleared { opacity: 0; transform: translateX(40px); }
+
+    .alex-script { font-family: 'Caveat', cursive; font-size: clamp(92px, 12vw, 146px); font-weight: 700; line-height: 0.95; background: linear-gradient(120deg, #2563eb 0%, #38bdf8 48%, #8b5cf6 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; padding: 0 20px; }
+    .alex-underline { width: 260px; height: 7px; border-radius: 999px; background: linear-gradient(90deg, #38bdf8, #6366f1, #a855f7); margin-top: 6px; }
+
+    .connector-row { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; justify-content: center; }
+    .pill-myalex { background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%); color: #fff; font-size: 20px; font-weight: 800; padding: 15px 30px; border-radius: 999px; box-shadow: 0 16px 35px rgba(99, 102, 241, 0.35); }
+    .chain-circle { width: 48px; height: 48px; border-radius: 50%; background: #fff; border: 1.5px solid #cbd5e1; display: flex; align-items: center; justify-content: center; font-size: 20px; }
+    .pill-channel { background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%); color: #fff; font-size: 18px; font-weight: 700; padding: 15px 26px; border-radius: 999px; display: flex; align-items: center; gap: 10px; }
+
+    .floating-cluster { position: relative; width: 680px; height: 350px; max-width: 94vw; display: flex; align-items: center; justify-content: center; }
+    .app-bubble { position: absolute; width: 68px; height: 68px; border-radius: 50%; background: radial-gradient(circle at 30% 30%, #ffffff 0%, #e0f2fe 100%); border: 1.5px solid rgba(56, 189, 248, 0.45); box-shadow: 0 14px 32px rgba(56, 189, 248, 0.25); display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; color: #0284c7; animation: floatBob 3s infinite ease-in-out alternate; }
+    @keyframes floatBob { 0% { transform: translateY(0px); } 100% { transform: translateY(-10px); } }
+
+    .dashboard-25d { width: 820px; max-width: 92vw; background: rgba(255, 255, 255, 0.96); border: 1px solid #e2e8f0; border-radius: 26px; box-shadow: 0 38px 90px rgba(15, 23, 42, 0.16); display: grid; grid-template-columns: 210px 1fr; overflow: hidden; transform: rotateX(6deg) rotateY(-7deg) rotateZ(0.8deg); }
+    .dash-sidebar { background: #f8fafc; border-right: 1px solid #e2e8f0; padding: 22px 16px; display: flex; flex-direction: column; gap: 8px; }
+    .dash-nav-item { padding: 9px 12px; border-radius: 10px; font-size: 13px; font-weight: 700; color: #475569; }
+    .dash-nav-item.active { background: #e0e7ff; color: #3730a3; }
+    .dash-main { padding: 26px 30px; }
+    .dash-cards-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 18px; }
+    .dash-tool-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 16px; padding: 16px; }
+    .dash-action-btn { display: inline-block; background: #2563eb; color: #fff; font-size: 12px; font-weight: 700; padding: 7px 14px; border-radius: 8px; margin-top: 10px; }
+
+    .call-pulse-stage { position: relative; width: 240px; height: 240px; display: flex; align-items: center; justify-content: center; }
+    .pulse-ring { position: absolute; border-radius: 50%; border: 2px solid rgba(56, 189, 248, 0.45); animation: ringExpand 2.1s infinite ease-out; }
+    .pulse-ring.r1 { width: 135px; height: 135px; }
+    .pulse-ring.r2 { width: 190px; height: 190px; animation-delay: 0.5s; }
+    .pulse-ring.r3 { width: 240px; height: 240px; animation-delay: 1s; }
+    @keyframes ringExpand { 0% { transform: scale(0.8); opacity: 0.9; } 100% { transform: scale(1.22); opacity: 0; } }
+    .phone-core-circle { width: 92px; height: 92px; border-radius: 50%; background: linear-gradient(135deg, #0284c7, #2563eb); display: flex; align-items: center; justify-content: center; z-index: 5; }
+    .phone-core-circle svg { width: 38px; height: 38px; fill: #fff; }
+
+    .waveform-bars { display: flex; align-items: center; gap: 7px; height: 74px; margin-bottom: 22px; }
+    .wave-bar { width: 7px; border-radius: 999px; background: linear-gradient(180deg, #ffffff 0%, #38bdf8 60%, #2563eb 100%); animation: waveDance 0.65s infinite alternate ease-in-out; }
+    @keyframes waveDance { 0% { height: 16px; opacity: 0.6; } 100% { height: 70px; opacity: 1; } }
+
+    .prompt-capsule { width: 680px; max-width: 92vw; background: rgba(255, 255, 255, 0.98); border: 2px solid #7dd3fc; box-shadow: 0 0 38px rgba(56, 189, 248, 0.45); border-radius: 999px; padding: 14px 18px 14px 28px; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+    .prompt-text { font-size: 18px; font-weight: 700; color: #0f172a; white-space: nowrap; overflow: hidden; border-right: 2.5px solid #2563eb; width: 0; }
+    .alex-scene.active .prompt-text { animation: typingPrompt 2.1s steps(44, end) forwards; }
+    @keyframes typingPrompt { from { width: 0; } to { width: 100%; } }
+    .send-plane-btn { width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(135deg, #3b82f6, #8b5cf6); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .send-plane-btn svg { width: 20px; height: 20px; fill: #fff; }
+
+    .leads-result-card { width: 660px; max-width: 92vw; background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(56, 189, 248, 0.4); border-radius: 24px; padding: 26px 30px; color: #fff; }
+    .lead-row { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px; margin-top: 10px; font-size: 14px; }
+    .lead-tag { background: rgba(56, 189, 248, 0.2); color: #7dd3fc; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+
+    /* ================= PART C: SCENES 23 - 30 (GOOGLE WORKSPACE + GEMINI) ================= */
     .gws-scene {
       position: absolute; inset: 0;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -222,6 +434,39 @@
     .gws-scene.active {
       opacity: 1;
       transform: scale(1);
+    }
+
+    .gws-title-row {
+      display: flex; align-items: center; gap: 10px;
+      font-size: clamp(32px, 4.4vw, 54px); font-weight: 700; color: #202124; letter-spacing: -0.02em;
+    }
+    .gws-cursor-bar {
+      display: inline-block; width: 3px; height: 1.05em; background: #1a73e8;
+      animation: blinkCursor 0.8s infinite step-end;
+    }
+    @keyframes blinkCursor { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+    .gws-studio-text {
+      font-size: clamp(44px, 6vw, 76px); font-weight: 800; color: #202124; letter-spacing: -0.03em;
+    }
+    .gws-studio-text .dio-blue { color: #1a73e8; }
+
+    .gws-gray-play {
+      width: 112px; height: 112px; border-radius: 50%; background: #9aa0a6;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 18px 40px rgba(32, 33, 36, 0.14);
+    }
+    .gws-gray-play svg { width: 42px; height: 42px; fill: #ffffff; margin-left: 6px; }
+
+    .gws-design-line {
+      display: flex; align-items: center; gap: 18px; flex-wrap: wrap; justify-content: center;
+      font-size: clamp(34px, 4.5vw, 56px); font-weight: 800; color: #202124;
+    }
+    .gws-mini-prompt-pill {
+      background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 16px;
+      padding: 12px 22px; font-size: 16px; font-weight: 600; color: #3c4043;
+      box-shadow: 0 14px 36px rgba(99, 102, 241, 0.16);
+      display: inline-flex; align-items: center; gap: 10px;
     }
 
     .gws-prompt-card {
@@ -240,242 +485,207 @@
     }
     .gws-create-btn.pressed { transform: scale(0.92); background: #1557b0; }
 
-    /* GRAPH ANIMATION + BLUR TYPE-ON REVEAL */
-    #graph-blur-scene {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 28px 24px;
-      opacity: 0;
-      pointer-events: none;
-      z-index: 90;
-      transition: opacity 0.45s ease;
+    .gws-automate-layout {
+      width: 860px; max-width: 94vw; display: grid; grid-template-columns: 280px 1fr; gap: 32px; align-items: center;
     }
-    #graph-blur-scene.active {
-      opacity: 1;
+    .gws-workflow-panel {
+      background: #ffffff; border: 1px solid #dadce0; border-radius: 18px; padding: 16px 18px;
+      box-shadow: 0 18px 44px rgba(15, 23, 42, 0.08); font-size: 12.5px; color: #202124;
+    }
+    .wf-badge { display: inline-block; font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; padding: 2px 8px; border-radius: 6px; background: #e8f0fe; color: #1a73e8; margin-bottom: 6px; }
+    .wf-step { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 7px 10px; margin-bottom: 6px; font-weight: 600; display: flex; justify-content: space-between; }
+    .wf-add { font-size: 11.5px; font-weight: 700; color: #1a73e8; padding-top: 4px; }
+
+    .gws-analyze-bg {
+      position: absolute; inset: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px;
+      padding: 40px; opacity: 0.14; pointer-events: none; font-size: 38px; font-weight: 800; color: #9aa0a6;
+      align-items: center; justify-items: center;
+    }
+    .gws-focus-box {
+      position: relative; padding: 14px 28px; border: 2px solid #1a73e8; border-radius: 14px;
+      background: rgba(255, 255, 255, 0.92); box-shadow: 0 14px 36px rgba(26, 115, 232, 0.16);
+      display: inline-flex; align-items: center; gap: 12px;
+    }
+    .gws-corner-dot { position: absolute; width: 8px; height: 8px; background: #ffffff; border: 2px solid #1a73e8; border-radius: 2px; }
+    .gws-corner-dot.tl { top: -5px; left: -5px; }
+    .gws-corner-dot.tr { top: -5px; right: -5px; }
+    .gws-corner-dot.bl { bottom: -5px; left: -5px; }
+    .gws-corner-dot.br { bottom: -5px; right: -5px; }
+
+    .gws-prioritize-row { display: flex; align-items: center; gap: 18px; }
+    .gws-check-circle {
+      width: 54px; height: 54px; border-radius: 50%; border: 3px solid #1a73e8;
+      background: #e8f0fe; display: flex; align-items: center; justify-content: center;
+      color: #1a73e8; font-size: 26px; font-weight: 900; transform: scale(0.7); opacity: 0;
+      transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .gws-check-circle.checked { transform: scale(1); opacity: 1; }
+
+    .gws-orbit-wrap { position: relative; width: 420px; height: 320px; display: flex; align-items: center; justify-content: center; }
+    .gws-center-gemini {
+      width: 84px; height: 84px; border-radius: 24px; background: #ffffff;
+      border: 1.5px solid #dadce0; box-shadow: 0 18px 42px rgba(26, 115, 232, 0.18);
+      display: flex; align-items: center; justify-content: center; z-index: 4;
+    }
+    .gws-app-chip {
+      position: absolute; width: 52px; height: 52px; border-radius: 14px; background: #ffffff;
+      border: 1px solid #e2e8f0; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.1);
+      display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800;
     }
 
-    .graph-stage-zoom {
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      transform: scale(0.84);
-      transition: transform 3.8s cubic-bezier(0.16, 1, 0.3, 1);
+    .gws-effortless-stage {
+      position: relative; width: 920px; max-width: 96vw; height: 420px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
     }
-    #graph-blur-scene.active .graph-stage-zoom {
-      transform: scale(1.03);
+    .gws-float-mini {
+      position: absolute; background: #ffffff; border: 1px solid #dadce0; border-radius: 14px;
+      padding: 10px 14px; box-shadow: 0 14px 32px rgba(15, 23, 42, 0.08); font-size: 11.5px; font-weight: 700; color: #202124;
     }
 
-    .top-header-block {
-      position: relative;
-      width: 84%;
-      text-align: center;
-      margin-bottom: 16px;
-    }
-
-    .how-to-sub {
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: #0f172a;
-      margin-bottom: 4px;
-    }
-
-    .graph-anim-title {
-      font-size: clamp(22px, 3.6vw, 34px);
-      font-weight: 900;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: #6b8272;
-      line-height: 1.05;
-    }
-
-    .alight-logo-badge {
-      position: absolute;
-      right: -8px;
-      top: 50%;
-      transform: translateY(-50%) scale(0.2);
-      opacity: 0;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: #0f172a;
-      color: #ffffff;
-      border: 1.5px solid #39ff14;
-      padding: 6px 10px;
-      border-radius: 12px;
-      font-size: 11px;
-      font-weight: 800;
-      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.22);
-      transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.45s ease;
-    }
-    .alight-logo-badge.pop-in {
-      opacity: 1;
-      transform: translateY(-50%) scale(1);
-    }
-    .alight-mark {
-      width: 18px;
-      height: 18px;
-      border-radius: 5px;
-      background: linear-gradient(135deg, #00e5ff, #ff007f, #ffea00);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      color: #0f172a;
-      font-weight: 900;
-      font-size: 11px;
-    }
-
-    .earning-graph-card {
-      width: 82%;
-      height: 290px;
-      background: linear-gradient(165deg, var(--forest-dark) 0%, var(--forest-black) 100%);
-      border-radius: 22px;
-      border: 1.5px solid rgba(57, 255, 20, 0.25);
-      box-shadow:
-        0 24px 55px rgba(3, 41, 8, 0.35),
-        0 0 28px rgba(34, 197, 94, 0.16),
-        inset 0 0 26px rgba(0, 0, 0, 0.65);
-      padding: 20px 22px 18px;
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      overflow: hidden;
-    }
-
-    .earning-top-left {
-      z-index: 3;
-      text-align: left;
-    }
-    .earning-label {
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: #4ade80;
-      margin-bottom: 2px;
-    }
-    .earning-amount {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: clamp(28px, 4.5vw, 42px);
-      font-weight: 900;
-      color: #ffffff;
-      line-height: 1.05;
-      text-shadow: 0 2px 14px rgba(57, 255, 20, 0.25);
-    }
-
-    .lime-curve-svg {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 2;
-    }
-    .lime-stroke-path {
-      fill: none;
-      stroke: var(--lime-glow);
-      stroke-width: 4.5;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-      filter: drop-shadow(0 0 8px rgba(57, 255, 20, 0.75));
-      stroke-dasharray: 900;
-      stroke-dashoffset: 900;
-      transition: stroke-dashoffset 3.2s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    #graph-blur-scene.active .lime-stroke-path {
-      stroke-dashoffset: 0;
-    }
-    .lime-end-dot {
-      fill: var(--lime-glow);
-      stroke: #ffffff;
-      stroke-width: 2;
-      filter: drop-shadow(0 0 10px var(--lime-glow));
-      opacity: 0;
-      transition: opacity 0.35s ease 2.9s;
-    }
-    #graph-blur-scene.active .lime-end-dot {
-      opacity: 1;
-    }
-
-    .blur-type-on-wrap {
-      margin-top: 18px;
-      text-align: center;
-      z-index: 5;
-    }
-    .blur-type-on-text {
-      display: inline-flex;
-      align-items: baseline;
-      gap: 1px;
-      font-size: clamp(32px, 5vw, 48px);
-      font-weight: 900;
-      letter-spacing: -0.02em;
-      color: #0f172a;
-    }
-    .blur-char {
-      display: inline-block;
-      opacity: 0;
-      filter: blur(12px);
-      transform: translateY(8px) scale(1.06);
-      transition:
-        opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1),
-        filter 0.48s cubic-bezier(0.22, 1, 0.36, 1),
-        transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .blur-char.revealed {
-      opacity: 1;
-      filter: blur(0px);
-      transform: translateY(0) scale(1);
-    }
-
+    /* ================= BOTTOM EXPORT & PLAYBACK HUD ================= */
     #hud-controls {
       position: fixed; bottom: 18px; right: 22px;
       display: flex; align-items: center; gap: 8px;
-      background: rgba(13, 19, 33, 0.92); backdrop-filter: blur(12px);
+      background: rgba(13, 19, 33, 0.94); backdrop-filter: blur(12px);
       padding: 8px 14px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.16);
       z-index: 500; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+      transition: opacity 0.3s ease;
     }
     #hud-controls.hidden-hud { opacity: 0; pointer-events: none; }
     .hud-btn {
       background: rgba(255, 255, 255, 0.1); color: #f8fafc; border: none;
       padding: 6px 12px; border-radius: 999px;
       font-family: 'Inter', 'Hind Siliguri', sans-serif; font-size: 12px; font-weight: 600; cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease;
     }
     .hud-btn:hover { background: rgba(56, 189, 248, 0.35); }
+    .hud-btn:active { transform: scale(0.95); }
     .hud-btn.export-html { background: rgba(16, 185, 129, 0.22); border: 1px solid rgba(16, 185, 129, 0.45); color: #6ee7b7; }
+    .hud-btn.export-json { background: rgba(250, 204, 21, 0.2); border: 1px solid rgba(250, 204, 21, 0.45); color: #fde047; }
     .hud-btn.export-video { background: rgba(244, 63, 94, 0.25); border: 1px solid rgba(244, 63, 94, 0.5); color: #fda4af; }
+    .hud-btn.export-video.recording { background: #e11d48; color: #fff; animation: recPulse 1s infinite alternate; }
+    @keyframes recPulse { from { opacity: 1; } to { opacity: 0.65; } }
+    .scene-select {
+      background: rgba(15, 23, 42, 0.95); color: #e2e8f0; border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 999px; padding: 5px 10px; font-size: 12px; font-family: 'Hind Siliguri', sans-serif; outline: none;
+    }
   </style>
 </head>
 <body>
 
+  <!-- TOP SEPARATE SMALL TIME CARDS (SCENE TIME + TOTAL TIME) -->
   <div id="top-time-bar">
     <div class="small-time-card" id="scene-time-card">
-      <span id="scene-label-bn">প্রথম সিন</span> - <span class="val-time" id="scene-time-val">00/02</span>
+      <span id="scene-label-bn">সিন ০১ / ৩০</span> — <span class="val-time" id="scene-time-val">00.0/02.5</span>
     </div>
     <div class="small-time-card total-card" id="total-time-card">
-      টুটাল টাইম = <span class="val-time" id="total-time-val">00.00</span>
+      মোট সময় = <span class="val-time" id="total-time-val">00.00 / 75.00</span>
     </div>
   </div>
 
   <div id="viewport" class="show-guides">
     <div id="camera-rig">
+      <!-- Guidelines (Part A) -->
       <div class="canvas-grid"></div>
       <div class="guide-crosshair-v"></div>
       <div class="guide-crosshair-h"></div>
       <div class="guide-frame-box"></div>
 
-      <!-- SCENE 01 -->
+      <!-- SCENE 01: Play Circle & Cursor -->
       <div id="scene1-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
       <svg id="pointer-cursor" viewBox="0 0 28 28">
         <path d="M5 3L23 14.5L14.5 16.5L10.5 24.5L5 3Z" fill="#0f172a" stroke="#ffffff" stroke-width="2.2" stroke-linejoin="round"/>
       </svg>
 
-      <!-- SCENE 07 -->
+      <!-- SCENE 02: Sprint / Project Card -->
+      <div id="sprint-card">
+        <div class="sprint-header">
+          <div>
+            <div class="sprint-badge">sprint14-Active</div>
+            <h1 class="sprint-title">Project workflow redesign.</h1>
+            <div class="view-project-link"><span>view project</span><span>→</span></div>
+          </div>
+          <div class="top-assignee"><div class="avatar-dot" style="background:#7e22ce;">K</div><span>kaeleb</span></div>
+        </div>
+        <div class="kanban-board">
+          <div class="kanban-col col-todo"><div class="col-label"><span>TODO</span><span>3</span></div><div class="mini-task">Wireframe Audit<div class="mini-bar"></div></div><div class="mini-task">User Flow Specs<div class="mini-bar" style="width:55%"></div></div></div>
+          <div class="kanban-col col-progress"><div class="col-label"><span>IN-PROGRESS</span><span>2</span></div><div class="mini-task">UI Token System<div class="mini-bar" style="width:85%"></div></div><div class="mini-task">Motion Prototype<div class="mini-bar" style="width:60%"></div></div></div>
+          <div class="kanban-col col-done"><div class="col-label"><span>DONE</span><span>5</span></div><div class="mini-task">Discovery Sync<div class="mini-bar" style="width:100%"></div></div><div class="mini-task">Design Brief<div class="mini-bar" style="width:100%"></div></div></div>
+        </div>
+        <div class="sprint-footer">
+          <div class="team-row">
+            <span class="team-label">Team</span>
+            <div class="team-pill"><div class="avatar-dot" style="background:#2563eb;">F</div><span>Filip Bofer</span></div>
+            <div class="team-pill"><div class="avatar-dot" style="background:#7e22ce;">K</div><span>kaeleb</span></div>
+          </div>
+          <div class="pink-count-badge">4</div>
+        </div>
+      </div>
+
+      <!-- SCENE 03: "this takes forever .." Pill -->
+      <div id="forever-pill">this takes forever ..</div>
+
+      <!-- SCENE 04: Approval Cards -->
+      <div id="approval-stage">
+        <div class="approval-card card-1" id="app-card-1">
+          <div class="star-badge">★</div><div class="approval-title">Approval</div>
+          <div class="skeleton-line"></div><div class="skeleton-line short"></div>
+          <div class="progress-meta"><span>Review 01</span><div class="status-dots"><span style="background:#ec4899"></span><span style="background:#a855f7"></span></div></div>
+          <div class="progress-track"><div class="progress-fill" id="prog-1"></div></div>
+        </div>
+        <div class="approval-card card-2" id="app-card-2">
+          <div class="star-badge">★</div><div class="approval-title">Approval</div>
+          <div class="skeleton-line"></div><div class="skeleton-line short"></div>
+          <div class="progress-meta"><span>Design QA</span><div class="status-dots"><span style="background:#38bdf8"></span><span style="background:#818cf8"></span></div></div>
+          <div class="progress-track"><div class="progress-fill" id="prog-2"></div></div>
+        </div>
+        <div class="approval-card card-3" id="app-card-3">
+          <div class="star-badge">★</div><div class="approval-title">Approval</div>
+          <div class="skeleton-line"></div><div class="skeleton-line short"></div>
+          <div class="progress-meta"><span>Sign-Off</span><div class="status-dots"><span style="background:#f59e0b"></span><span style="background:#ec4899"></span></div></div>
+          <div class="progress-track"><div class="progress-fill" id="prog-3"></div></div>
+        </div>
+      </div>
+
+      <!-- SCENE 05: SARAH Dark Teal Card -->
+      <div id="sarah-wrapper">
+        <div class="sarah-shadow-card"></div>
+        <div class="sarah-main-card">
+          <div class="sarah-top-row">
+            <div class="sarah-avatar">S<span class="online-dot"></span></div>
+            <div class="online-badge"><span class="online-pulse"></span><span>ONLINE @sarah</span></div>
+          </div>
+          <div class="sarah-name">SARAH</div>
+          <div class="sarah-role">LEAD DESIGN</div>
+          <div class="ticket-quote-box"><span>"Create ticket for this"</span><span class="ticket-tag">AUTO-SYNC</span></div>
+          <div class="assigning-footer"><div class="assigning-label">ASSIGNING TASKS</div><div class="assigning-bar"><div class="assigning-bar-fill"></div></div></div>
+        </div>
+      </div>
+
+      <!-- SCENE 06 & 08: Live-Action Presenter Close-Up -->
+      <div id="presenter-scene">
+        <div class="studio-rim-glow"></div>
+        <svg class="presenter-svg" viewBox="0 0 500 460">
+          <defs>
+            <linearGradient id="jacketGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1e293b"/><stop offset="50%" stop-color="#090d16"/><stop offset="100%" stop-color="#020408"/></linearGradient>
+            <linearGradient id="rimLight" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#38bdf8" stop-opacity="0.85"/><stop offset="50%" stop-color="#38bdf8" stop-opacity="0"/><stop offset="100%" stop-color="#2563eb" stop-opacity="0.9"/></linearGradient>
+            <linearGradient id="skinGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#eab696"/><stop offset="100%" stop-color="#c68663"/></linearGradient>
+          </defs>
+          <path d="M40 460 C55 340, 120 310, 250 310 C380 310, 445 340, 460 460 Z" fill="url(#jacketGrad)" stroke="url(#rimLight)" stroke-width="4"/>
+          <path d="M195 312 L250 410 L305 312 Z" fill="#111827"/>
+          <rect x="218" y="255" width="64" height="68" rx="22" fill="#c68663"/>
+          <rect x="172" y="92" width="156" height="186" rx="74" fill="url(#skinGrad)" stroke="url(#rimLight)" stroke-width="3"/>
+          <path d="M168 158 C165 82, 335 82, 332 158 C326 116, 290 105, 250 105 C210 105, 174 116, 168 158 Z" fill="#0f172a"/>
+          <rect x="200" y="164" width="32" height="5" rx="2.5" fill="#1e293b"/>
+          <rect x="268" y="164" width="32" height="5" rx="2.5" fill="#1e293b"/>
+          <circle cx="216" cy="180" r="6" fill="#0f172a"/><circle cx="284" cy="180" r="6" fill="#0f172a"/>
+          <path d="M250 178 L244 208 L256 208" fill="none" stroke="#a16243" stroke-width="3" stroke-linecap="round"/>
+          <ellipse class="mouth-talk" cx="250" cy="232" rx="18" ry="8" fill="#450a0a"/>
+        </svg>
+        <div class="presenter-caption" id="presenter-text">THIS IS <span>AFTER EFFECTS.</span></div>
+      </div>
+
+      <!-- SCENE 07: Neon-Yellow Line Chart -->
       <div id="chart-scene">
         <div class="vertical-grid-6"><div class="v-line"></div><div class="v-line"></div><div class="v-line"></div><div class="v-line"></div><div class="v-line"></div><div class="v-line"></div></div>
         <svg id="neon-chart-svg" viewBox="0 0 1200 680" preserveAspectRatio="none">
@@ -489,221 +699,655 @@
         </svg>
       </div>
 
-      <!-- SCENE 27 -->
-      <div class="gws-scene" id="gws-s27">
-        <div class="gws-prompt-card">
-          <div class="gws-prompt-label">
-            <span>✦</span>
-            <span>Gemini Agent Prompt</span>
-          </div>
-          <div class="gws-prompt-body" id="gws-prompt-typed">When I get an email, check the tone and route urgent client requests to a priority sheet.</div>
-          <div class="gws-prompt-footer">
-            <div class="gws-create-btn" id="gws-create-btn">+ Create</div>
-          </div>
+      <!-- SCENE 09: Adobe After Effects UI -->
+      <div id="ae-interface">
+        <div class="ae-topbar">
+          <div class="ae-app-badge"><span class="ae-logo-box">Ae</span><span>Adobe After Effects</span><span class="ae-project-tab">SonduckFilm Tutorial.aep</span></div>
+          <div class="ae-timecode">0:00:01:20</div>
         </div>
-      </div>
-
-      <!-- GRAPH ANIMATION + BLUR REVEAL -->
-      <div id="graph-blur-scene">
-        <div class="graph-stage-zoom" id="graph-stage-zoom">
-          <div class="top-header-block">
-            <div class="how-to-sub">HOW TO CREATE THIS</div>
-            <div class="graph-anim-title">GRAPH ANIMATION</div>
-            <div class="alight-logo-badge" id="alight-logo-badge">
-              <span class="alight-mark">A</span>
-              <span>Alight Motion</span>
-            </div>
-          </div>
-
-          <div class="earning-graph-card">
-            <div class="earning-top-left">
-              <div class="earning-label">EARNING</div>
-              <div class="earning-amount" id="earning-counter">$1318</div>
-            </div>
-
-            <svg class="lime-curve-svg" viewBox="0 0 520 220" preserveAspectRatio="none">
-              <path
-                class="lime-stroke-path"
-                d="M 24 192 C 95 178, 130 156, 175 148 C 225 140, 265 95, 320 76 C 375 56, 425 42, 488 26"
-              />
-              <circle class="lime-end-dot" cx="488" cy="26" r="6" />
+        <div class="ae-left-panel">
+          <div class="ae-panel-title">Project • SonduckFilm Tutorial</div>
+          <div class="ae-tree-item selected"><span>📁 Main Comp [2019-2024]</span><span>1920x1080</span></div>
+          <div class="ae-tree-item"><span>🚀 Rocket_Icon.ai</span><span>Vector</span></div>
+          <div class="ae-tree-item"><span>⭐ Star_Badge.ai</span><span>Vector</span></div>
+          <div class="ae-tree-item"><span>📈 Growth_Line_Null</span><span>3D Null</span></div>
+        </div>
+        <div class="ae-comp-view">
+          <div class="ae-comp-canvas">
+            <svg class="comp-mini-graph" viewBox="0 0 600 120">
+              <polyline fill="none" stroke="#facc15" stroke-width="4" points="30,105 135,75 240,85 345,42 450,50 570,15" />
+              <circle cx="30" cy="105" r="5" fill="#facc15"/><circle cx="135" cy="75" r="5" fill="#facc15"/><circle cx="240" cy="85" r="5" fill="#facc15"/><circle cx="345" cy="42" r="5" fill="#facc15"/><circle cx="450" cy="50" r="5" fill="#facc15"/><circle cx="570" cy="15" r="6" fill="#facc15"/>
             </svg>
+            <div class="started-banner"><span style="font-size:24px;">🚀 ★</span><div class="started-text">STARTED</div></div>
+            <div class="year-series-row"><span>2019</span><span>2020</span><span>2021</span><span>2022</span><span>2023</span><span class="active-yr">2024</span></div>
           </div>
+        </div>
+        <div class="ae-right-panel">
+          <div class="ae-panel-title">Effects &amp; Graph Presets</div>
+          <div class="preset-chip"><span>Glow Intensity</span><span style="color:#facc15;">85%</span></div>
+          <div class="preset-chip"><span>Trim Paths End</span><span style="color:#38bdf8;">100%</span></div>
+          <div class="preset-chip"><span>Easy Ease Graph</span><span style="color:#f43f5e;">Active</span></div>
+        </div>
+        <div class="ae-timeline-panel">
+          <div class="ae-layer-list">
+            <div class="ae-panel-title" style="margin-bottom:2px;">Timeline Layers</div>
+            <div class="ae-layer-row highlight"><span>#1 • 2024 [Active Milestone]</span><span style="color:#f43f5e;">●</span></div>
+            <div class="ae-layer-row"><span>#2 • 2023 [Growth Node]</span><span>●</span></div>
+            <div class="ae-layer-row"><span>#3 • 2022 [Baseline Layer]</span><span>●</span></div>
+          </div>
+          <div class="ae-tracks-area">
+            <div class="ae-playhead"></div>
+            <div class="ae-track-bar pink">2024_Keyframe_Sequence (0:00:01:20)</div>
+            <div class="ae-track-bar">2023_Data_Node_Reveal</div>
+            <div class="ae-track-bar" style="background:#0ea5e9; width:90%;">2022_Grid_&_Line_Comp</div>
+          </div>
+        </div>
+      </div>
 
-          <div class="blur-type-on-wrap">
-            <div class="blur-type-on-text" id="blur-type-on-text" aria-label="Motion.">
-              <span class="blur-char">M</span>
-              <span class="blur-char">o</span>
-              <span class="blur-char">t</span>
-              <span class="blur-char">i</span>
-              <span class="blur-char">o</span>
-              <span class="blur-char">n</span>
-              <span class="blur-char">.</span>
+      <!-- SCENE 10: Workflow Efficiency & KPI Metrics -->
+      <div class="centered-stage" id="scene10-kpi">
+        <div class="online-badge">WORKFLOW EFFICIENCY • REAL-TIME IMPACT</div>
+        <div class="kpi-grid">
+          <div class="kpi-box"><div class="kpi-num">3.4x</div><div>Faster Sprint Approvals &amp; Sign-Off</div></div>
+          <div class="kpi-box"><div class="kpi-num">+156%</div><div>Growth Velocity (2019 → 2024)</div></div>
+          <div class="kpi-box"><div class="kpi-num">100%</div><div>Automated Ticket &amp; Team Sync</div></div>
+        </div>
+      </div>
+
+      <!-- SCENE 11: Multi-Team Collaboration Hub -->
+      <div class="centered-stage" id="scene11-collab">
+        <div class="collab-hub-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <div>
+              <div style="font-size:12px; color:#38bdf8; font-weight:700; letter-spacing:0.12em;">UNIFIED WORKSPACE HUB</div>
+              <div style="font-size:26px; font-weight:800;">Cross-Functional Team Sync</div>
+            </div>
+            <span class="status-pill-green">ALL SYSTEMS LIVE</span>
+          </div>
+          <div class="collab-row">
+            <div><strong>Design &amp; Motion Team</strong><div style="font-size:12px; color:#94a3b8;">Sarah • Kaeleb • Filip Bofer</div></div>
+            <span class="status-pill-green">APPROVED</span>
+          </div>
+          <div class="collab-row">
+            <div><strong>After Effects Render Pipeline</strong><div style="font-size:12px; color:#94a3b8;">1080p 60fps Master Comp</div></div>
+            <span class="status-pill-green">SYNCED</span>
+          </div>
+          <div class="collab-row">
+            <div><strong>Sprint 14 Delivery Board</strong><div style="font-size:12px; color:#94a3b8;">12/12 Tasks Completed</div></div>
+            <span class="status-pill-green">100% DONE</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCENE 12: Sprint Outro -->
+      <div class="centered-stage" id="scene12-outro">
+        <div class="online-badge" style="margin-bottom:16px;">PART 01 COMPLETE • SEAMLESS WORKFLOW</div>
+        <div class="hero-headline white-hero-text">Design. Animate.<br><span style="color:#38bdf8;">Ship 3x Faster.</span></div>
+        <div style="color:#94a3b8; font-size:16px; margin-top:14px;">Transitioning to AI Automation Layer...</div>
+      </div>
+
+      <!-- ================= PART B: SCENES 13 - 22 (ALEX AI EXPLAINER) ================= -->
+      <!-- SCENE 13: Hero Hook -->
+      <div class="alex-scene" id="scene13">
+        <div class="online-badge" style="background:rgba(37,99,235,0.1); color:#2563eb; border-color:rgba(37,99,235,0.25); margin-bottom:18px;">NEXT-GEN AI WORKFORCE</div>
+        <h2 class="hero-headline">Your business runs<br><span class="gradient-blue-text">24/7 on Autopilot.</span></h2>
+      </div>
+
+      <!-- SCENE 14: Losing Leads Hook -->
+      <div class="alex-scene" id="scene14">
+        <div class="losing-sub">⚠ MISSED CALLS &amp; SLOW REPLIES</div>
+        <h2 class="hero-headline">Stop losing<br><span class="thousands-zoom gradient-blue-text">THOUSANDS</span><br>every single month.</h2>
+      </div>
+
+      <!-- SCENE 15: Notification Overload -> Clear All -->
+      <div class="alex-scene" id="scene15">
+        <div class="notif-card">
+          <div class="notif-header">
+            <div style="font-weight:800; font-size:16px; color:#0f172a;">Missed Alerts <span class="badge-8" id="notif-badge">8</span></div>
+            <button class="clear-btn" id="notif-clear-btn">Clear All</button>
+          </div>
+          <div class="notif-item" id="ni-1"><span>📞</span><div><strong>Missed Call • Lead #402</strong><div style="font-size:12px; color:#64748b;">2 mins ago • Unanswered</div></div></div>
+          <div class="notif-item" id="ni-2"><span>💬</span><div><strong>WhatsApp Inquiry</strong><div style="font-size:12px; color:#64748b;">"Are you available tomorrow?"</div></div></div>
+          <div class="notif-item" id="ni-3"><span>✉️</span><div><strong>Website Quote Request</strong><div style="font-size:12px; color:#64748b;">Waiting 4 hours for reply</div></div></div>
+        </div>
+      </div>
+
+      <!-- SCENE 16: Meet Alex Signature Reveal -->
+      <div class="alex-scene" id="scene16">
+        <div style="font-size:15px; font-weight:800; letter-spacing:0.22em; color:#64748b; text-transform:uppercase; margin-bottom:6px;">INTRODUCING YOUR AI PARTNER</div>
+        <div class="alex-script">Alex</div>
+        <div class="alex-underline"></div>
+      </div>
+
+      <!-- SCENE 17: Omnichannel Connector Pills -->
+      <div class="alex-scene" id="scene17">
+        <div style="font-size:20px; font-weight:800; color:#0f172a; margin-bottom:24px;">Instant Sync Across Every Channel</div>
+        <div class="connector-row">
+          <div class="pill-myalex">⚡ MyAlex AI</div>
+          <div class="chain-circle">🔗</div>
+          <div class="pill-channel">📞 Voice Calls</div>
+          <div class="pill-channel">💬 SMS &amp; WhatsApp</div>
+          <div class="pill-channel">🌐 Web Chat</div>
+        </div>
+      </div>
+
+      <!-- SCENE 18: Floating App Ecosystem Cluster -->
+      <div class="alex-scene" id="scene18">
+        <h3 class="hero-headline" style="font-size:34px; margin-bottom:10px;">Connected to Your Stack</h3>
+        <div class="floating-cluster">
+          <div class="pill-myalex" style="z-index:5; font-size:22px; padding:18px 36px;">✨ Alex Core</div>
+          <div class="app-bubble" style="top:24px; left:95px;">📅<br>Calendar</div>
+          <div class="app-bubble" style="top:18px; right:105px; animation-delay:0.4s;">📊<br>CRM</div>
+          <div class="app-bubble" style="bottom:32px; left:75px; animation-delay:0.8s;">📧<br>Gmail</div>
+          <div class="app-bubble" style="bottom:28px; right:85px; animation-delay:1.2s;">💳<br>Stripe</div>
+          <div class="app-bubble" style="top:135px; left:15px; animation-delay:0.6s;">💬<br>Slack</div>
+          <div class="app-bubble" style="top:135px; right:15px; animation-delay:1s;">⚡<br>Zapier</div>
+        </div>
+      </div>
+
+      <!-- SCENE 19: 2.5D Isometric Dashboard -->
+      <div class="alex-scene" id="scene19">
+        <div class="dashboard-25d">
+          <div class="dash-sidebar">
+            <div style="font-weight:900; font-size:17px; color:#1e3a8a; margin-bottom:10px;">⚡ MyAlex OS</div>
+            <div class="dash-nav-item active">Overview</div>
+            <div class="dash-nav-item">AI Voice Agent</div>
+            <div class="dash-nav-item">Lead Pipeline</div>
+            <div class="dash-nav-item">Appointments</div>
+          </div>
+          <div class="dash-main">
+            <div style="font-size:20px; font-weight:800; color:#0f172a;">Live AI Command Center</div>
+            <div style="font-size:13px; color:#64748b;">Real-time call handling &amp; calendar booking</div>
+            <div class="dash-cards-grid">
+              <div class="dash-tool-card">
+                <div style="font-weight:800; color:#0f172a;">Inbound Receptionist</div>
+                <div style="font-size:12px; color:#64748b; margin-top:4px;">Answers in 0.4s with natural human voice</div>
+                <span class="dash-action-btn">Active • 99.8%</span>
+              </div>
+              <div class="dash-tool-card">
+                <div style="font-weight:800; color:#0f172a;">Auto-Booking Engine</div>
+                <div style="font-size:12px; color:#64748b; margin-top:4px;">42 meetings scheduled this week</div>
+                <span class="dash-action-btn" style="background:#10b981;">+38% Conversion</span>
+              </div>
             </div>
           </div>
         </div>
       </div>
 
-      <div id="end-flash-overlay"></div>
+      <!-- SCENE 20: Incoming AI Voice Call Pulse -->
+      <div class="alex-scene" id="scene20">
+        <div class="call-pulse-stage">
+          <div class="pulse-ring r1"></div>
+          <div class="pulse-ring r2"></div>
+          <div class="pulse-ring r3"></div>
+          <div class="phone-core-circle">
+            <svg viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.07 21 3 13.93 3 5a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.25 1.01l-2.2 2.2z"/></svg>
+          </div>
+        </div>
+        <div class="hero-headline white-hero-text" style="font-size:34px; margin-top:16px;">Alex Answers Instantly</div>
+      </div>
+
+      <!-- SCENE 21: Natural Voice Waveform -->
+      <div class="alex-scene" id="scene21">
+        <div class="waveform-bars">
+          <div class="wave-bar" style="animation-delay:0.05s"></div>
+          <div class="wave-bar" style="animation-delay:0.15s"></div>
+          <div class="wave-bar" style="animation-delay:0.25s"></div>
+          <div class="wave-bar" style="animation-delay:0.1s"></div>
+          <div class="wave-bar" style="animation-delay:0.35s"></div>
+          <div class="wave-bar" style="animation-delay:0.2s"></div>
+          <div class="wave-bar" style="animation-delay:0.4s"></div>
+          <div class="wave-bar" style="animation-delay:0.12s"></div>
+          <div class="wave-bar" style="animation-delay:0.28s"></div>
+        </div>
+        <div class="hero-headline white-hero-text" style="font-size:30px;">"Hi! I can book your slot for 3 PM tomorrow."</div>
+      </div>
+
+      <!-- SCENE 22: AI Prompt & Qualified Leads Output -->
+      <div class="alex-scene" id="scene22">
+        <div class="prompt-capsule" style="margin-bottom:22px;">
+          <div class="prompt-text">Find top 3 high-intent leads booked today...</div>
+          <div class="send-plane-btn"><svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg></div>
+        </div>
+        <div class="leads-result-card">
+          <div style="font-size:13px; color:#38bdf8; font-weight:700;">✨ QUALIFIED LEADS CAPTURED BY ALEX</div>
+          <div class="lead-row"><span><strong>Sarah Jenkins</strong> • Enterprise Plan</span><span class="lead-tag">Booked • $4,500</span></div>
+          <div class="lead-row"><span><strong>David Miller</strong> • Growth Retainer</span><span class="lead-tag">Booked • $2,800</span></div>
+        </div>
+      </div>
+
+      <!-- ================= PART C: SCENES 23 - 30 (GOOGLE WORKSPACE + GEMINI) ================= -->
+      <!-- SCENE 23: Google Workspace + Gemini Typing Title -->
+      <div class="gws-scene" id="scene23">
+        <div style="font-size:14px; font-weight:700; color:#1a73e8; letter-spacing:0.14em; margin-bottom:12px;">GOOGLE WORKSPACE + GEMINI</div>
+        <div class="gws-title-row">
+          <span>Work smarter with Gemini</span><span class="gws-cursor-bar"></span>
+        </div>
+      </div>
+
+      <!-- SCENE 24: Studio Brand Reveal -->
+      <div class="gws-scene" id="scene24">
+        <div class="gws-studio-text">Stu<span class="dio-blue">dio</span> AI</div>
+        <div style="font-size:17px; color:#5f6368; font-weight:600; margin-top:10px;">Built right into Docs, Sheets, Slides &amp; Gmail</div>
+      </div>
+
+      <!-- SCENE 25: Interactive Play Trigger -->
+      <div class="gws-scene" id="scene25">
+        <div class="gws-gray-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+        <div style="font-size:16px; font-weight:700; color:#5f6368; margin-top:16px;">See Gemini in Action</div>
+      </div>
+
+      <!-- SCENE 26: Design Faster with Mini Prompt Pill -->
+      <div class="gws-scene" id="scene26">
+        <div class="gws-design-line">
+          <span>Design</span>
+          <span class="gws-mini-prompt-pill">✨ Create a Q4 launch deck</span>
+          <span>faster</span>
+        </div>
+      </div>
+
+      <!-- SCENE 27: Gemini Prompt Card & Create Action -->
+      <div class="gws-scene" id="scene27">
+        <div class="gws-prompt-card">
+          <div class="gws-prompt-label"><span>✨ Help me write • Google Docs</span></div>
+          <div class="gws-prompt-body">Draft a comprehensive project proposal for the 2026 Product Redesign including timeline, milestones, and budget summary.</div>
+          <div class="gws-prompt-footer">
+            <div class="gws-create-btn" id="gws-create-btn"><span>✨ Create</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCENE 28: Automate Workflows -->
+      <div class="gws-scene" id="scene28">
+        <div class="gws-automate-layout">
+          <div class="gws-workflow-panel">
+            <div class="wf-badge">GEMINI WORKFLOW</div>
+            <div class="wf-step"><span>1. Summarize Gmail Thread</span><span>✓</span></div>
+            <div class="wf-step"><span>2. Extract Action Items</span><span>✓</span></div>
+            <div class="wf-step"><span>3. Sync to Google Sheets</span><span>✓</span></div>
+            <div class="wf-add">+ Add automated step</div>
+          </div>
+          <div>
+            <div style="font-size:clamp(32px,4vw,48px); font-weight:800; color:#202124; line-height:1.15;">Automate<br><span style="color:#1a73e8;">repetitive work</span><br>in seconds.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCENE 29: Analyze Data Focus Box -->
+      <div class="gws-scene" id="scene29">
+        <div class="gws-analyze-bg">
+          <span>+142%</span><span>$84K</span><span>Q4</span><span>ROI</span><span>98%</span>
+          <span>DATA</span><span>SYNC</span><span>KPI</span><span>2026</span><span>GROWTH</span>
+        </div>
+        <div class="gws-focus-box">
+          <span class="gws-corner-dot tl"></span><span class="gws-corner-dot tr"></span>
+          <span class="gws-corner-dot bl"></span><span class="gws-corner-dot br"></span>
+          <span style="font-size:32px; font-weight:800; color:#202124;">Analyze insights with <span style="color:#1a73e8;">Gemini</span></span>
+        </div>
+      </div>
+
+      <!-- SCENE 30: Prioritize & Effortless Finale -->
+      <div class="gws-scene" id="scene30">
+        <div class="gws-effortless-stage">
+          <div class="gws-float-mini" style="top:24px; left:40px;">📄 Proposal_v2.docx • Ready</div>
+          <div class="gws-float-mini" style="top:32px; right:45px;">📊 Q4_Forecast.xlsx • Updated</div>
+          <div class="gws-float-mini" style="bottom:30px; left:65px;">✉️ 14 Replies Drafted</div>
+          <div class="gws-float-mini" style="bottom:30px; right:65px;">📅 Sprint Sync Scheduled</div>
+
+          <div class="gws-prioritize-row" style="margin-bottom:22px;">
+            <div class="gws-check-circle checked" id="gws-final-check">✓</div>
+            <div style="font-size:clamp(34px,4.8vw,58px); font-weight:800; color:#202124;">Work feels <span style="color:#1a73e8;">effortless.</span></div>
+          </div>
+
+          <div class="gws-orbit-wrap" style="height:170px;">
+            <div class="gws-center-gemini"><span style="font-size:34px;">✨</span></div>
+            <div class="gws-app-chip" style="left:45px; color:#1a73e8;">Docs</div>
+            <div class="gws-app-chip" style="right:45px; color:#10b981;">Sheets</div>
+            <div class="gws-app-chip" style="top:8px; color:#f59e0b;">Slides</div>
+            <div class="gws-app-chip" style="bottom:8px; color:#ef4444;">Gmail</div>
+          </div>
+        </div>
+      </div>
 
     </div>
   </div>
 
+  <!-- BOTTOM PLAYBACK & EXPORT CONTROLS -->
   <div id="hud-controls">
-    <button class="hud-btn" id="btn-prev">◀ Prev</button>
-    <button class="hud-btn" id="btn-playpause">⏸ Pause</button>
-    <button class="hud-btn" id="btn-next">Next ▶</button>
-    <button class="hud-btn" id="btn-guides">Guides</button>
-    <button class="hud-btn export-html" id="btn-export-html">⬇ HTML</button>
-    <button class="hud-btn export-video" id="btn-export-video">🎬 Record Video</button>
-    <button class="hud-btn" id="btn-hide-hud">Hide</button>
+    <button class="hud-btn" id="btn-play-pause">⏸ বিরতি</button>
+    <button class="hud-btn" id="btn-restart">↺ রিস্টার্ট</button>
+    <select class="scene-select" id="scene-selector"></select>
+    <button class="hud-btn export-html" id="btn-export-html" title="সম্পূর্ণ HTML ফাইল ডাউনলোড করুন">⬇ HTML এক্সপোর্ট</button>
+    <button class="hud-btn export-json" id="btn-export-json" title="৩০ সিনের JSON ডেটা এক্সপোর্ট করুন">⬇ JSON</button>
+    <button class="hud-btn export-video" id="btn-export-webm" title="স্ক্রিন/ক্যানভাস ভিডিও (WebM) রেকর্ড করুন">⏺ ভিডিও এক্সপোর্ট</button>
   </div>
 
   <script>
+    // ================= 30-SCENE MASTER CONFIGURATION =================
     const SCENES = [
-      { id: 1, nameBn: 'প্রথম সিন', duration: 2.0 },
-      { id: 7, nameBn: '৭ম সিন', duration: 2.8 },
-      { id: 27, nameBn: '২৭তম সিন', duration: 2.8 },
-      { id: 4, nameBn: '৪র্থ সিন', duration: 7.0 }
+      { id: 1,  dur: 2.2, name: "সিন ০১: প্লে বাটন ও কার্সর" },
+      { id: 2,  dur: 2.8, name: "সিন ০২: স্প্রিন্ট প্রজেক্ট কার্ড" },
+      { id: 3,  dur: 2.2, name: "সিন ০৩: দিস টেকস ফরেভার পিল" },
+      { id: 4,  dur: 2.8, name: "সিন ০৪: অ্যাপ্রুভাল কার্ডস" },
+      { id: 5,  dur: 2.8, name: "সিন ০৫: সারাহ টিল কার্ড" },
+      { id: 6,  dur: 2.4, name: "সিন ০৬: প্রেজেন্টার ক্লোজ-আপ" },
+      { id: 7,  dur: 2.8, name: "সিন ০৭: নিয়ন লাইন চার্ট" },
+      { id: 8,  dur: 2.2, name: "সিন ০৮: প্রেজেন্টার কাট" },
+      { id: 9,  dur: 3.0, name: "সিন ০৯: আফটার ইফেক্টস UI" },
+      { id: 10, dur: 2.5, name: "সিন ১০: KPI মেট্রিক্স" },
+      { id: 11, dur: 2.5, name: "সিন ১১: টিম কোলাবোরেশন হাব" },
+      { id: 12, dur: 2.2, name: "সিন ১২: পার্ট ১ আউটট্রো" },
+      { id: 13, dur: 2.4, name: "সিন ১৩: ২৪/৭ অটোপাইলট হুক" },
+      { id: 14, dur: 2.4, name: "সিন ১৪: লুজিং থাউজেন্ডস হুক" },
+      { id: 15, dur: 2.6, name: "সিন ১৫: নোটিফিকেশন ক্লিয়ার" },
+      { id: 16, dur: 2.4, name: "সিন ১৬: অ্যালেক্স সিগনেচার" },
+      { id: 17, dur: 2.4, name: "সিন ১৭: অমনিচ্যানেল পিলস" },
+      { id: 18, dur: 2.5, name: "সিন ১৮: ফ্লোটিং অ্যাপ ক্লাস্টার" },
+      { id: 19, dur: 2.8, name: "সিন ১৯: ২.৫ডি ড্যাশবোর্ড" },
+      { id: 20, dur: 2.4, name: "সিন ২০: ইনকামিং কল পালস" },
+      { id: 21, dur: 2.4, name: "সিন ২১: ভয়েস ওয়েভফর্ম" },
+      { id: 22, dur: 2.8, name: "সিন ২২: AI প্রম্পট ও লিডস" },
+      { id: 23, dur: 2.2, name: "সিন ২৩: গুগল ওয়ার্কস্পেস টাইটেল" },
+      { id: 24, dur: 2.2, name: "সিন ২৪: স্টুডিও AI রিভিল" },
+      { id: 25, dur: 2.0, name: "সিন ২৫: প্লে ট্রিগার" },
+      { id: 26, dur: 2.4, name: "সিন ২৬: ডিজাইন ফাস্টার পিল" },
+      { id: 27, dur: 2.6, name: "সিন ২৭: জেমিনি প্রম্পট কার্ড" },
+      { id: 28, dur: 2.6, name: "সিন ২৮: অটোমেট ওয়ার্কফ্লো" },
+      { id: 29, dur: 2.4, name: "সিন ২৯: অ্যানালাইজ ডেটা ফোকাস" },
+      { id: 30, dur: 3.1, name: "সিন ৩০: এফোর্টলেস ফিনালে" }
     ];
 
-    const TOTAL_DURATION = SCENES.reduce((acc, s) => acc + s.duration, 0);
-    const EARNING_STEPS = [1318, 1551, 2071, 2988, 3927, 4506, 4814, 4960, 5000];
+    // Precalculate start/end times
+    let cumulative = 0;
+    SCENES.forEach(s => {
+      s.start = cumulative;
+      s.end = cumulative + s.dur;
+      cumulative = s.end;
+    });
+    const TOTAL_DURATION = cumulative;
 
+    // Populate Dropdown
+    const sceneSelector = document.getElementById('scene-selector');
+    SCENES.forEach(s => {
+      const opt = document.createElement('option');
+      opt.value = s.id;
+      opt.textContent = s.name;
+      sceneSelector.appendChild(opt);
+    });
+
+    // DOM Elements
     const viewport = document.getElementById('viewport');
     const cameraRig = document.getElementById('camera-rig');
     const sceneLabelBn = document.getElementById('scene-label-bn');
     const sceneTimeVal = document.getElementById('scene-time-val');
     const totalTimeVal = document.getElementById('total-time-val');
-    const earningCounter = document.getElementById('earning-counter');
-    const alightBadge = document.getElementById('alight-logo-badge');
-    const endFlashOverlay = document.getElementById('end-flash-overlay');
-    const blurChars = Array.from(document.querySelectorAll('#blur-type-on-text .blur-char'));
 
-    let currentSceneIndex = 0;
-    let sceneElapsed = 0;
-    let totalElapsed = 0;
+    const scene1Play = document.getElementById('scene1-play');
+    const pointerCursor = document.getElementById('pointer-cursor');
+    const sprintCard = document.getElementById('sprint-card');
+    const foreverPill = document.getElementById('forever-pill');
+    const approvalStage = document.getElementById('approval-stage');
+    const sarahWrapper = document.getElementById('sarah-wrapper');
+    const presenterScene = document.getElementById('presenter-scene');
+    const presenterText = document.getElementById('presenter-text');
+    const chartScene = document.getElementById('chart-scene');
+    const aeInterface = document.getElementById('ae-interface');
+    const scene10Kpi = document.getElementById('scene10-kpi');
+    const scene11Collab = document.getElementById('scene11-collab');
+    const scene12Outro = document.getElementById('scene12-outro');
+
+    let elapsed = 0;
     let isPlaying = true;
     let lastTimestamp = null;
-    let sceneTimers = [];
+    let currentSceneId = -1;
 
-    function formatSecPair(curr, dur) {
-      const c = Math.min(Math.floor(curr), Math.floor(dur)).toString().padStart(2, '0');
-      const d = Math.floor(dur).toString().padStart(2, '0');
-      return `${c}/${d}`;
-    }
-
-    function formatTotalTime(sec) {
-      return sec.toFixed(2).padStart(5, '0');
-    }
-
-    function updateTimeCards() {
-      const sc = SCENES[currentSceneIndex];
-      sceneLabelBn.textContent = sc.nameBn;
-      sceneTimeVal.textContent = formatSecPair(sceneElapsed, sc.duration);
-      totalTimeVal.textContent = formatTotalTime(totalElapsed);
-    }
-
-    function scheduleTimer(fn, ms) {
-      const t = setTimeout(fn, ms);
-      sceneTimers.push(t);
-      return t;
-    }
-
-    function clearAllModes() {
-      sceneTimers.forEach(t => clearTimeout(t));
-      sceneTimers = [];
-
-      viewport.classList.remove('charcoal-chart-mode', 'gws-mode', 'graph-blur-mode');
+    function resetAllVisuals() {
+      viewport.className = '';
       cameraRig.style.transform = 'scale(1) translate(0px, 0px)';
-      endFlashOverlay.classList.remove('flash-active');
 
-      document.getElementById('scene1-play').classList.remove('active', 'clicked');
-      const cursor = document.getElementById('pointer-cursor');
-      cursor.classList.remove('active', 'click-press');
-      cursor.style.left = '14%';
-      cursor.style.bottom = '16%';
+      scene1Play.classList.remove('active', 'clicked');
+      pointerCursor.classList.remove('active', 'click-press');
+      pointerCursor.style.left = '14%';
+      pointerCursor.style.bottom = '16%';
 
-      document.getElementById('chart-scene').classList.remove('active');
-      ['cn-1','cn-2','cn-3','cn-4','cn-5','cn-6','cl-1','cl-2','cl-3','cl-4','cl-5','cl-6'].forEach(id => {
-        document.getElementById(id).classList.remove('pop');
-      });
+      sprintCard.classList.remove('visible', 'expanded', 'exit-left');
+      foreverPill.classList.remove('center-show', 'bottom-left', 'fade-out');
 
-      document.getElementById('gws-s27').classList.remove('active');
-      document.getElementById('gws-create-btn').classList.remove('pressed');
+      approvalStage.classList.remove('exit-left');
+      ['app-card-1', 'app-card-2', 'app-card-3'].forEach(id => document.getElementById(id).classList.remove('show'));
+      ['prog-1', 'prog-2', 'prog-3'].forEach(id => document.getElementById(id).style.width = '0%');
 
-      document.getElementById('graph-blur-scene').classList.remove('active');
-      alightBadge.classList.remove('pop-in');
-      earningCounter.textContent = '$1318';
-      blurChars.forEach(ch => ch.classList.remove('revealed'));
-    }
-
-    function applySceneState(index) {
-      clearAllModes();
-      const sceneNum = SCENES[index].id;
-
-      if (sceneNum === 1) {
-        document.getElementById('scene1-play').classList.add('active');
-        const cursor = document.getElementById('pointer-cursor');
-        cursor.classList.add('active');
-        scheduleTimer(() => { cursor.style.left = '50%'; cursor.style.bottom = '46%'; }, 80);
-        scheduleTimer(() => {
-          cursor.classList.add('click-press');
-          document.getElementById('scene1-play').classList.add('clicked');
-        }, 900);
-      } else if (sceneNum === 7) {
-        viewport.classList.add('charcoal-chart-mode');
-        document.getElementById('chart-scene').classList.add('active');
-        for (let i = 1; i <= 6; i++) {
-          scheduleTimer(() => {
-            document.getElementById('cn-' + i).classList.add('pop');
-            document.getElementById('cl-' + i).classList.add('pop');
-          }, i * 150);
-        }
-      } else if (sceneNum === 27) {
-        viewport.classList.add('gws-mode');
-        document.getElementById('gws-s27').classList.add('active');
-        scheduleTimer(() => {
-          document.getElementById('gws-create-btn').classList.add('pressed');
-        }, 1150);
-        scheduleTimer(() => {
-          document.getElementById('gws-create-btn').classList.remove('pressed');
-        }, 1500);
-      } else if (sceneNum === 4) {
-        viewport.classList.add('graph-blur-mode');
-        const gScene = document.getElementById('graph-blur-scene');
-        void gScene.offsetWidth;
-        gScene.classList.add('active');
-
-        EARNING_STEPS.forEach((val, idx) => {
-          scheduleTimer(() => {
-            earningCounter.textContent = '$' + val;
-          }, 250 + idx * 340);
-        });
-
-        blurChars.forEach((ch, idx) => {
-          scheduleTimer(() => {
-            ch.classList.add('revealed');
-          }, 300 + idx * 140);
-        });
-
-        scheduleTimer(() => {
-          alightBadge.classList.add('pop-in');
-        }, 5100);
-
-        scheduleTimer(() => {
-          endFlashOverlay.classList.add('flash-active');
-        }, 6500);
+      sarahWrapper.classList.remove('slide-in', 'exit-out');
+      presenterScene.classList.remove('active');
+      chartScene.classList.remove('active');
+      for (let i = 1; i <= 6; i++) {
+        document.getElementById('cn-' + i).classList.remove('pop');
+        document.getElementById('cl-' + i).classList.remove('pop');
       }
 
-      updateTimeCards();
+      aeInterface.classList.remove('active');
+      scene10Kpi.classList.remove('active');
+      scene11Collab.classList.remove('active');
+      scene12Outro.classList.remove('active');
+
+      for (let i = 13; i <= 22; i++) {
+        const el = document.getElementById('scene' + i);
+        if (el) el.classList.remove('active');
+      }
+      document.getElementById('notif-clear-btn').classList.remove('clicked');
+      document.getElementById('notif-badge').textContent = '8';
+      ['ni-1', 'ni-2', 'ni-3'].forEach(id => document.getElementById(id).classList.remove('cleared'));
+
+      for (let i = 23; i <= 30; i++) {
+        const el = document.getElementById('scene' + i);
+        if (el) el.classList.remove('active');
+      }
+      document.getElementById('gws-create-btn').classList.remove('pressed');
     }
 
-    function jumpToScene(idx) {
-      currentSceneIndex = Math.max(0, Math.min(SCENES.length - 1, idx));
-      sceneElapsed = 0;
-      totalElapsed = SCENES.slice(0, currentSceneIndex).reduce((s, item) => s + item.duration, 0);
-      applySceneState(currentSceneIndex);
+    function applySceneState(scene, localT) {
+      const p = Math.min(1, Math.max(0, localT / scene.dur));
+
+      if (scene.id !== currentSceneId) {
+        resetAllVisuals();
+        currentSceneId = scene.id;
+        sceneSelector.value = scene.id;
+      }
+
+      switch (scene.id) {
+        case 1:
+          viewport.classList.add('show-guides');
+          scene1Play.classList.add('active');
+          pointerCursor.classList.add('active');
+          if (p > 0.25) {
+            pointerCursor.style.left = '49.5%';
+            pointerCursor.style.bottom = '48.5%';
+          }
+          if (p > 0.72) {
+            pointerCursor.classList.add('click-press');
+            scene1Play.classList.add('clicked');
+          }
+          break;
+
+        case 2:
+          viewport.classList.add('show-guides');
+          sprintCard.classList.add('visible');
+          if (p > 0.35) sprintCard.classList.add('expanded');
+          if (p > 0.85) sprintCard.classList.add('exit-left');
+          break;
+
+        case 3:
+          viewport.classList.add('show-guides');
+          foreverPill.classList.add('center-show');
+          if (p > 0.45) foreverPill.classList.add('bottom-left');
+          if (p > 0.85) foreverPill.classList.add('fade-out');
+          break;
+
+        case 4:
+          viewport.classList.add('show-guides');
+          if (p > 0.05) { document.getElementById('app-card-1').classList.add('show'); document.getElementById('prog-1').style.width = '88%'; }
+          if (p > 0.25) { document.getElementById('app-card-2').classList.add('show'); document.getElementById('prog-2').style.width = '72%'; }
+          if (p > 0.45) { document.getElementById('app-card-3').classList.add('show'); document.getElementById('prog-3').style.width = '95%'; }
+          if (p > 0.86) approvalStage.classList.add('exit-left');
+          break;
+
+        case 5:
+          viewport.classList.add('teal-mode');
+          sarahWrapper.classList.add('slide-in');
+          if (p > 0.86) sarahWrapper.classList.add('exit-out');
+          break;
+
+        case 6:
+          viewport.classList.add('dark-studio-mode');
+          presenterText.innerHTML = 'THIS IS <span>AFTER EFFECTS.</span>';
+          presenterScene.classList.add('active');
+          break;
+
+        case 7:
+          viewport.classList.add('charcoal-chart-mode');
+          chartScene.classList.add('active');
+          for (let i = 1; i <= 6; i++) {
+            if (p > i * 0.11) {
+              document.getElementById('cn-' + i).classList.add('pop');
+              document.getElementById('cl-' + i).classList.add('pop');
+            }
+          }
+          break;
+
+        case 8:
+          viewport.classList.add('dark-studio-mode');
+          presenterText.innerHTML = 'KEYFRAMES <span>DONE RIGHT.</span>';
+          presenterScene.classList.add('active');
+          cameraRig.style.transform = 'scale(1.04)';
+          break;
+
+        case 9:
+          viewport.classList.add('ae-mode');
+          aeInterface.classList.add('active');
+          break;
+
+        case 10:
+          viewport.classList.add('outro-mode');
+          scene10Kpi.classList.add('active');
+          break;
+
+        case 11:
+          viewport.classList.add('teal-mode');
+          scene11Collab.classList.add('active');
+          break;
+
+        case 12:
+          viewport.classList.add('outro-mode');
+          scene12Outro.classList.add('active');
+          break;
+
+        case 13:
+          viewport.classList.add('alex-light-mode');
+          document.getElementById('scene13').classList.add('active');
+          break;
+
+        case 14:
+          viewport.classList.add('alex-sky-mode');
+          document.getElementById('scene14').classList.add('active');
+          break;
+
+        case 15:
+          viewport.classList.add('alex-light-mode');
+          document.getElementById('scene15').classList.add('active');
+          if (p > 0.45) {
+            document.getElementById('notif-clear-btn').classList.add('clicked');
+            document.getElementById('notif-badge').textContent = '0';
+          }
+          if (p > 0.55) document.getElementById('ni-1').classList.add('cleared');
+          if (p > 0.65) document.getElementById('ni-2').classList.add('cleared');
+          if (p > 0.75) document.getElementById('ni-3').classList.add('cleared');
+          break;
+
+        case 16:
+          viewport.classList.add('alex-sky-mode');
+          document.getElementById('scene16').classList.add('active');
+          break;
+
+        case 17:
+          viewport.classList.add('alex-light-mode');
+          document.getElementById('scene17').classList.add('active');
+          break;
+
+        case 18:
+          viewport.classList.add('alex-sky-mode');
+          document.getElementById('scene18').classList.add('active');
+          break;
+
+        case 19:
+          viewport.classList.add('alex-light-mode');
+          document.getElementById('scene19').classList.add('active');
+          break;
+
+        case 20:
+          viewport.classList.add('alex-dark-mode');
+          document.getElementById('scene20').classList.add('active');
+          break;
+
+        case 21:
+          viewport.classList.add('alex-dark-mode');
+          document.getElementById('scene21').classList.add('active');
+          break;
+
+        case 22:
+          viewport.classList.add('alex-dark-mode');
+          document.getElementById('scene22').classList.add('active');
+          break;
+
+        case 23:
+          viewport.classList.add('gws-mode');
+          document.getElementById('scene23').classList.add('active');
+          break;
+
+        case 24:
+          viewport.classList.add('gws-mode');
+          document.getElementById('scene24').classList.add('active');
+          break;
+
+        case 25:
+          viewport.classList.add('gws-mode');
+          document.getElementById('scene25').classList.add('active');
+          break;
+
+        case 26:
+          viewport.classList.add('gws-mode');
+          document.getElementById('scene26').classList.add('active');
+          break;
+
+        case 27:
+          viewport.classList.add('gws-mode');
+          document.getElementById('scene27').classList.add('active');
+          if (p > 0.55) document.getElementById('gws-create-btn').classList.add('pressed');
+          break;
+
+        case 28:
+          viewport.classList.add('gws-mode');
+          document.getElementById('scene28').classList.add('active');
+          break;
+
+        case 29:
+          viewport.classList.add('gws-mode');
+          document.getElementById('scene29').classList.add('active');
+          break;
+
+        case 30:
+          viewport.classList.add('gws-mode');
+          document.getElementById('scene30').classList.add('active');
+          break;
+      }
+
+      // Update Top HUD Time Cards
+      const bnDigits = ['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
+      const toBn = numStr => String(numStr).replace(/\d/g, d => bnDigits[d]);
+      const pad2 = n => String(n).padStart(2, '0');
+
+      sceneLabelBn.textContent = `সিন ${toBn(pad2(scene.id))} / ৩০`;
+      sceneTimeVal.textContent = `${localT.toFixed(1)}s / ${scene.dur.toFixed(1)}s`;
+      totalTimeVal.textContent = `${elapsed.toFixed(2)}s / ${TOTAL_DURATION.toFixed(2)}s`;
     }
 
     function tick(timestamp) {
@@ -712,99 +1356,128 @@
       lastTimestamp = timestamp;
 
       if (isPlaying) {
-        sceneElapsed += dt;
-        totalElapsed = Math.min(TOTAL_DURATION, totalElapsed + dt);
-
-        const curDur = SCENES[currentSceneIndex].duration;
-        if (sceneElapsed >= curDur) {
-          if (currentSceneIndex < SCENES.length - 1) {
-            currentSceneIndex++;
-            sceneElapsed = 0;
-            applySceneState(currentSceneIndex);
-          } else {
-            sceneElapsed = curDur;
-            totalElapsed = TOTAL_DURATION;
-            isPlaying = false;
-            document.getElementById('btn-playpause').textContent = '▶ Play';
-          }
+        elapsed += dt;
+        if (elapsed >= TOTAL_DURATION) {
+          elapsed = 0;
         }
-        updateTimeCards();
       }
+
+      const activeScene = SCENES.find(s => elapsed >= s.start && elapsed < s.end) || SCENES[SCENES.length - 1];
+      const localT = elapsed - activeScene.start;
+      applySceneState(activeScene, localT);
+
       requestAnimationFrame(tick);
     }
 
-    const btnPlayPause = document.getElementById('btn-playpause');
+    // Playback Controls
+    const btnPlayPause = document.getElementById('btn-play-pause');
     btnPlayPause.addEventListener('click', () => {
-      if (!isPlaying && currentSceneIndex === SCENES.length - 1 && sceneElapsed >= SCENES[currentSceneIndex].duration) {
-        jumpToScene(0);
-      }
       isPlaying = !isPlaying;
-      lastTimestamp = performance.now();
-      btnPlayPause.textContent = isPlaying ? '⏸ Pause' : '▶ Play';
+      btnPlayPause.textContent = isPlaying ? '⏸ বিরতি' : '▶ চালু';
     });
 
-    document.getElementById('btn-prev').addEventListener('click', () => {
-      jumpToScene(currentSceneIndex - 1);
+    document.getElementById('btn-restart').addEventListener('click', () => {
+      elapsed = 0;
+      currentSceneId = -1;
+      isPlaying = true;
+      btnPlayPause.textContent = '⏸ বিরতি';
     });
 
-    document.getElementById('btn-next').addEventListener('click', () => {
-      jumpToScene(currentSceneIndex + 1);
+    sceneSelector.addEventListener('change', (e) => {
+      const targetId = parseInt(e.target.value, 10);
+      const targetScene = SCENES.find(s => s.id === targetId);
+      if (targetScene) {
+        elapsed = targetScene.start + 0.05;
+        currentSceneId = -1;
+      }
     });
 
-    document.getElementById('btn-guides').addEventListener('click', () => {
-      viewport.classList.toggle('show-guides');
-    });
-
-    document.getElementById('btn-hide-hud').addEventListener('click', () => {
-      document.getElementById('hud-controls').classList.add('hidden-hud');
-    });
-
+    // ================= EXPORT OPTIONS =================
+    // 1. Export Standalone HTML File
     document.getElementById('btn-export-html').addEventListener('click', () => {
-      const cleanClone = document.documentElement.cloneNode(true);
-      const blob = new Blob(['<!DOCTYPE html>\n' + cleanClone.outerHTML], { type: 'text/html;charset=utf-8' });
+      const fullSource = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      const blob = new Blob([fullSource], { type: 'text/html;charset=utf-8' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'exported_scenes_1_7_27_graph_blur.html';
+      a.download = '30-scenes-motion-explainer.html';
+      document.body.appendChild(a);
       a.click();
+      document.body.removeChild(a);
       URL.revokeObjectURL(url);
     });
 
+    // 2. Export 30-Scene Timeline JSON
+    document.getElementById('btn-export-json').addEventListener('click', () => {
+      const payload = {
+        project: "30-Scene Combined Motion Graphics Explainer",
+        totalDurationSeconds: Number(TOTAL_DURATION.toFixed(2)),
+        totalScenes: SCENES.length,
+        scenes: SCENES
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = '30-scenes-timeline.json';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    });
+
+    // 3. Export Video (WebM via DisplayMedia Screen/Tab Capture)
+    const btnExportWebm = document.getElementById('btn-export-webm');
     let mediaRecorder = null;
     let recordedChunks = [];
-    document.getElementById('btn-export-video').addEventListener('click', async (e) => {
-      const btn = e.currentTarget;
+
+    btnExportWebm.addEventListener('click', async () => {
       if (mediaRecorder && mediaRecorder.state === 'recording') {
         mediaRecorder.stop();
         return;
       }
       try {
-        const stream = await navigator.mediaDevices.getDisplayMedia({ video: { frameRate: 30 }, audio: false });
+        const stream = await navigator.mediaDevices.getDisplayMedia({
+          video: { frameRate: 60 },
+          audio: false
+        });
         recordedChunks = [];
-        mediaRecorder = new MediaRecorder(stream, { mimeType: 'video/webm' });
-        mediaRecorder.ondataavailable = ev => { if (ev.data.size > 0) recordedChunks.push(ev.data); };
+        mediaRecorder = new MediaRecorder(stream, { mimeType: 'video/webm;codecs=vp9' });
+
+        mediaRecorder.ondataavailable = (ev) => {
+          if (ev.data.size > 0) recordedChunks.push(ev.data);
+        };
+
         mediaRecorder.onstop = () => {
+          stream.getTracks().forEach(t => t.stop());
           const blob = new Blob(recordedChunks, { type: 'video/webm' });
           const url = URL.createObjectURL(blob);
           const a = document.createElement('a');
           a.href = url;
-          a.download = 'exported_scenes_1_7_27_graph_blur.webm';
+          a.download = '30-scenes-motion-video.webm';
+          document.body.appendChild(a);
           a.click();
+          document.body.removeChild(a);
           URL.revokeObjectURL(url);
-          stream.getTracks().forEach(t => t.stop());
-          btn.textContent = '🎬 Record Video';
+          btnExportWebm.classList.remove('recording');
+          btnExportWebm.textContent = '⏺ ভিডিও এক্সপোর্ট';
         };
-        mediaRecorder.start();
-        btn.textContent = '⏹ Stop Rec';
-        jumpToScene(0);
+
+        // Restart from Scene 1 and record
+        elapsed = 0;
+        currentSceneId = -1;
         isPlaying = true;
-        btnPlayPause.textContent = '⏸ Pause';
+        btnPlayPause.textContent = '⏸ বিরতি';
+
+        mediaRecorder.start();
+        btnExportWebm.classList.add('recording');
+        btnExportWebm.textContent = '⏹ রেকর্ডিং বন্ধ করুন';
       } catch (err) {
-        alert('স্ক্রিন রেকর্ডিং বাতিল করা হয়েছে বা ব্রাউজারে অনুমতি দেওয়া হয়নি।');
+        alert('ভিডিও এক্সপোর্ট করতে ব্রাউজারের এই ট্যাবটি শেয়ার করার অনুমতি দিন।');
       }
     });
 
-    applySceneState(0);
+    // Start Animation Loop
     requestAnimationFrame(tick);
   </script>
 </body>
