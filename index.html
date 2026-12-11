@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ultimate 22-Scene Combined Motion Graphics Explainer (Sprint + After Effects + Alex AI)</title>
+  <title>31-Scene Combined Motion Graphics Explainer (Sprint + AE + Alex AI + Google Workspace Studio)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Hind+Siliguri:wght@500;600;700&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
@@ -27,6 +27,9 @@
       --ae-panel: #1f1f23;
       --ae-border: #2e2e34;
       --ae-pink: #f43f5e;
+      --g-blue: #1a73e8;
+      --g-blue-bright: #2563eb;
+      --g-lavender-band: #ede9fe;
     }
 
     * {
@@ -53,7 +56,7 @@
       height: 100vh;
       background: var(--bg-canvas);
       overflow: hidden;
-      transition: background 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: background 0.75s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     #viewport.teal-mode {
@@ -80,63 +83,60 @@
     #viewport.alex-dark-mode {
       background: radial-gradient(circle at 50% 45%, #0f2557 0%, #060d21 62%, #02050e 100%);
     }
+    #viewport.gw-mode {
+      background: #f8fafc;
+    }
 
-    /* Top Live Scene Counter Pill */
-    #top-scene-pill {
+    /* Top Minimal Time Cards (ONLY TWO TOP CARDS) */
+    #top-time-bar {
       position: fixed;
-      top: 16px;
+      top: 14px;
       left: 50%;
       transform: translateX(-50%);
       z-index: 500;
-      background: rgba(13, 19, 33, 0.9);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      pointer-events: none;
+    }
+
+    .top-mini-card {
+      background: rgba(13, 19, 33, 0.92);
       backdrop-filter: blur(12px);
       border: 1px solid rgba(255, 255, 255, 0.16);
       color: #f8fafc;
       font-family: 'Hind Siliguri', 'JetBrains Mono', sans-serif;
-      font-size: 14px;
-      font-weight: 600;
-      padding: 6px 20px;
-      border-radius: 999px;
-      display: flex;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 6px 16px;
+      border-radius: 12px;
+      display: inline-flex;
       align-items: center;
-      gap: 10px;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+      gap: 8px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      white-space: nowrap;
     }
 
-    .live-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #22d3ee;
-      box-shadow: 0 0 10px #22d3ee;
-    }
-
-    #scene-live-text {
-      letter-spacing: 0.02em;
-      color: #f1f5f9;
-    }
-
-    .num-cyan {
+    .top-mini-card .val-cyan {
       font-family: 'JetBrains Mono', monospace;
       color: #38bdf8;
       font-weight: 700;
     }
 
-    .num-yellow {
+    .top-mini-card .val-yellow {
       font-family: 'JetBrains Mono', monospace;
       color: #fde047;
       font-weight: 700;
     }
 
-    /* 2D / 2.5D Camera Rig */
+    /* Camera Rig */
     #camera-rig {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
       transform-origin: center center;
-      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-      perspective: 1400px;
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     /* Architectural Grid & Guidelines */
@@ -177,7 +177,7 @@
       position: absolute; inset: 44px; border: 1px solid rgba(148, 163, 184, 0.35);
     }
 
-    /* ================= PART A: SCENES 1 - 12 ================= */
+    /* ================= PART A: SCENES 01 - 12 ================= */
     #scene1-play {
       position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(1);
       width: 92px; height: 92px; border-radius: 50%; background: #e2e8f0; border: 2px solid #cbd5e1;
@@ -199,7 +199,6 @@
     #pointer-cursor.active { opacity: 1; }
     #pointer-cursor.click-press { transform: scale(0.78); }
 
-    /* Scene 2: Sprint Card */
     #sprint-card {
       position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(0.75);
       width: 550px; background: linear-gradient(180deg, #ffffff 0%, #f7f6fc 100%);
@@ -232,7 +231,6 @@
     .team-label { font-size: 12px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; }
     .pink-count-badge { width: 28px; height: 28px; border-radius: 50%; background: var(--badge-pink); color: #ffffff; font-size: 13px; font-weight: 800; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 16px rgba(236, 72, 153, 0.4); }
 
-    /* Scene 3: Forever Pill */
     #forever-pill {
       position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(0.5);
       background: #ffffff; color: #1e293b; font-size: 21px; font-weight: 700;
@@ -244,7 +242,6 @@
     #forever-pill.bottom-left { top: auto; bottom: 60px; left: 60px; transform: translate(0, 0) scale(0.84); background: #f8fafc; }
     #forever-pill.fade-out { opacity: 0; transform: translate(-30px, 20px) scale(0.75); }
 
-    /* Scene 4: Approval Cards */
     #approval-stage { position: absolute; top: 47%; left: 50%; transform: translate(-50%, -50%); display: flex; align-items: center; justify-content: center; gap: 24px; z-index: 20; pointer-events: none; }
     .approval-card { width: 250px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 20px; padding: 22px; box-shadow: 0 20px 50px rgba(15, 23, 42, 0.08); opacity: 0; transform: translateX(-60px) scale(0.9); transition: all 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
     .approval-card.show { opacity: 1; transform: translateX(0) scale(1); }
@@ -265,7 +262,6 @@
     .card-2 .progress-fill { background: linear-gradient(90deg, #38bdf8, #818cf8); }
     .card-3 .progress-fill { background: linear-gradient(90deg, #f59e0b, #ec4899); }
 
-    /* Scene 5: SARAH Teal Card */
     #sarah-wrapper { position: absolute; top: 50%; right: -760px; transform: translateY(-50%) scale(0.95); width: 640px; z-index: 35; transition: right 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.5s ease; }
     #sarah-wrapper.slide-in { right: calc(50% - 320px); transform: translateY(-50%) scale(1.03); opacity: 1; }
     #sarah-wrapper.exit-out { opacity: 0; transform: translate(-120px, -50%) scale(0.92); }
@@ -286,7 +282,6 @@
     .assigning-bar-fill { width: 0%; height: 100%; background: #22d3ee; transition: width 1.1s ease 0.25s; }
     #sarah-wrapper.slide-in .assigning-bar-fill { width: 100%; }
 
-    /* Scene 6 & 8: Live-Action Presenter Close-Up */
     #presenter-scene { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; opacity: 0; pointer-events: none; transform: scale(1.06); transition: opacity 0.5s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); z-index: 40; }
     #presenter-scene.active { opacity: 1; transform: scale(1); }
     .studio-rim-glow { position: absolute; width: 580px; height: 580px; border-radius: 50%; background: radial-gradient(circle, rgba(37, 99, 235, 0.38) 0%, rgba(14, 165, 233, 0.12) 45%, transparent 72%); top: 14%; filter: blur(22px); z-index: 1; }
@@ -296,7 +291,6 @@
     .presenter-caption { position: absolute; bottom: 54px; z-index: 5; background: rgba(5, 8, 15, 0.86); border: 1px solid rgba(56, 189, 248, 0.35); padding: 10px 26px; border-radius: 12px; font-size: 24px; font-weight: 900; letter-spacing: 0.06em; color: #ffffff; text-transform: uppercase; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6); }
     .presenter-caption span { color: #38bdf8; }
 
-    /* Scene 7: Neon Line Chart */
     #chart-scene { position: absolute; inset: 0; opacity: 0; pointer-events: none; transition: opacity 0.5s ease; z-index: 38; }
     #chart-scene.active { opacity: 1; }
     .vertical-grid-6 { position: absolute; inset: 0 12%; display: flex; justify-content: space-between; pointer-events: none; }
@@ -309,7 +303,6 @@
     .chart-val-label { fill: #fef08a; font-family: 'JetBrains Mono', monospace; font-size: 18px; font-weight: 700; text-anchor: middle; opacity: 0; transition: opacity 0.35s ease; }
     .chart-val-label.pop { opacity: 1; }
 
-    /* Scene 9: Adobe After Effects UI */
     #ae-interface { position: absolute; inset: 0; display: grid; grid-template-rows: 38px 1fr 220px; grid-template-columns: 250px 1fr 270px; background: var(--ae-bg); color: #d4d4d8; opacity: 0; pointer-events: none; transform: scale(0.97); transition: all 0.6s cubic-bezier(0.22, 1, 0.36, 1); z-index: 45; }
     #ae-interface.active { opacity: 1; transform: scale(1); }
     .ae-topbar { grid-column: 1 / 4; background: #121214; border-bottom: 1px solid var(--ae-border); display: flex; align-items: center; justify-content: space-between; padding: 0 16px; font-size: 12px; }
@@ -340,7 +333,6 @@
     .ae-playhead { position: absolute; top: 0; bottom: 0; left: 22%; width: 2px; background: var(--ae-pink); box-shadow: 0 0 10px var(--ae-pink); transition: left 2s linear; }
     #ae-interface.active .ae-playhead { left: 68%; }
 
-    /* Scenes 10-12: KPI, Collab Hub & Sprint Outro */
     .centered-stage { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transform: scale(0.94); transition: all 0.65s cubic-bezier(0.22, 1, 0.36, 1); z-index: 46; }
     .centered-stage.active { opacity: 1; transform: scale(1); }
     .kpi-grid { display: grid; grid-template-columns: repeat(3, 240px); gap: 22px; margin-top: 22px; }
@@ -350,7 +342,7 @@
     .collab-row { display: flex; align-items: center; justify-content: space-between; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.1); padding: 14px 18px; border-radius: 14px; margin-top: 14px; }
     .status-pill-green { background: rgba(16, 185, 129, 0.2); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.45); padding: 4px 12px; border-radius: 999px; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; }
 
-    /* ================= PART B: SCENES 13 - 22 (ALEX / MYALEX AI EXPLAINER) ================= */
+    /* ================= PART B: SCENES 13 - 22 (ALEX / MYALEX AI) ================= */
     .alex-scene {
       position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
       opacity: 0; pointer-events: none; transform: scale(0.94) translateY(16px);
@@ -364,7 +356,6 @@
     .losing-sub { font-size: 15px; font-weight: 700; color: #ef4444; background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.25); padding: 6px 16px; border-radius: 999px; margin-bottom: 16px; }
     .thousands-zoom { display: inline-block; font-size: clamp(54px, 7vw, 94px); font-weight: 900; }
 
-    /* Notification Center */
     .notif-card { width: 460px; max-width: 90vw; background: rgba(255, 255, 255, 0.95); border: 1px solid #e2e8f0; border-radius: 24px; padding: 24px; box-shadow: 0 28px 65px rgba(15, 23, 42, 0.1); position: relative; }
     .notif-header { display: flex; align-items: center; justify-content: space-between; padding-bottom: 16px; border-bottom: 1px solid #f1f5f9; margin-bottom: 16px; }
     .badge-8 { background: #2563eb; color: #fff; font-size: 12px; font-weight: 800; width: 24px; height: 24px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; margin-left: 8px; }
@@ -373,22 +364,18 @@
     .notif-item { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 12px 16px; margin-bottom: 10px; display: flex; align-items: center; gap: 12px; transition: all 0.4s ease; }
     .notif-item.cleared { opacity: 0; transform: translateX(40px); }
 
-    /* Alex Script Logo */
     .alex-script { font-family: 'Caveat', cursive; font-size: clamp(92px, 12vw, 146px); font-weight: 700; line-height: 0.95; background: linear-gradient(120deg, #2563eb 0%, #38bdf8 48%, #8b5cf6 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; padding: 0 20px; }
     .alex-underline { width: 260px; height: 7px; border-radius: 999px; background: linear-gradient(90deg, #38bdf8, #6366f1, #a855f7); margin-top: 6px; }
 
-    /* Connection Pills */
     .connector-row { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; justify-content: center; }
     .pill-myalex { background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%); color: #fff; font-size: 20px; font-weight: 800; padding: 15px 30px; border-radius: 999px; box-shadow: 0 16px 35px rgba(99, 102, 241, 0.35); }
     .chain-circle { width: 48px; height: 48px; border-radius: 50%; background: #fff; border: 1.5px solid #cbd5e1; display: flex; align-items: center; justify-content: center; font-size: 20px; }
     .pill-channel { background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%); color: #fff; font-size: 18px; font-weight: 700; padding: 15px 26px; border-radius: 999px; display: flex; align-items: center; gap: 10px; }
 
-    /* Floating App Cluster */
     .floating-cluster { position: relative; width: 680px; height: 350px; max-width: 94vw; display: flex; align-items: center; justify-content: center; }
     .app-bubble { position: absolute; width: 68px; height: 68px; border-radius: 50%; background: radial-gradient(circle at 30% 30%, #ffffff 0%, #e0f2fe 100%); border: 1.5px solid rgba(56, 189, 248, 0.45); box-shadow: 0 14px 32px rgba(56, 189, 248, 0.25); display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; color: #0284c7; animation: floatBob 3s infinite ease-in-out alternate; }
     @keyframes floatBob { 0% { transform: translateY(0px); } 100% { transform: translateY(-10px); } }
 
-    /* Tilted 2.5D Dashboard */
     .dashboard-25d { width: 820px; max-width: 92vw; background: rgba(255, 255, 255, 0.96); border: 1px solid #e2e8f0; border-radius: 26px; box-shadow: 0 38px 90px rgba(15, 23, 42, 0.16); display: grid; grid-template-columns: 210px 1fr; overflow: hidden; transform: rotateX(6deg) rotateY(-7deg) rotateZ(0.8deg); }
     .dash-sidebar { background: #f8fafc; border-right: 1px solid #e2e8f0; padding: 22px 16px; display: flex; flex-direction: column; gap: 8px; }
     .dash-nav-item { padding: 9px 12px; border-radius: 10px; font-size: 13px; font-weight: 700; color: #475569; }
@@ -398,7 +385,6 @@
     .dash-tool-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 16px; padding: 16px; }
     .dash-action-btn { display: inline-block; background: #2563eb; color: #fff; font-size: 12px; font-weight: 700; padding: 7px 14px; border-radius: 8px; margin-top: 10px; }
 
-    /* Call Pulse & Dark Waveform */
     .call-pulse-stage { position: relative; width: 240px; height: 240px; display: flex; align-items: center; justify-content: center; }
     .pulse-ring { position: absolute; border-radius: 50%; border: 2px solid rgba(56, 189, 248, 0.45); animation: ringExpand 2.1s infinite ease-out; }
     .pulse-ring.r1 { width: 135px; height: 135px; }
@@ -412,19 +398,196 @@
     .wave-bar { width: 7px; border-radius: 999px; background: linear-gradient(180deg, #ffffff 0%, #38bdf8 60%, #2563eb 100%); animation: waveDance 0.65s infinite alternate ease-in-out; }
     @keyframes waveDance { 0% { height: 16px; opacity: 0.6; } 100% { height: 70px; opacity: 1; } }
 
-    /* Prompt Bar */
     .prompt-capsule { width: 680px; max-width: 92vw; background: rgba(255, 255, 255, 0.98); border: 2px solid #7dd3fc; box-shadow: 0 0 38px rgba(56, 189, 248, 0.45); border-radius: 999px; padding: 14px 18px 14px 28px; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
     .prompt-text { font-size: 18px; font-weight: 700; color: #0f172a; white-space: nowrap; overflow: hidden; border-right: 2.5px solid #2563eb; width: 0; }
     @keyframes typingPrompt { from { width: 0; } to { width: 100%; } }
     .send-plane-btn { width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(135deg, #3b82f6, #8b5cf6); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
     .send-plane-btn svg { width: 20px; height: 20px; fill: #fff; }
 
-    /* Leads Card & Final Outro */
     .leads-result-card { width: 660px; max-width: 92vw; background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(56, 189, 248, 0.4); border-radius: 24px; padding: 26px 30px; color: #fff; }
     .lead-row { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px; margin-top: 10px; font-size: 14px; }
     .lead-tag { background: rgba(56, 189, 248, 0.2); color: #7dd3fc; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
 
-    /* ================= BOTTOM EXPORT & PLAYBACK HUD ================= */
+    /* ================= PART C: SCENES 23 - 31 (GOOGLE WORKSPACE STUDIO + GEMINI) ================= */
+    .gw-scene {
+      position: absolute; inset: 0;
+      background: #ffffff;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      opacity: 0; pointer-events: none;
+      transform: scale(0.985);
+      transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 80;
+    }
+    .gw-scene.active {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* Top & Bottom Lavender-Grey Bands */
+    .gw-band-top, .gw-band-bottom {
+      position: fixed; left: 0; right: 0; height: 28px;
+      background: var(--g-lavender-band);
+      border-bottom: 1px solid rgba(139, 92, 246, 0.14);
+      z-index: 95;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+    }
+    .gw-band-top { top: 0; }
+    .gw-band-bottom { bottom: 0; border-bottom: none; border-top: 1px solid rgba(139, 92, 246, 0.14); }
+    #viewport.gw-mode .gw-band-top,
+    #viewport.gw-mode .gw-band-bottom {
+      opacity: 1;
+    }
+
+    .gw-title-dark {
+      font-size: clamp(32px, 4.2vw, 54px);
+      font-weight: 700;
+      color: #202124;
+      letter-spacing: -0.02em;
+      text-align: center;
+    }
+
+    .gw-cursor-bar {
+      display: inline-block;
+      width: 3px;
+      height: 0.9em;
+      background: #202124;
+      margin-left: 4px;
+      vertical-align: -0.08em;
+      animation: gwBlink 0.85s infinite step-end;
+    }
+    @keyframes gwBlink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    .gw-blue-dio {
+      color: var(--g-blue);
+    }
+
+    .gw-play-circle {
+      width: 78px; height: 78px; border-radius: 50%;
+      background: #9aa0a6;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 12px 30px rgba(32, 33, 36, 0.14);
+    }
+    .gw-play-circle svg {
+      width: 30px; height: 30px; fill: #ffffff; margin-left: 4px;
+    }
+
+    .gw-prompt-card {
+      width: 640px; max-width: 90vw;
+      background: #ffffff;
+      border: 1.5px solid #dadce0;
+      border-radius: 22px;
+      padding: 22px 26px;
+      box-shadow: 0 22px 60px rgba(66, 133, 244, 0.14), 0 0 0 6px rgba(138, 180, 248, 0.14);
+      display: flex; flex-direction: column; justify-content: space-between;
+      min-height: 175px;
+    }
+
+    .gw-prompt-top {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 13px; font-weight: 600; color: #5f6368;
+      margin-bottom: 12px;
+    }
+
+    .gw-prompt-body {
+      font-size: 17px; font-weight: 500; color: #202124; line-height: 1.45;
+      margin-bottom: 18px;
+    }
+
+    .gw-prompt-footer {
+      display: flex; align-items: center; justify-content: space-between;
+    }
+
+    .gw-create-btn {
+      background: var(--g-blue);
+      color: #ffffff;
+      font-size: 13px; font-weight: 600;
+      padding: 8px 18px; border-radius: 999px;
+      display: inline-flex; align-items: center; gap: 6px;
+      box-shadow: 0 4px 12px rgba(26, 115, 232, 0.32);
+    }
+
+    /* Scene 27: Automate + Workflow Steps Panel */
+    .gw-automate-layout {
+      display: flex; align-items: center; justify-content: center; gap: 64px;
+      width: 100%; max-width: 1040px; padding: 0 36px;
+    }
+    .gw-step-panel {
+      width: 390px; background: #ffffff; border: 1px solid #e0e3e7;
+      border-radius: 16px; padding: 16px 18px;
+      box-shadow: 0 18px 45px rgba(15, 23, 42, 0.08);
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .gw-step-tag {
+      font-size: 11px; font-weight: 700; text-transform: uppercase;
+      color: var(--g-blue); background: #e8f0fe; padding: 3px 9px; border-radius: 999px;
+      align-self: flex-start;
+    }
+    .gw-step-row {
+      background: #f8f9fa; border: 1px solid #e8eaed; border-radius: 10px;
+      padding: 8px 12px; font-size: 12.5px; font-weight: 600; color: #202124;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+
+    /* Scene 28: Analyze Repeat Pattern + Focus Brackets */
+    .gw-analyze-bg-grid {
+      position: absolute; inset: 0;
+      display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(4, 1fr);
+      place-items: center;
+      font-size: 38px; font-weight: 700; color: rgba(154, 160, 166, 0.22);
+      pointer-events: none;
+    }
+    .gw-analyze-focus {
+      position: relative; z-index: 5;
+      background: #ffffff;
+      border: 2px solid var(--g-blue);
+      border-radius: 14px;
+      padding: 16px 34px;
+      box-shadow: 0 16px 40px rgba(26, 115, 232, 0.16);
+      display: flex; align-items: center; gap: 12px;
+    }
+
+    /* Scene 29: Prioritize Checkmark */
+    .gw-prioritize-box {
+      display: flex; align-items: center; gap: 22px;
+    }
+    .gw-check-circle {
+      width: 58px; height: 58px; border-radius: 50%;
+      background: #e8f0fe; border: 2.5px solid var(--g-blue);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--g-blue); font-size: 28px; font-weight: 900;
+    }
+
+    /* Scene 30: Workspace Radial Ring around Gemini */
+    .gw-radial-stage {
+      position: relative; width: 420px; height: 420px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .gw-orbit-icon {
+      position: absolute; width: 56px; height: 56px; border-radius: 16px;
+      background: #ffffff; border: 1px solid #e0e3e7;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px; font-weight: 800;
+    }
+
+    /* Scene 31: Effortless Automation + Scattered Mini Cards */
+    .gw-final-stage {
+      position: relative; width: 100%; height: 100%;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+    }
+    .gw-mini-float {
+      position: absolute; background: #ffffff; border: 1px solid #dadce0;
+      border-radius: 14px; padding: 12px 16px;
+      box-shadow: 0 14px 34px rgba(15, 23, 42, 0.09);
+      font-size: 12px; font-weight: 600; color: #202124;
+    }
+
+    /* ================= BOTTOM HUD CONTROLS ================= */
     #hud-controls {
       position: fixed; bottom: 18px; right: 22px;
       display: flex; align-items: center; gap: 8px;
@@ -445,11 +608,19 @@
 </head>
 <body>
 
-  <!-- Top Live Sequential Scene & Total Time Counter -->
-  <div id="top-scene-pill">
-    <span class="live-dot"></span>
-    <span id="scene-live-text">সিন <span class="num-cyan">01</span> = <span class="num-yellow">0/00</span>, টুটাল <span class="num-yellow">0.0</span></span>
+  <!-- ONLY TWO TOP TIME CARDS -->
+  <div id="top-time-bar">
+    <div class="top-mini-card" id="card-current-scene">
+      <span id="current-scene-label">প্রথম সিন</span> - <span class="val-cyan" id="current-scene-time">00/00</span>
+    </div>
+    <div class="top-mini-card" id="card-total-time">
+      টুটাল টাইম = <span class="val-yellow" id="total-time-val">00.00</span>
+    </div>
   </div>
+
+  <!-- Lavender-Grey Bands for Google Workspace Scenes -->
+  <div class="gw-band-top"></div>
+  <div class="gw-band-bottom"></div>
 
   <div id="viewport" class="show-guides">
     <div id="camera-rig">
@@ -529,683 +700,3 @@
           <div class="assigning-footer"><div class="assigning-label">ASSIGNING TASKS</div><div class="assigning-bar"><div class="assigning-bar-fill"></div></div></div>
         </div>
       </div>
-
-      <!-- SCENE 06 & 08: Live-Action Presenter Close-Up -->
-      <div id="presenter-scene">
-        <div class="studio-rim-glow"></div>
-        <svg class="presenter-svg" viewBox="0 0 500 460">
-          <defs>
-            <linearGradient id="jacketGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1e293b"/><stop offset="50%" stop-color="#090d16"/><stop offset="100%" stop-color="#020408"/></linearGradient>
-            <linearGradient id="rimLight" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#38bdf8" stop-opacity="0.85"/><stop offset="50%" stop-color="#38bdf8" stop-opacity="0"/><stop offset="100%" stop-color="#2563eb" stop-opacity="0.9"/></linearGradient>
-            <linearGradient id="skinGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#eab696"/><stop offset="100%" stop-color="#c68663"/></linearGradient>
-          </defs>
-          <path d="M40 460 C55 340, 120 310, 250 310 C380 310, 445 340, 460 460 Z" fill="url(#jacketGrad)" stroke="url(#rimLight)" stroke-width="4"/>
-          <path d="M195 312 L250 410 L305 312 Z" fill="#111827"/>
-          <rect x="218" y="255" width="64" height="68" rx="22" fill="#c68663"/>
-          <rect x="172" y="92" width="156" height="186" rx="74" fill="url(#skinGrad)" stroke="url(#rimLight)" stroke-width="3"/>
-          <path d="M168 158 C165 82, 335 82, 332 158 C326 116, 290 105, 250 105 C210 105, 174 116, 168 158 Z" fill="#0f172a"/>
-          <rect x="200" y="164" width="32" height="5" rx="2.5" fill="#1e293b"/>
-          <rect x="268" y="164" width="32" height="5" rx="2.5" fill="#1e293b"/>
-          <circle cx="216" cy="180" r="6" fill="#0f172a"/><circle cx="284" cy="180" r="6" fill="#0f172a"/>
-          <path d="M250 178 L244 208 L256 208" fill="none" stroke="#a16243" stroke-width="3" stroke-linecap="round"/>
-          <ellipse class="mouth-talk" cx="250" cy="232" rx="18" ry="8" fill="#450a0a"/>
-        </svg>
-        <div class="presenter-caption" id="presenter-text">THIS IS <span>AFTER EFFECTS.</span></div>
-      </div>
-
-      <!-- SCENE 07: Neon-Yellow Line Chart -->
-      <div id="chart-scene">
-        <div class="vertical-grid-6"><div class="v-line"></div><div class="v-line"></div><div class="v-line"></div><div class="v-line"></div><div class="v-line"></div><div class="v-line"></div></div>
-        <svg id="neon-chart-svg" viewBox="0 0 1200 680" preserveAspectRatio="none">
-          <polyline class="glow-polyline" points="145,520 327,430 509,455 691,290 873,312 1055,180" />
-          <circle class="chart-node" id="cn-1" cx="145" cy="520" r="9"/><text class="chart-val-label" id="cl-1" x="145" y="492">125</text>
-          <circle class="chart-node" id="cn-2" cx="327" cy="430" r="9"/><text class="chart-val-label" id="cl-2" x="327" y="402">173</text>
-          <circle class="chart-node" id="cn-3" cx="509" cy="455" r="9"/><text class="chart-val-label" id="cl-3" x="509" y="427">162</text>
-          <circle class="chart-node" id="cn-4" cx="691" cy="290" r="9"/><text class="chart-val-label" id="cl-4" x="691" y="262">270</text>
-          <circle class="chart-node" id="cn-5" cx="873" cy="312" r="9"/><text class="chart-val-label" id="cl-5" x="873" y="284">259</text>
-          <circle class="chart-node" id="cn-6" cx="1055" cy="180" r="10"/><text class="chart-val-label" id="cl-6" x="1055" y="150">320</text>
-        </svg>
-      </div>
-
-      <!-- SCENE 09: Adobe After Effects UI -->
-      <div id="ae-interface">
-        <div class="ae-topbar">
-          <div class="ae-app-badge"><span class="ae-logo-box">Ae</span><span>Adobe After Effects</span><span class="ae-project-tab">SonduckFilm Tutorial.aep</span></div>
-          <div class="ae-timecode">0:00:01:20</div>
-        </div>
-        <div class="ae-left-panel">
-          <div class="ae-panel-title">Project • SonduckFilm Tutorial</div>
-          <div class="ae-tree-item selected"><span>📁 Main Comp [2019-2024]</span><span>1920x1080</span></div>
-          <div class="ae-tree-item"><span>🚀 Rocket_Icon.ai</span><span>Vector</span></div>
-          <div class="ae-tree-item"><span>⭐ Star_Badge.ai</span><span>Vector</span></div>
-          <div class="ae-tree-item"><span>📈 Growth_Line_Null</span><span>3D Null</span></div>
-        </div>
-        <div class="ae-comp-view">
-          <div class="ae-comp-canvas">
-            <svg class="comp-mini-graph" viewBox="0 0 600 120">
-              <polyline fill="none" stroke="#facc15" stroke-width="4" points="30,105 135,75 240,85 345,42 450,50 570,15" />
-              <circle cx="30" cy="105" r="5" fill="#facc15"/><circle cx="135" cy="75" r="5" fill="#facc15"/><circle cx="240" cy="85" r="5" fill="#facc15"/><circle cx="345" cy="42" r="5" fill="#facc15"/><circle cx="450" cy="50" r="5" fill="#facc15"/><circle cx="570" cy="15" r="6" fill="#facc15"/>
-            </svg>
-            <div class="started-banner"><span style="font-size:24px;">🚀 ★</span><div class="started-text">STARTED</div></div>
-            <div class="year-series-row"><span>2019</span><span>2020</span><span>2021</span><span>2022</span><span>2023</span><span class="active-yr">2024</span></div>
-          </div>
-        </div>
-        <div class="ae-right-panel">
-          <div class="ae-panel-title">Effects &amp; Graph Presets</div>
-          <div class="preset-chip"><span>Glow Intensity</span><span style="color:#facc15;">85%</span></div>
-          <div class="preset-chip"><span>Trim Paths End</span><span style="color:#38bdf8;">100%</span></div>
-          <div class="preset-chip"><span>Easy Ease Graph</span><span style="color:#f43f5e;">Active</span></div>
-        </div>
-        <div class="ae-timeline-panel">
-          <div class="ae-layer-list">
-            <div class="ae-panel-title" style="margin-bottom:2px;">Timeline Layers</div>
-            <div class="ae-layer-row highlight"><span>#1 • 2024 [Active Milestone]</span><span style="color:#f43f5e;">●</span></div>
-            <div class="ae-layer-row"><span>#2 • 2023 [Growth Node]</span><span>●</span></div>
-            <div class="ae-layer-row"><span>#3 • 2022 [Baseline Layer]</span><span>●</span></div>
-          </div>
-          <div class="ae-tracks-area">
-            <div class="ae-playhead"></div>
-            <div class="ae-track-bar pink">2024_Keyframe_Sequence (0:00:01:20)</div>
-            <div class="ae-track-bar">2023_Data_Node_Reveal</div>
-            <div class="ae-track-bar" style="background:#0ea5e9; width:90%;">2022_Grid_&_Line_Comp</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- SCENE 10: Workflow Efficiency & KPI Metrics -->
-      <div class="centered-stage" id="scene10-kpi">
-        <div class="online-badge">WORKFLOW EFFICIENCY • REAL-TIME IMPACT</div>
-        <div class="kpi-grid">
-          <div class="kpi-box"><div class="kpi-num">3.4x</div><div>Faster Sprint Approvals &amp; Sign-Off</div></div>
-          <div class="kpi-box"><div class="kpi-num">+156%</div><div>Growth Velocity (2019 → 2024)</div></div>
-          <div class="kpi-box"><div class="kpi-num">100%</div><div>Automated Ticket &amp; Team Sync</div></div>
-        </div>
-      </div>
-
-      <!-- SCENE 11: Multi-Team Collaboration Hub -->
-      <div class="centered-stage" id="scene11-collab">
-        <div class="collab-hub-card">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-            <span style="font-size:22px; font-weight:800;">Sprint 14 • Live Team Sync</span>
-            <span class="online-badge"><span class="online-pulse"></span>ALL ONLINE</span>
-          </div>
-          <div class="collab-row"><span><strong>SARAH</strong> • Lead Design</span><span class="status-pill-green">TICKET ASSIGNED ✓</span></div>
-          <div class="collab-row"><span><strong>kaeleb</strong> • Product Workflow</span><span class="status-pill-green">APPROVED ✓</span></div>
-          <div class="collab-row"><span><strong>Filip Bofer</strong> • Motion QA</span><span class="status-pill-green">DEPLOYED ✓</span></div>
-        </div>
-      </div>
-
-      <!-- SCENE 12: Sprint Outro Transition -->
-      <div class="centered-stage" id="scene12-sprint-outro" style="text-align:center;">
-        <div class="online-badge" style="margin-bottom:16px;">SPRINT 14 COMPLETE • NEXT UP: AI COPILOT</div>
-        <h2 class="hero-headline white-hero-text">Ship Workflows <span style="color:#22d3ee;">10x Faster.</span></h2>
-      </div>
-
-      <!-- ================= PART B: SCENES 13 - 22 (ALEX / MYALEX AI) ================= -->
-      <!-- SCENE 13: "You're losing... thousands" -->
-      <div class="alex-scene" id="alex-13">
-        <div class="losing-sub">MISSED LEADS &amp; MANUAL TABS</div>
-        <h1 class="hero-headline">You're losing...<br><span class="gradient-blue-text thousands-zoom">thousands</span></h1>
-      </div>
-
-      <!-- SCENE 14: Notification Center Card -->
-      <div class="alex-scene" id="alex-14">
-        <div class="notif-card">
-          <div class="notif-header">
-            <div style="font-size:18px; font-weight:800; color:#0f172a;">Notification center <span class="badge-8" id="notif-badge">8</span></div>
-            <div class="clear-btn" id="clear-btn">Clear</div>
-          </div>
-          <div class="notif-item" id="n-item-1"><div><strong>New inbound lead • LinkedIn</strong><div style="font-size:12px; color:#64748b;">Waiting for manual reply</div></div></div>
-          <div class="notif-item" id="n-item-2"><div><strong>Missed SMS inquiry • +1 (415) 890-221</strong><div style="font-size:12px; color:#64748b;">Unassigned follow-up</div></div></div>
-          <div class="notif-item" id="n-item-3" style="margin-bottom:0;"><div><strong>CRM Sync Pending • 6 contacts</strong><div style="font-size:12px; color:#64748b;">Click Clear to automate</div></div></div>
-        </div>
-      </div>
-
-      <!-- SCENE 15: Alex Handwriting Script Logo -->
-      <div class="alex-scene" id="alex-15">
-        <div class="alex-script">Alex</div>
-        <div class="alex-underline"></div>
-        <div style="margin-top:20px; font-size:28px; font-weight:800; color:#0f172a;">All in one AI copilot</div>
-      </div>
-
-      <!-- SCENE 16: Connection Pills (MyAlex <-> SMS <-> LinkedIn) -->
-      <div class="alex-scene" id="alex-16">
-        <div class="connector-row">
-          <div class="pill-myalex">✦ MyAlex</div>
-          <div class="chain-circle">🔗</div>
-          <div class="pill-channel">💬 SMS</div>
-          <div class="chain-circle">🔗</div>
-          <div class="pill-channel">in Linkedin</div>
-        </div>
-      </div>
-
-      <!-- SCENE 17: Floating App Cluster + "Many more soon" -->
-      <div class="alex-scene" id="alex-17">
-        <div class="floating-cluster">
-          <div class="app-bubble" style="top:14px; left:80px;"><span style="font-size:20px;">f</span>Facebook</div>
-          <div class="app-bubble" style="top:8px; right:95px; animation-delay:0.4s;"><span style="font-size:20px;">◎</span>Instagram</div>
-          <div class="app-bubble" style="top:135px; left:15px; animation-delay:0.8s;"><span style="font-size:20px;">∞</span>Meta</div>
-          <div class="app-bubble" style="top:140px; right:18px; animation-delay:0.2s;"><span style="font-size:20px;">✆</span>WhatsApp</div>
-          <div class="app-bubble" style="bottom:22px; left:110px; animation-delay:0.6s;"><span style="font-size:20px;">#</span>Slack</div>
-          <div class="app-bubble" style="bottom:18px; right:115px; animation-delay:0.3s;"><span style="font-size:20px;">⚙</span>HubSpot</div>
-          <div class="app-bubble" style="top:24px; left:305px; animation-delay:0.7s;"><span style="font-size:20px;">🛍</span>Shopify</div>
-          <h2 class="hero-headline" style="font-size:44px; z-index:5;">Many more soon</h2>
-        </div>
-      </div>
-
-      <!-- SCENE 18: Tilted 2.5D "Welcome to Alex AI" Dashboard -->
-      <div class="alex-scene" id="alex-18">
-        <div class="dashboard-25d">
-          <div class="dash-sidebar">
-            <div style="font-size:18px; font-weight:900; color:#2563eb; margin-bottom:10px;">✦ Alex AI</div>
-            <div class="dash-nav-item active">⚡ Tools</div>
-            <div class="dash-nav-item">🎙 Voice agent</div>
-            <div class="dash-nav-item">👥 Contacts</div>
-            <div class="dash-nav-item">💬 Chat Agent</div>
-            <div class="dash-nav-item">🚀 Test drive</div>
-          </div>
-          <div class="dash-main">
-            <div style="font-size:24px; font-weight:900; color:#0f172a;">Welcome to Alex AI</div>
-            <div style="font-size:13px; color:#64748b; margin-top:4px;">Automate calls, messages &amp; lead pipelines from one workspace.</div>
-            <div class="dash-cards-grid">
-              <div class="dash-tool-card"><strong>🎙 Voice &amp; Chat Agent</strong><div style="font-size:12px; color:#64748b; margin-top:4px;">Deploy 24/7 AI agents across phone &amp; SMS.</div><div class="dash-action-btn">+ Create Agent</div></div>
-              <div class="dash-tool-card"><strong>👥 Unified Contacts</strong><div style="font-size:12px; color:#64748b; margin-top:4px;">Sync CRM leads &amp; trigger instant AI outreach.</div><div class="dash-action-btn" style="background:#4f46e5;">+ Add contacts</div></div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- SCENE 19: "Right where y..." Kinetic Typography -->
-      <div class="alex-scene" id="alex-19">
-        <div style="background:#e0f2fe; color:#0369a1; font-size:13px; font-weight:800; padding:6px 16px; border-radius:999px; margin-bottom:14px;">INSTANT CHANNEL SYNC</div>
-        <h2 class="hero-headline">Right where <span class="gradient-blue-text">y...</span><br>your customers are.</h2>
-      </div>
-
-      <!-- SCENE 20: Phone Call Circle & Pulse Rings -->
-      <div class="alex-scene" id="alex-20">
-        <div class="call-pulse-stage">
-          <div class="pulse-ring r1"></div><div class="pulse-ring r2"></div><div class="pulse-ring r3"></div>
-          <div class="phone-core-circle"><svg viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.07 21 3 13.93 3 5a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.25 1.01l-2.2 2.2z"/></svg></div>
-        </div>
-        <div style="margin-top:18px; font-size:20px; font-weight:800; color:#1e293b;">Incoming Lead Call...</div>
-      </div>
-
-      <!-- SCENE 21: Dark Navy Waveform & "Alex takes it for you" -->
-      <div class="alex-scene" id="alex-21">
-        <div class="waveform-bars">
-          <div class="wave-bar" style="animation-delay:0.05s"></div><div class="wave-bar" style="animation-delay:0.2s"></div>
-          <div class="wave-bar" style="animation-delay:0.35s"></div><div class="wave-bar" style="animation-delay:0.15s"></div>
-          <div class="wave-bar" style="animation-delay:0.45s"></div><div class="wave-bar" style="animation-delay:0.1s"></div>
-          <div class="wave-bar" style="animation-delay:0.3s"></div><div class="wave-bar" style="animation-delay:0.25s"></div>
-        </div>
-        <h2 class="hero-headline white-hero-text">Alex takes it for you</h2>
-      </div>
-
-      <!-- SCENE 22: Prompt Bar + Final MyAlex AI Outro -->
-      <div class="alex-scene" id="alex-22">
-        <div class="prompt-capsule" style="margin-bottom:26px;">
-          <div style="flex:1; overflow:hidden;"><div class="prompt-text" id="prompt-typing">Find me 20 leads in US, middle size companies</div></div>
-          <div class="send-plane-btn"><svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg></div>
-        </div>
-        <div class="leads-result-card">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-            <span style="font-size:18px; font-weight:800;">✦ 20 Qualified US Leads Found • MyAlex AI</span>
-            <span class="lead-tag">COMPLETE</span>
-          </div>
-          <div class="lead-row"><span><strong>Apex Cloud Systems</strong> • Austin, TX (180 employees)</span><span class="lead-tag">VP Ops • Ready</span></div>
-          <div class="lead-row"><span><strong>BluePeak Logistics</strong> • Chicago, IL (240 employees)</span><span class="lead-tag">Director • Ready</span></div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-
-  <!-- Export & Playback Controls (Press 'H' to hide) -->
-  <div id="hud-controls">
-    <button class="hud-btn" onclick="restartAnimation()">↻ Replay (R)</button>
-    <button class="hud-btn" id="sound-btn" onclick="toggleSound()">🔊 SFX: ON</button>
-    <button class="hud-btn export-html" onclick="exportHTMLFile()">⬇ Export HTML</button>
-    <button class="hud-btn export-video" id="rec-btn" onclick="exportVideoRecording()">⏺ Export Video (.webm)</button>
-    <button class="hud-btn" onclick="toggleHUD()">👁 Hide (H)</button>
-  </div>
-
-  <script>
-    let soundEnabled = true;
-    let audioCtx = null;
-    let timers = [];
-    let rafId = null;
-    let startTime = 0;
-
-    // All 22 Scenes Combined Durations (in seconds)
-    const SCENE_DURATIONS = [
-      2.0, // Scene 01: Canvas Guidelines + Cursor Click
-      2.4, // Scene 02: Sprint / Project Card + Kanban
-      2.0, // Scene 03: "this takes forever .." Pill
-      2.5, // Scene 04: 3 Approval Cards
-      2.2, // Scene 05: SARAH Dark Teal Profile Card
-      1.8, // Scene 06: Live-Action Presenter Intro
-      2.2, // Scene 07: Glowing Neon-Yellow Line Chart
-      1.7, // Scene 08: Presenter ("THIS IS AFTER EFFECTS.")
-      2.4, // Scene 09: Adobe After Effects UI
-      2.0, // Scene 10: Workflow KPI Metrics
-      2.0, // Scene 11: Multi-Team Collaboration Hub
-      1.8, // Scene 12: Sprint Outro Transition
-      2.1, // Scene 13: "You're losing... thousands"
-      2.3, // Scene 14: Notification Center Card
-      2.1, // Scene 15: Alex Handwriting Script Logo
-      2.1, // Scene 16: Connection Pills (MyAlex <-> SMS/LinkedIn)
-      2.1, // Scene 17: Floating App Cluster + "Many more soon"
-      2.5, // Scene 18: Tilted 2.5D "Welcome to Alex AI" Dashboard
-      2.0, // Scene 19: "Right where y..." Kinetic Typography
-      2.0, // Scene 20: Phone Call Circle & Pulse Rings
-      2.2, // Scene 21: Dark Navy Waveform & "Alex takes it for you"
-      3.0  // Scene 22: Prompt Bar + Qualified US Leads Outro
-    ];
-
-    const TOTAL_DURATION_SEC = SCENE_DURATIONS.reduce((a, b) => a + b, 0);
-
-    // Precompute cumulative start/end times for each scene
-    const SCENE_WINDOWS = [];
-    let acc = 0;
-    for (let i = 0; i < SCENE_DURATIONS.length; i++) {
-      SCENE_WINDOWS.push({ index: i + 1, start: acc, end: acc + SCENE_DURATIONS[i], dur: SCENE_DURATIONS[i] });
-      acc += SCENE_DURATIONS[i];
-    }
-
-    function formatSlashTime(sec) {
-      const whole = Math.floor(sec);
-      const hundredths = Math.floor((sec - whole) * 100);
-      return `${whole}/${String(hundredths).padStart(2, '0')}`;
-    }
-
-    function initAudio() {
-      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      if (audioCtx.state === 'suspended') audioCtx.resume();
-    }
-
-    function playSFX(type) {
-      if (!soundEnabled) return;
-      try {
-        initAudio();
-        const now = audioCtx.currentTime;
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        if (type === 'click') {
-          osc.type = 'sine'; osc.frequency.setValueAtTime(620, now); osc.frequency.exponentialRampToValueAtTime(190, now + 0.08);
-          gain.gain.setValueAtTime(0.14, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
-          osc.start(now); osc.stop(now + 0.09);
-        } else if (type === 'pop') {
-          osc.type = 'triangle'; osc.frequency.setValueAtTime(310, now); osc.frequency.exponentialRampToValueAtTime(580, now + 0.13);
-          gain.gain.setValueAtTime(0.12, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
-          osc.start(now); osc.stop(now + 0.15);
-        } else if (type === 'chime') {
-          osc.type = 'sine'; osc.frequency.setValueAtTime(523.25, now); osc.frequency.setValueAtTime(659.25, now + 0.09); osc.frequency.setValueAtTime(783.99, now + 0.18);
-          gain.gain.setValueAtTime(0.12, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
-          osc.start(now); osc.stop(now + 0.36);
-        }
-      } catch (e) {}
-    }
-
-    function toggleSound() {
-      soundEnabled = !soundEnabled;
-      document.getElementById('sound-btn').textContent = soundEnabled ? '🔊 SFX: ON' : '🔇 SFX: OFF';
-      if (soundEnabled) initAudio();
-    }
-
-    function toggleHUD() {
-      document.getElementById('hud-controls').classList.toggle('hidden-hud');
-    }
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key.toLowerCase() === 'h') toggleHUD();
-      if (e.key.toLowerCase() === 'r') restartAnimation();
-    });
-
-    /* ================= EXPORT DOWNLOAD OPTIONS ================= */
-    function exportHTMLFile() {
-      const fullHTML = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-      const blob = new Blob([fullHTML], { type: 'text/html;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'Combined_22Scenes_Motion_Explainer.html';
-      a.rel = 'noopener noreferrer';
-      a.style.display = 'none';
-      document.body.appendChild(a);
-      a.click();
-      setTimeout(() => {
-        document.body.removeChild(a);
-        URL.revokeObjectURL(url);
-      }, 1500);
-    }
-
-    async function exportVideoRecording() {
-      const recBtn = document.getElementById('rec-btn');
-      if (!navigator.mediaDevices || !navigator.mediaDevices.getDisplayMedia) {
-        alert('আপনার ব্রাউজারে সরাসরি ভিডিও রেকর্ডিং সাপোর্ট করছে না। অনুগ্রহ করে Export HTML বাটন দিয়ে ফাইলটি ডাউনলোড করে ব্রাউজারে ওপেন করুন।');
-        return;
-      }
-      try {
-        const stream = await navigator.mediaDevices.getDisplayMedia({ video: { frameRate: 60 }, audio: false });
-        const chunks = [];
-        const recorder = new MediaRecorder(stream, { mimeType: 'video/webm' });
-        recorder.ondataavailable = (e) => { if (e.data.size > 0) chunks.push(e.data); };
-        recorder.onstop = () => {
-          const blob = new Blob(chunks, { type: 'video/webm' });
-          const url = URL.createObjectURL(blob);
-          const a = document.createElement('a');
-          a.href = url;
-          a.download = 'Combined_22Scenes_Explainer_Video.webm';
-          document.body.appendChild(a);
-          a.click();
-          document.body.removeChild(a);
-          URL.revokeObjectURL(url);
-          recBtn.textContent = '⏺ Export Video (.webm)';
-          document.getElementById('hud-controls').classList.remove('hidden-hud');
-        };
-        document.getElementById('hud-controls').classList.add('hidden-hud');
-        restartAnimation();
-        recorder.start();
-        const stopTimer = setTimeout(() => {
-          if (recorder.state !== 'inactive') {
-            recorder.stop();
-            stream.getTracks().forEach(t => t.stop());
-          }
-        }, (TOTAL_DURATION_SEC + 0.4) * 1000);
-        stream.getVideoTracks()[0].onended = () => {
-          clearTimeout(stopTimer);
-          if (recorder.state !== 'inactive') recorder.stop();
-        };
-      } catch (err) {}
-    }
-
-    function schedule(fn, delayMs) {
-      timers.push(setTimeout(fn, delayMs));
-    }
-
-    function clearAll() {
-      timers.forEach(clearTimeout);
-      timers = [];
-      if (rafId) cancelAnimationFrame(rafId);
-    }
-
-    function updateClockLoop() {
-      const elapsedSec = Math.min((performance.now() - startTime) / 1000, TOTAL_DURATION_SEC);
-      let activeWin = SCENE_WINDOWS[SCENE_WINDOWS.length - 1];
-      for (let i = 0; i < SCENE_WINDOWS.length; i++) {
-        if (elapsedSec >= SCENE_WINDOWS[i].start && elapsedSec < SCENE_WINDOWS[i].end) {
-          activeWin = SCENE_WINDOWS[i];
-          break;
-        }
-      }
-      const sceneNumStr = String(activeWin.index).padStart(2, '0');
-      const sceneElapsed = Math.max(0, elapsedSec - activeWin.start);
-      const sceneTimeFormatted = formatSlashTime(sceneElapsed);
-      const totalFormatted = TOTAL_DURATION_SEC.toFixed(1);
-
-      document.getElementById('scene-live-text').innerHTML =
-        `সিন <span class="num-cyan">${sceneNumStr}</span> = <span class="num-yellow">${sceneTimeFormatted}</span>, টুটাল <span class="num-yellow">${totalFormatted}</span>`;
-
-      if (elapsedSec < TOTAL_DURATION_SEC) {
-        rafId = requestAnimationFrame(updateClockLoop);
-      }
-    }
-
-    function resetState() {
-      const vp = document.getElementById('viewport');
-      vp.className = 'show-guides';
-      document.getElementById('camera-rig').style.transform = 'scale(1)';
-
-      document.getElementById('scene1-play').className = '';
-      const cursor = document.getElementById('pointer-cursor');
-      cursor.className = '';
-      cursor.style.left = '14%';
-      cursor.style.bottom = '16%';
-
-      document.getElementById('sprint-card').className = '';
-      document.getElementById('forever-pill').className = '';
-      document.getElementById('approval-stage').className = '';
-      ['app-card-1', 'app-card-2', 'app-card-3'].forEach(id => document.getElementById(id).classList.remove('show'));
-      ['prog-1', 'prog-2', 'prog-3'].forEach(id => document.getElementById(id).style.width = '0%');
-
-      document.getElementById('sarah-wrapper').className = '';
-      document.getElementById('presenter-scene').className = '';
-      document.getElementById('chart-scene').className = '';
-      for (let i = 1; i <= 6; i++) {
-        document.getElementById(`cn-${i}`).classList.remove('pop');
-        document.getElementById(`cl-${i}`).classList.remove('pop');
-      }
-      document.getElementById('ae-interface').className = '';
-      document.getElementById('scene10-kpi').className = 'centered-stage';
-      document.getElementById('scene11-collab').className = 'centered-stage';
-      document.getElementById('scene12-sprint-outro').className = 'centered-stage';
-
-      for (let s = 13; s <= 22; s++) {
-        document.getElementById(`alex-${s}`).classList.remove('active');
-      }
-      document.getElementById('clear-btn').classList.remove('clicked');
-      document.getElementById('notif-badge').textContent = '8';
-      ['n-item-1', 'n-item-2', 'n-item-3'].forEach(id => document.getElementById(id).classList.remove('cleared'));
-
-      const promptEl = document.getElementById('prompt-typing');
-      promptEl.style.animation = 'none';
-      promptEl.offsetHeight;
-    }
-
-    function showAlexScene(num) {
-      for (let s = 13; s <= 22; s++) {
-        document.getElementById(`alex-${s}`).classList.toggle('active', s === num);
-      }
-    }
-
-    function runTimeline() {
-      clearAll();
-      resetState();
-
-      startTime = performance.now();
-      rafId = requestAnimationFrame(updateClockLoop);
-
-      const vp = document.getElementById('viewport');
-      const playCircle = document.getElementById('scene1-play');
-      const cursor = document.getElementById('pointer-cursor');
-      const sprintCard = document.getElementById('sprint-card');
-      const foreverPill = document.getElementById('forever-pill');
-      const appStage = document.getElementById('approval-stage');
-      const sarahWrap = document.getElementById('sarah-wrapper');
-      const presenterScene = document.getElementById('presenter-scene');
-      const chartScene = document.getElementById('chart-scene');
-      const aeInterface = document.getElementById('ae-interface');
-
-      const t = (idx) => SCENE_WINDOWS[idx - 1].start * 1000;
-
-      // ===== PART A: SCENES 01 - 12 =====
-      playCircle.classList.add('active');
-      cursor.classList.add('active');
-      schedule(() => {
-        cursor.style.left = 'calc(50% + 6px)';
-        cursor.style.bottom = 'calc(50% - 14px)';
-      }, t(1) + 250);
-      schedule(() => {
-        cursor.classList.add('click-press');
-        playCircle.classList.add('clicked');
-        playSFX('click');
-      }, t(1) + 1150);
-      schedule(() => {
-        playCircle.classList.remove('active');
-        cursor.classList.remove('active');
-      }, t(1) + 1650);
-
-      schedule(() => {
-        sprintCard.classList.add('visible');
-        playSFX('pop');
-      }, t(2));
-      schedule(() => {
-        sprintCard.classList.add('expanded');
-      }, t(2) + 950);
-
-      schedule(() => {
-        foreverPill.classList.add('center-show');
-        playSFX('pop');
-      }, t(3));
-      schedule(() => {
-        foreverPill.classList.remove('center-show');
-        foreverPill.classList.add('bottom-left');
-        sprintCard.classList.add('exit-left');
-      }, t(3) + 1150);
-
-      schedule(() => {
-        document.getElementById('app-card-1').classList.add('show');
-        playSFX('pop');
-        setTimeout(() => { document.getElementById('prog-1').style.width = '100%'; }, 150);
-      }, t(4));
-      schedule(() => {
-        document.getElementById('app-card-2').classList.add('show');
-        setTimeout(() => { document.getElementById('prog-2').style.width = '88%'; }, 150);
-      }, t(4) + 550);
-      schedule(() => {
-        document.getElementById('app-card-3').classList.add('show');
-        setTimeout(() => { document.getElementById('prog-3').style.width = '94%'; }, 150);
-      }, t(4) + 1100);
-
-      schedule(() => {
-        appStage.classList.add('exit-left');
-        foreverPill.classList.add('fade-out');
-        vp.classList.add('teal-mode');
-        sarahWrap.classList.add('slide-in');
-        playSFX('chime');
-      }, t(5));
-
-      schedule(() => {
-        sarahWrap.classList.add('exit-out');
-        vp.className = 'dark-studio-mode';
-        document.getElementById('presenter-text').innerHTML = 'THIS IS <span>MOTION GRAPHICS.</span>';
-        presenterScene.classList.add('active');
-        playSFX('pop');
-      }, t(6));
-
-      schedule(() => {
-        presenterScene.classList.remove('active');
-        vp.className = 'charcoal-chart-mode';
-        chartScene.classList.add('active');
-        [150, 350, 550, 750, 950, 1150].forEach((d, idx) => {
-          setTimeout(() => {
-            document.getElementById(`cn-${idx + 1}`).classList.add('pop');
-            document.getElementById(`cl-${idx + 1}`).classList.add('pop');
-            playSFX('click');
-          }, d);
-        });
-      }, t(7));
-
-      schedule(() => {
-        chartScene.classList.remove('active');
-        vp.className = 'dark-studio-mode';
-        document.getElementById('presenter-text').innerHTML = 'THIS IS <span>AFTER EFFECTS.</span>';
-        presenterScene.classList.add('active');
-      }, t(8));
-
-      schedule(() => {
-        presenterScene.classList.remove('active');
-        vp.className = 'ae-mode';
-        aeInterface.classList.add('active');
-        playSFX('chime');
-      }, t(9));
-
-      schedule(() => {
-        aeInterface.classList.remove('active');
-        vp.className = 'outro-mode';
-        document.getElementById('scene10-kpi').classList.add('active');
-        playSFX('pop');
-      }, t(10));
-
-      schedule(() => {
-        document.getElementById('scene10-kpi').classList.remove('active');
-        document.getElementById('scene11-collab').classList.add('active');
-      }, t(11));
-
-      schedule(() => {
-        document.getElementById('scene11-collab').classList.remove('active');
-        document.getElementById('scene12-sprint-outro').classList.add('active');
-        playSFX('chime');
-      }, t(12));
-
-      // ===== PART B: SCENES 13 - 22 (ALEX / MYALEX AI) =====
-      schedule(() => {
-        document.getElementById('scene12-sprint-outro').classList.remove('active');
-        vp.className = 'alex-light-mode';
-        showAlexScene(13);
-        playSFX('pop');
-      }, t(13));
-
-      schedule(() => {
-        vp.className = 'alex-sky-mode';
-        showAlexScene(14);
-        playSFX('pop');
-      }, t(14));
-      schedule(() => {
-        document.getElementById('clear-btn').classList.add('clicked');
-        document.getElementById('notif-badge').textContent = '0';
-        playSFX('click');
-        ['n-item-1', 'n-item-2', 'n-item-3'].forEach((id, idx) => {
-          setTimeout(() => document.getElementById(id).classList.add('cleared'), idx * 120);
-        });
-      }, t(14) + 1000);
-
-      schedule(() => {
-        showAlexScene(15);
-        playSFX('chime');
-      }, t(15));
-
-      schedule(() => {
-        showAlexScene(16);
-        playSFX('pop');
-      }, t(16));
-
-      schedule(() => {
-        showAlexScene(17);
-        playSFX('pop');
-      }, t(17));
-
-      schedule(() => {
-        showAlexScene(18);
-        playSFX('chime');
-      }, t(18));
-
-      schedule(() => {
-        showAlexScene(19);
-        playSFX('pop');
-      }, t(19));
-
-      schedule(() => {
-        showAlexScene(20);
-        playSFX('click');
-      }, t(20));
-
-      schedule(() => {
-        vp.className = 'alex-dark-mode';
-        showAlexScene(21);
-        playSFX('chime');
-      }, t(21));
-
-      schedule(() => {
-        showAlexScene(22);
-        const promptEl = document.getElementById('prompt-typing');
-        promptEl.style.animation = 'typingPrompt 1.8s steps(44, end) forwards';
-        playSFX('chime');
-      }, t(22));
-    }
-
-    function restartAnimation() {
-      initAudio();
-      runTimeline();
-    }
-
-    if (document.readyState === 'complete' || document.readyState === 'interactive') {
-      setTimeout(runTimeline, 50);
-    } else {
-      window.addEventListener('DOMContentLoaded', () => setTimeout(runTimeline, 50));
-    }
-  </script>
-</body>
-</html>
