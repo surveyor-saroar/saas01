@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>3-Scene Motion Graphics Explainer (Scene 1, Scene 7 & Scene 27)</title>
+  <title>Combined Motion Graphics Explainer (Scene 1, Scene 7, Scene 27 & Graph + Blur Reveal)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;600;700&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
@@ -14,6 +14,10 @@
       --guide-accent: rgba(99, 102, 241, 0.28);
       --neon-yellow: #facc15;
       --g-lavender-band: #eef1fa;
+      --lime-glow: #39ff14;
+      --lime-green: #22c55e;
+      --forest-dark: #032908;
+      --forest-black: #001202;
     }
 
     * {
@@ -33,13 +37,14 @@
       overflow: hidden;
     }
 
-    /* Main Viewport */
+    /* Main Viewport (1:1 Square Frame Centered inside Viewport) */
     #viewport {
       position: relative;
-      width: 100vw;
-      height: 100vh;
+      width: min(100vw, 100vh);
+      height: min(100vw, 100vh);
       background: var(--bg-canvas);
       overflow: hidden;
+      box-shadow: 0 28px 90px rgba(0, 0, 0, 0.75);
       transition: background 0.85s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
@@ -57,6 +62,25 @@
         var(--g-lavender-band) calc(100% - 44px),
         var(--g-lavender-band) 100%
       );
+    }
+
+    #viewport.graph-blur-mode {
+      background: #ffffff;
+      box-shadow: inset 0 0 90px rgba(15, 23, 42, 0.08), 0 28px 90px rgba(0, 0, 0, 0.75);
+    }
+
+    /* End Flash Transition around ~6.5s in Scene 4 */
+    #end-flash-overlay {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 50%, rgba(254, 240, 138, 0.55) 0%, rgba(244, 114, 182, 0.35) 55%, rgba(255, 255, 255, 0) 100%);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 120;
+      transition: opacity 0.35s ease;
+    }
+    #end-flash-overlay.flash-active {
+      opacity: 1;
     }
 
     /* TOP SEPARATE SMALL TIME CARDS ONLY */
@@ -129,7 +153,11 @@
     #viewport.gws-mode .canvas-grid,
     #viewport.gws-mode .guide-crosshair-v,
     #viewport.gws-mode .guide-crosshair-h,
-    #viewport.gws-mode .guide-frame-box {
+    #viewport.gws-mode .guide-frame-box,
+    #viewport.graph-blur-mode .canvas-grid,
+    #viewport.graph-blur-mode .guide-crosshair-v,
+    #viewport.graph-blur-mode .guide-crosshair-h,
+    #viewport.graph-blur-mode .guide-frame-box {
       opacity: 0;
     }
 
@@ -217,6 +245,200 @@
     }
     .gws-create-btn.pressed { transform: scale(0.92); background: #1557b0; }
 
+    /* ================= SCENE 4 (NEW): GRAPH ANIMATION + BLUR TYPE-ON REVEAL ================= */
+    #graph-blur-scene {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 24px;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 90;
+      transition: opacity 0.45s ease;
+    }
+    #graph-blur-scene.active {
+      opacity: 1;
+    }
+
+    .graph-stage-zoom {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transform: scale(0.84);
+      transition: transform 3.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    #graph-blur-scene.active .graph-stage-zoom {
+      transform: scale(1.03);
+    }
+
+    .top-header-block {
+      position: relative;
+      width: 84%;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .how-to-sub {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #0f172a;
+      margin-bottom: 4px;
+    }
+
+    .graph-anim-title {
+      font-size: clamp(22px, 3.6vw, 34px);
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #6b8272;
+      line-height: 1.05;
+    }
+
+    .alight-logo-badge {
+      position: absolute;
+      right: -8px;
+      top: 50%;
+      transform: translateY(-50%) scale(0.2);
+      opacity: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #0f172a;
+      color: #ffffff;
+      border: 1.5px solid #39ff14;
+      padding: 6px 10px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 800;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.22);
+      transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.45s ease;
+    }
+    .alight-logo-badge.pop-in {
+      opacity: 1;
+      transform: translateY(-50%) scale(1);
+    }
+    .alight-mark {
+      width: 18px;
+      height: 18px;
+      border-radius: 5px;
+      background: linear-gradient(135deg, #00e5ff, #ff007f, #ffea00);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #0f172a;
+      font-weight: 900;
+      font-size: 11px;
+    }
+
+    .earning-graph-card {
+      width: 82%;
+      height: 290px;
+      background: linear-gradient(165deg, var(--forest-dark) 0%, var(--forest-black) 100%);
+      border-radius: 22px;
+      border: 1.5px solid rgba(57, 255, 20, 0.25);
+      box-shadow:
+        0 24px 55px rgba(3, 41, 8, 0.35),
+        0 0 28px rgba(34, 197, 94, 0.16),
+        inset 0 0 26px rgba(0, 0, 0, 0.65);
+      padding: 20px 22px 18px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    .earning-top-left {
+      z-index: 3;
+      text-align: left;
+    }
+    .earning-label {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #4ade80;
+      margin-bottom: 2px;
+    }
+    .earning-amount {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: clamp(28px, 4.5vw, 42px);
+      font-weight: 900;
+      color: #ffffff;
+      line-height: 1.05;
+      text-shadow: 0 2px 14px rgba(57, 255, 20, 0.25);
+    }
+
+    .lime-curve-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+    }
+    .lime-stroke-path {
+      fill: none;
+      stroke: var(--lime-glow);
+      stroke-width: 4.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      filter: drop-shadow(0 0 8px rgba(57, 255, 20, 0.75));
+      stroke-dasharray: 900;
+      stroke-dashoffset: 900;
+      transition: stroke-dashoffset 3.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #graph-blur-scene.active .lime-stroke-path {
+      stroke-dashoffset: 0;
+    }
+    .lime-end-dot {
+      fill: var(--lime-glow);
+      stroke: #ffffff;
+      stroke-width: 2;
+      filter: drop-shadow(0 0 10px var(--lime-glow));
+      opacity: 0;
+      transition: opacity 0.35s ease 2.9s;
+    }
+    #graph-blur-scene.active .lime-end-dot {
+      opacity: 1;
+    }
+
+    /* Per-Character Blur & Fade Reveal ("Motion.") */
+    .blur-type-on-wrap {
+      margin-top: 18px;
+      text-align: center;
+      z-index: 5;
+    }
+    .blur-type-on-text {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 1px;
+      font-size: clamp(32px, 5vw, 48px);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      color: #0f172a;
+    }
+    .blur-char {
+      display: inline-block;
+      opacity: 0;
+      filter: blur(12px);
+      transform: translateY(8px) scale(1.06);
+      transition:
+        opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .blur-char.revealed {
+      opacity: 1;
+      filter: blur(0px);
+      transform: translateY(0) scale(1);
+    }
+
     /* ================= BOTTOM EXPORT & PLAYBACK HUD ================= */
     #hud-controls {
       position: fixed; bottom: 18px; right: 22px;
@@ -290,6 +512,49 @@
         </div>
       </div>
 
+      <!-- SCENE 04 (NEW): GRAPH ANIMATION + PER-CHARACTER BLUR REVEAL -->
+      <div id="graph-blur-scene">
+        <div class="graph-stage-zoom" id="graph-stage-zoom">
+          <div class="top-header-block">
+            <div class="how-to-sub">HOW TO CREATE THIS</div>
+            <div class="graph-anim-title">GRAPH ANIMATION</div>
+            <div class="alight-logo-badge" id="alight-logo-badge">
+              <span class="alight-mark">A</span>
+              <span>Alight Motion</span>
+            </div>
+          </div>
+
+          <div class="earning-graph-card">
+            <div class="earning-top-left">
+              <div class="earning-label">EARNING</div>
+              <div class="earning-amount" id="earning-counter">$1318</div>
+            </div>
+
+            <svg class="lime-curve-svg" viewBox="0 0 520 220" preserveAspectRatio="none">
+              <path
+                class="lime-stroke-path"
+                d="M 24 192 C 95 178, 130 156, 175 148 C 225 140, 265 95, 320 76 C 375 56, 425 42, 488 26"
+              />
+              <circle class="lime-end-dot" cx="488" cy="26" r="6" />
+            </svg>
+          </div>
+
+          <div class="blur-type-on-wrap">
+            <div class="blur-type-on-text" id="blur-type-on-text" aria-label="Motion.">
+              <span class="blur-char">M</span>
+              <span class="blur-char">o</span>
+              <span class="blur-char">t</span>
+              <span class="blur-char">i</span>
+              <span class="blur-char">o</span>
+              <span class="blur-char">n</span>
+              <span class="blur-char">.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="end-flash-overlay"></div>
+
     </div>
   </div>
 
@@ -308,22 +573,32 @@
     const SCENES = [
       { id: 1, nameBn: 'প্রথম সিন', duration: 2.0 },
       { id: 7, nameBn: '৭ম সিন', duration: 2.8 },
-      { id: 27, nameBn: '২৭তম সিন', duration: 2.8 }
+      { id: 27, nameBn: '২৭তম সিন', duration: 2.8 },
+      { id: 4, nameBn: '৪র্থ সিন', duration: 7.0 }
     ];
 
     const TOTAL_DURATION = SCENES.reduce((acc, s) => acc + s.duration, 0);
+
+    const EARNING_STEPS = [
+      1318, 1551, 2071, 2988, 3927, 4506, 4814, 4960, 5000
+    ];
 
     const viewport = document.getElementById('viewport');
     const cameraRig = document.getElementById('camera-rig');
     const sceneLabelBn = document.getElementById('scene-label-bn');
     const sceneTimeVal = document.getElementById('scene-time-val');
     const totalTimeVal = document.getElementById('total-time-val');
+    const earningCounter = document.getElementById('earning-counter');
+    const alightBadge = document.getElementById('alight-logo-badge');
+    const endFlashOverlay = document.getElementById('end-flash-overlay');
+    const blurChars = Array.from(document.querySelectorAll('#blur-type-on-text .blur-char'));
 
     let currentSceneIndex = 0;
     let sceneElapsed = 0;
     let totalElapsed = 0;
     let isPlaying = true;
     let lastTimestamp = null;
+    let sceneTimers = [];
 
     function formatSecPair(curr, dur) {
       const c = Math.min(Math.floor(curr), Math.floor(dur)).toString().padStart(2, '0');
@@ -342,9 +617,19 @@
       totalTimeVal.textContent = formatTotalTime(totalElapsed);
     }
 
+    function scheduleTimer(fn, ms) {
+      const t = setTimeout(fn, ms);
+      sceneTimers.push(t);
+      return t;
+    }
+
     function clearAllModes() {
-      viewport.classList.remove('charcoal-chart-mode', 'gws-mode');
+      sceneTimers.forEach(t => clearTimeout(t));
+      sceneTimers = [];
+
+      viewport.classList.remove('charcoal-chart-mode', 'gws-mode', 'graph-blur-mode');
       cameraRig.style.transform = 'scale(1) translate(0px, 0px)';
+      endFlashOverlay.classList.remove('flash-active');
 
       document.getElementById('scene1-play').classList.remove('active', 'clicked');
       const cursor = document.getElementById('pointer-cursor');
@@ -359,6 +644,11 @@
 
       document.getElementById('gws-s27').classList.remove('active');
       document.getElementById('gws-create-btn').classList.remove('pressed');
+
+      document.getElementById('graph-blur-scene').classList.remove('active');
+      alightBadge.classList.remove('pop-in');
+      earningCounter.textContent = '$1318';
+      blurChars.forEach(ch => ch.classList.remove('revealed'));
     }
 
     function applySceneState(index) {
@@ -369,8 +659,8 @@
         document.getElementById('scene1-play').classList.add('active');
         const cursor = document.getElementById('pointer-cursor');
         cursor.classList.add('active');
-        setTimeout(() => { cursor.style.left = '50%'; cursor.style.bottom = '46%'; }, 80);
-        setTimeout(() => {
+        scheduleTimer(() => { cursor.style.left = '50%'; cursor.style.bottom = '46%'; }, 80);
+        scheduleTimer(() => {
           cursor.classList.add('click-press');
           document.getElementById('scene1-play').classList.add('clicked');
         }, 900);
@@ -378,7 +668,7 @@
         viewport.classList.add('charcoal-chart-mode');
         document.getElementById('chart-scene').classList.add('active');
         for (let i = 1; i <= 6; i++) {
-          setTimeout(() => {
+          scheduleTimer(() => {
             document.getElementById('cn-' + i).classList.add('pop');
             document.getElementById('cl-' + i).classList.add('pop');
           }, i * 150);
@@ -386,12 +676,37 @@
       } else if (sceneNum === 27) {
         viewport.classList.add('gws-mode');
         document.getElementById('gws-s27').classList.add('active');
-        setTimeout(() => {
+        scheduleTimer(() => {
           document.getElementById('gws-create-btn').classList.add('pressed');
         }, 1150);
-        setTimeout(() => {
+        scheduleTimer(() => {
           document.getElementById('gws-create-btn').classList.remove('pressed');
         }, 1500);
+      } else if (sceneNum === 4) {
+        viewport.classList.add('graph-blur-mode');
+        const gScene = document.getElementById('graph-blur-scene');
+        void gScene.offsetWidth;
+        gScene.classList.add('active');
+
+        EARNING_STEPS.forEach((val, idx) => {
+          scheduleTimer(() => {
+            earningCounter.textContent = '$' + val;
+          }, 250 + idx * 340);
+        });
+
+        blurChars.forEach((ch, idx) => {
+          scheduleTimer(() => {
+            ch.classList.add('revealed');
+          }, 300 + idx * 140);
+        });
+
+        scheduleTimer(() => {
+          alightBadge.classList.add('pop-in');
+        }, 5100);
+
+        scheduleTimer(() => {
+          endFlashOverlay.classList.add('flash-active');
+        }, 6500);
       }
 
       updateTimeCards();
@@ -462,7 +777,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'combined_30_scenes_explainer-v2.html';
+      a.download = 'combined_1_7_27_graph_blur_explainer.html';
       a.click();
       URL.revokeObjectURL(url);
     });
@@ -485,7 +800,7 @@
           const url = URL.createObjectURL(blob);
           const a = document.createElement('a');
           a.href = url;
-          a.download = 'combined_30_scenes_explainer-v2.webm';
+          a.download = 'combined_1_7_27_graph_blur_explainer.webm';
           a.click();
           URL.revokeObjectURL(url);
           stream.getTracks().forEach(t => t.stop());
